@@ -71,11 +71,16 @@ const logos = [
     name: "Tuscany Forever",
     href: "https://tuscanyforever.it",
   },
+  {
+    src: "/images/clienti/FPM-Milano-logo.jpg",
+    name: "FPM Milano",
+    href: "https://www.fpm.it",
+  },
 ];
 
 export function ClientLogos() {
   return (
-    <div className="grid grid-cols-3 items-center gap-6 sm:grid-cols-4 lg:grid-cols-7">
+    <div className="grid grid-cols-3 items-center gap-6 sm:grid-cols-5">
       {logos.map((logo) => (
         <a
           key={logo.src}
