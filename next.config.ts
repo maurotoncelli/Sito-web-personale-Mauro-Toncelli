@@ -24,6 +24,20 @@ const nextConfig: NextConfig = {
   // Safari a volte apre 127.0.0.1 invece di localhost: senza questo il dev
   // server blocca i chunk JS e la pagina resta bianca.
   allowedDevOrigins: ["127.0.0.1"],
+  // Area clienti: pagine personali. Mai in memoria, mai nei motori di ricerca,
+  // e l'indirizzo (che contiene il codice segreto) non viene passato ad altri siti.
+  async headers() {
+    return [
+      {
+        source: "/:locale/area/:path*",
+        headers: [
+          { key: "Cache-Control", value: "private, no-store" },
+          { key: "Referrer-Policy", value: "no-referrer" },
+          { key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" },
+        ],
+      },
+    ];
+  },
   async redirects() {
     return [
       // www → dominio principale (canonical unico per SEO)

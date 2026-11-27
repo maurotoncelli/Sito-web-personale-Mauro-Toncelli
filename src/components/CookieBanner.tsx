@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import type { Messages } from "@/i18n";
 import { CONSENT_OPEN_EVENT, getConsent, setConsent } from "@/lib/consent";
@@ -13,6 +14,9 @@ export function CookieBanner({ t }: { t: Messages["cookies"] }) {
   const [visible, setVisible] = useState(false);
   const [manage, setManage] = useState(false);
   const [statsChecked, setStatsChecked] = useState(true);
+  // Area clienti: lì le statistiche sono sempre spente (vedi Analytics.tsx),
+  // quindi il banner non si presenta da solo. Resta apribile dal footer.
+  const inArea = /^\/[a-z]{2}\/area(\/|$)/.test(usePathname() ?? "");
 
   useEffect(() => {
     if (getConsent() === null) setVisible(true);
@@ -25,7 +29,7 @@ export function CookieBanner({ t }: { t: Messages["cookies"] }) {
     return () => window.removeEventListener(CONSENT_OPEN_EVENT, open);
   }, []);
 
-  if (!visible) return null;
+  if (!visible || (inArea && !manage)) return null;
 
   const close = (value: "granted" | "denied") => {
     setConsent(value);

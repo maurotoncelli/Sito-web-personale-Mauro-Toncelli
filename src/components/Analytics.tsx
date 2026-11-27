@@ -1,6 +1,7 @@
 "use client";
 
 import Script from "next/script";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { CONSENT_CHANGE_EVENT, getConsent } from "@/lib/consent";
 
@@ -13,6 +14,14 @@ const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
  */
 export function Analytics() {
   const [enabled, setEnabled] = useState(false);
+  // Area clienti: l'indirizzo contiene il codice segreto del lavoro, quindi
+  // lì le statistiche restano spente anche se GA è già stato caricato prima.
+  const inArea = /^\/[a-z]{2}\/area(\/|$)/.test(usePathname() ?? "");
+
+  useEffect(() => {
+    if (!GA_ID) return;
+    (window as unknown as Record<string, boolean>)[`ga-disable-${GA_ID}`] = inArea;
+  }, [inArea]);
 
   useEffect(() => {
     const check = () => setEnabled(getConsent() === "granted");
@@ -21,7 +30,7 @@ export function Analytics() {
     return () => window.removeEventListener(CONSENT_CHANGE_EVENT, check);
   }, []);
 
-  if (!GA_ID || !enabled) return null;
+  if (!GA_ID || !enabled || inArea) return null;
   return (
     <>
       <Script
