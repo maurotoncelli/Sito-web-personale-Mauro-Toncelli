@@ -141,6 +141,7 @@ export const es: AreaMessages = {
     dueAcceptance: "en los {days} días siguientes a la aceptación",
     dueAcceptanceNow: "al aceptar",
     dueDelivery: "a la entrega",
+    dueStart: "al inicio de esta fase",
     dueDate: "antes del {date}",
     jobTerms: "Condiciones de este presupuesto",
     docsTitle: "Para leer antes de aceptar",

@@ -69,8 +69,16 @@ export function validateSnapshot(jobCode: string, s: unknown): string | null {
     if (accept.clientType !== "consumer" && accept.clientType !== "business") return "tipo di cliente non valido";
     if (!Array.isArray(accept.plan) || !Array.isArray(accept.documents)) return "preventivo senza rate o testi";
     if (accept.open) {
-      const sum = accept.plan.reduce((total, step) => total + (Number(step?.percent) || 0), 0);
-      if (Math.abs(sum - 100) > 0.001) return "le rate del preventivo non fanno 100%";
+      // Le rate legate a una voce fanno 100% per quella voce, le altre tra loro.
+      const sums = new Map<number, number>();
+      for (const step of accept.plan) {
+        const scope = typeof step?.item === "number" ? step.item : -1;
+        if (scope >= (snap.quote?.items.length ?? 0)) return "una rata è legata a una voce che non c'è";
+        sums.set(scope, (sums.get(scope) ?? 0) + (Number(step?.percent) || 0));
+      }
+      if (sums.size === 0 || [...sums.values()].some((sum) => Math.abs(sum - 100) > 0.001)) {
+        return "le rate del preventivo non fanno 100%";
+      }
       if (!accept.documents.some((d) => d.id === "terms" && d.text)) return "mancano le condizioni generali";
     }
     for (const doc of accept.documents) {

@@ -88,21 +88,46 @@ export type PlannedRate = {
 };
 
 /**
- * Le rate che nascono da un totale e da uno schema. I centesimi di
- * arrotondamento finiscono sull'ultima rata, così la somma è sempre il totale.
- * `day` è il giorno dell'accettazione (a Roma).
+ * Le rate che nascono dalle voci scelte e da uno schema.
+ *
+ * Una rata può valere per una sola voce (`item`): succede quando una parte del
+ * lavoro ha i suoi tempi di pagamento, per esempio una seconda fase
+ * facoltativa. Le altre rate si dividono tutto il resto. Dentro ogni gruppo i
+ * centesimi di arrotondamento finiscono sull'ultima rata, così la somma è
+ * sempre il totale. Le rate di una voce non scelta non nascono.
+ * `indexes` sono le voci scelte, `day` il giorno dell'accettazione (a Roma).
  */
-export function planRates(plan: AreaPlanStep[], total: number, day: string): PlannedRate[] {
-  const totalCents = Math.round(total * 100);
-  let used = 0;
-  return plan.map((step, i) => {
-    const last = i === plan.length - 1;
-    const cents = last ? totalCents - used : Math.round((totalCents * step.percent) / 100);
-    used += cents;
-    return {
+export function planRates(
+  plan: AreaPlanStep[],
+  items: AreaQuoteItem[],
+  indexes: number[],
+  day: string,
+): PlannedRate[] {
+  const cents = (index: number) => Math.round((items[index]?.subtotal || 0) * 100);
+  const scopeOf = (step: AreaPlanStep) => (typeof step.item === "number" ? step.item : -1);
+  const withOwnRates = new Set(plan.map(scopeOf).filter((scope) => scope >= 0));
+  const baseOf = (scope: number) =>
+    scope >= 0
+      ? indexes.includes(scope) ? cents(scope) : 0
+      : indexes.filter((i) => !withOwnRates.has(i)).reduce((sum, i) => sum + cents(i), 0);
+  const lastOf = new Map<number, number>();
+  plan.forEach((step, i) => lastOf.set(scopeOf(step), i));
+  const used = new Map<number, number>();
+
+  return plan
+    .map((step, i) => {
+      const scope = scopeOf(step);
+      const base = baseOf(scope);
+      const before = used.get(scope) ?? 0;
+      const part = lastOf.get(scope) === i ? base - before : Math.round((base * step.percent) / 100);
+      used.set(scope, before + part);
+      return { step, part };
+    })
+    .filter(({ part }) => part > 0)
+    .map(({ step, part }, i) => ({
       ref: `a${i + 1}`,
       label: step.label,
-      amount: cents / 100,
+      amount: part / 100,
       due: step.due,
       days: step.due === "acceptance" ? (step.days ?? 0) : undefined,
       dueDate:
@@ -111,8 +136,7 @@ export function planRates(plan: AreaPlanStep[], total: number, day: string): Pla
           : step.due === "date" && step.date
             ? step.date
             : null,
-    };
-  });
+    }));
 }
 
 /** Le spunte che servono per poter accettare, secondo il tipo di cliente. */

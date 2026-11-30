@@ -142,6 +142,7 @@ export const it = {
     dueAcceptance: "entro {days} giorni dall'accettazione",
     dueAcceptanceNow: "all'accettazione",
     dueDelivery: "alla consegna",
+    dueStart: "all'avvio di questa fase",
     dueDate: "entro il {date}",
     jobTerms: "Condizioni di questo preventivo",
     docsTitle: "Da leggere prima di accettare",

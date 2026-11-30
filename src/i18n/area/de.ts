@@ -142,6 +142,7 @@ export const de: AreaMessages = {
     dueAcceptance: "innerhalb von {days} Tagen nach Annahme",
     dueAcceptanceNow: "bei Annahme",
     dueDelivery: "bei Lieferung",
+    dueStart: "bei Beginn dieser Phase",
     dueDate: "bis {date}",
     jobTerms: "Bedingungen dieses Angebots",
     docsTitle: "Vor der Annahme zu lesen",

@@ -140,6 +140,7 @@ export const ru: AreaMessages = {
     dueAcceptance: "в течение {days} дней после принятия",
     dueAcceptanceNow: "при принятии",
     dueDelivery: "при сдаче работы",
+    dueStart: "в начале этого этапа",
     dueDate: "до {date}",
     jobTerms: "Условия этой сметы",
     docsTitle: "Прочитайте перед принятием",

@@ -134,6 +134,7 @@ export const zh: AreaMessages = {
     dueAcceptance: "接受后 {days} 天内",
     dueAcceptanceNow: "接受时",
     dueDelivery: "交付时",
+    dueStart: "该阶段开始时",
     dueDate: "{date} 之前",
     jobTerms: "本报价的条件",
     docsTitle: "接受前请阅读",

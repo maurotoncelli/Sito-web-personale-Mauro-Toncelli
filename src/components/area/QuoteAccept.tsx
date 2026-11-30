@@ -74,13 +74,15 @@ export function QuoteAccept({
 
   const resolved = resolveSelection(items, selection);
   const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Rome" }).format(new Date());
-  const rates = resolved.ok ? planRates(accept.plan, resolved.total, today) : [];
+  const rates = resolved.ok ? planRates(accept.plan, items, resolved.indexes, today) : [];
   const first = rates[0]?.due === "acceptance" ? rates[0] : null;
   const required = requiredChecks(accept);
 
   const dueText = (rate: (typeof rates)[number]) =>
     rate.due === "delivery"
       ? t.dueDelivery
+      : rate.due === "start"
+        ? t.dueStart
       : rate.due === "acceptance"
         ? rate.days
           ? fill(t.dueAcceptance, { days: rate.days })

@@ -105,7 +105,7 @@ export async function POST(req: Request, ctx: Ctx) {
   if ((await recentEventCount(s.jobCode, ["quote_accepted"], 60)) >= 3) return bad("too-many", 429);
 
   const acceptedAt = new Date().toISOString();
-  const rates = planRates(accept.plan, resolved.total, todayInRome());
+  const rates = planRates(accept.plan, quote.items, resolved.indexes, todayInRome());
   const checks = {
     ...Object.fromEntries(required.map((key) => [key, true])),
     // Facoltative: valgono solo se il cliente le ha spuntate lui.
@@ -162,6 +162,8 @@ export async function POST(req: Request, ctx: Ctx) {
   const dueText = (r: (typeof rates)[number]) =>
     r.due === "delivery"
       ? t.dueDelivery
+      : r.due === "start" || !r.dueDate
+        ? t.dueStart
       : fill(t.dueDate, { date: longDate(r.dueDate, locale) });
   const docTitle = { terms: t.docTerms, withdrawal: t.docWithdrawal, privacy: t.docPrivacy };
   const checkText: Record<string, string> = {

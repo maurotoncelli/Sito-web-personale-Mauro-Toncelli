@@ -135,7 +135,10 @@ export type AreaPlanStep = {
   /** Parte del totale, in percento. La somma delle rate fa 100. */
   percent: number;
   /** Quando si paga: all'accettazione (entro `days` giorni), alla consegna, a una data. */
-  due: "acceptance" | "delivery" | "date";
+  /** «start»: quando parte quella parte del lavoro, senza data. */
+  due: "acceptance" | "delivery" | "date" | "start";
+  /** Se c'è: la rata vale solo per questa voce del preventivo (posizione in `items`). */
+  item?: number;
   days?: number;
   date?: string;
 };

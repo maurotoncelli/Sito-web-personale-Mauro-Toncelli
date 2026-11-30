@@ -134,6 +134,7 @@ export const ar: AreaMessages = {
     dueAcceptance: "خلال {days} أيام من القبول",
     dueAcceptanceNow: "عند القبول",
     dueDelivery: "عند التسليم",
+    dueStart: "عند بدء هذه المرحلة",
     dueDate: "قبل {date}",
     jobTerms: "شروط هذا العرض",
     docsTitle: "للقراءة قبل القبول",
