@@ -57,7 +57,9 @@ export function Header({
         </Link>
 
         {/* Nav estesa solo da lg (1024px): sotto — incluso iPad portrait a 768px —
-            non c'è spazio per logo + 5 voci + social senza sovrapposizioni */}
+            non c'è spazio per logo + 5 voci senza sovrapposizioni.
+            I social non stanno nella barra: solo nel menu mobile aperto,
+            nel footer e nella pagina contatti. */}
         <nav
           className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-7 lg:flex"
           aria-label="Principale"
@@ -79,7 +81,6 @@ export function Header({
         </nav>
 
         <div className="hidden items-center gap-5 lg:flex">
-          <SocialIcons />
           <LanguageSwitcher locale={locale} label={languageLabel} />
           <ThemeToggle />
         </div>
