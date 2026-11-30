@@ -221,8 +221,9 @@ export const es: AreaMessages = {
   privacy:
     "Esta página es personal: quien tiene el enlace ve esta información. No lo reenvíes a quien no deba verla.",
   entry: {
+    title: "Área personal",
     intro:
-      "Cada trabajo tiene su página personal. Ábrela desde el enlace que te envié, o pega aquí el enlace o su código.",
+      "Aquí sigues tu trabajo: en qué punto está, presupuesto, pagos y archivos. Abre la página desde el enlace que te envié, o pega aquí el enlace o su código.",
     label: "Enlace o código",
     submit: "Abrir",
     error: "Código no válido. Revisa el enlace que recibiste o escríbeme.",

@@ -221,8 +221,9 @@ export const fr: AreaMessages = {
   privacy:
     "Cette page est personnelle : toute personne qui a le lien voit ces informations. Ne le transmettez pas à qui ne doit pas les voir.",
   entry: {
+    title: "Espace client",
     intro:
-      "Chaque projet a sa page personnelle. Ouvrez-la depuis le lien que je vous ai envoyé, ou collez ici le lien ou son code.",
+      "Suivez ici votre projet : avancement, devis, paiements et fichiers. Ouvrez la page depuis le lien que je vous ai envoyé, ou collez ici le lien ou son code.",
     label: "Lien ou code",
     submit: "Ouvrir",
     error: "Code non valide. Vérifiez le lien reçu ou écrivez-moi.",

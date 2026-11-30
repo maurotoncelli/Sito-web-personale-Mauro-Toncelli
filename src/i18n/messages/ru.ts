@@ -579,6 +579,6 @@ export const ru: Messages = {
   },
   footer: {
     droneLink: "Технические услуги дрона",
-    proofLink: "Клиентская зона — Галерея пруфов",
+    proofLink: "Галерея пруфов",
   },
 };

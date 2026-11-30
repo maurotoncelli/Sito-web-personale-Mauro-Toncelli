@@ -220,8 +220,9 @@ export const en: AreaMessages = {
   privacy:
     "This page is personal: anyone with the link can see this information. Do not forward it to people who should not see it.",
   entry: {
+    title: "Client area",
     intro:
-      "Every job has its own personal page. Open it from the link I sent you, or paste the link or its code here.",
+      "Follow your job here: progress, quote, payments and files. Open the page from the link I sent you, or paste the link or its code here.",
     label: "Link or code",
     submit: "Open",
     error: "Invalid code. Check the link you received or write to me.",

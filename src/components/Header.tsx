@@ -13,10 +13,13 @@ export function Header({
   locale,
   nav,
   languageLabel,
+  areaLabel,
 }: {
   locale: string;
   nav: Messages["nav"];
   languageLabel: string;
+  /** Nome dell'area personale dei clienti; assente dove l'area è spenta. */
+  areaLabel?: string | null;
 }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
@@ -35,6 +38,9 @@ export function Header({
     { href: `/${locale}/about`, label: nav.about },
     { href: `/${locale}/contatti`, label: nav.contact },
   ];
+
+  const areaHref = `/${locale}/area`;
+  const areaActive = pathname === areaHref || pathname.startsWith(areaHref + "/");
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -81,6 +87,23 @@ export function Header({
         </nav>
 
         <div className="hidden items-center gap-5 lg:flex">
+          {/* Ingresso dei clienti: icona sempre, scritta solo dove c'è spazio (da xl). */}
+          {areaLabel && (
+            <Link
+              href={areaHref}
+              aria-label={areaLabel}
+              title={areaLabel}
+              className={`flex items-center gap-2 text-[13px] font-semibold tracking-[0.1em] uppercase text-foreground transition-opacity hover:opacity-70 ${
+                areaActive ? "underline decoration-wavy decoration-1 underline-offset-[6px]" : ""
+              }`}
+            >
+              <svg aria-hidden="true" viewBox="0 0 24 24" className="h-[18px] w-[18px]" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
+                <circle cx="12" cy="8" r="3.75" />
+                <path d="M4.5 20.25c.9-3.6 3.9-5.5 7.5-5.5s6.6 1.9 7.5 5.5" />
+              </svg>
+              <span className="hidden xl:inline">{areaLabel}</span>
+            </Link>
+          )}
           <LanguageSwitcher locale={locale} label={languageLabel} />
           <ThemeToggle />
         </div>
@@ -129,6 +152,15 @@ export function Header({
               {item.label}
             </Link>
           ))}
+          {areaLabel && (
+            <Link
+              href={areaHref}
+              onClick={() => setOpen(false)}
+              className="border-b border-border py-4 text-xl font-semibold tracking-[0.1em] uppercase"
+            >
+              {areaLabel}
+            </Link>
+          )}
           <SocialIcons className="mt-8" />
         </nav>
       )}

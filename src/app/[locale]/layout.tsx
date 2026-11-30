@@ -9,6 +9,8 @@ import { Analytics } from "@/components/Analytics";
 import { CookieBanner } from "@/components/CookieBanner";
 import { site, siteSameAs } from "@/data/site";
 import { getMessages, isLocale, isRtlLocale, locales } from "@/i18n";
+import { getAreaMessages } from "@/i18n/area";
+import { areaEnabled } from "@/lib/area/db";
 import { localBusinessNode, pageAlternates } from "@/lib/seo";
 
 const mukta = Mukta({
@@ -126,6 +128,8 @@ export default async function LocaleLayout({
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const m = getMessages(locale);
+  // Ingresso dell'area personale: compare solo dove l'area è accesa.
+  const areaLabel = areaEnabled() ? getAreaMessages(locale).entry.title : null;
   const dir = isRtlLocale(locale) ? "rtl" : "ltr";
   const fontVars = [
     mukta.variable,
@@ -153,9 +157,9 @@ export default async function LocaleLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
         />
         <IrisLoader />
-        <Header locale={locale} nav={m.nav} languageLabel={m.common.language} />
+        <Header locale={locale} nav={m.nav} languageLabel={m.common.language} areaLabel={areaLabel} />
         <main className="flex-1">{children}</main>
-        <Footer locale={locale} nav={m.nav} claim={m.brand.claim} locations={m.brand.locations} droneLink={m.footer.droneLink} proofLink={m.footer.proofLink} cookiePrefsLabel={m.cookies.prefsLink} />
+        <Footer locale={locale} nav={m.nav} areaLabel={areaLabel} claim={m.brand.claim} locations={m.brand.locations} droneLink={m.footer.droneLink} proofLink={m.footer.proofLink} cookiePrefsLabel={m.cookies.prefsLink} />
         <CookieBanner t={m.cookies} />
         <Analytics />
       </body>

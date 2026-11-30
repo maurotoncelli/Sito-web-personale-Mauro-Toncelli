@@ -579,6 +579,6 @@ export const es: Messages = {
   },
   footer: {
     droneLink: "Servicios técnicos con dron",
-    proofLink: "Área de clientes — Proof gallery",
+    proofLink: "Proof gallery",
   },
 };

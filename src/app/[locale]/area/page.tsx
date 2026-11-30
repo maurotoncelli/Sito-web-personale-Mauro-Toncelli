@@ -18,7 +18,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = getAreaMessages(locale);
-  return { title: t.metaTitle, robots: { index: false, follow: false }, alternates: {} };
+  return { title: t.entry.title, robots: { index: false, follow: false }, alternates: {} };
 }
 
 export default async function AreaEntryPage({
@@ -45,7 +45,7 @@ export default async function AreaEntryPage({
   return (
     <div className="mx-auto flex max-w-md flex-col justify-center px-5 py-24 md:py-32">
       <p className="eyebrow">Mauro Toncelli</p>
-      <h1 className="mt-2 text-3xl md:text-4xl">{t.metaTitle}</h1>
+      <h1 className="mt-2 text-3xl md:text-4xl">{t.entry.title}</h1>
       <p className="mt-4 text-muted">{t.entry.intro}</p>
 
       <form action={open} className="mt-8 flex flex-col gap-4">

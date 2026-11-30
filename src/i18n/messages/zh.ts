@@ -579,6 +579,6 @@ export const zh: Messages = {
   },
   footer: {
     droneLink: "技术无人机服务",
-    proofLink: "客户区 — 样片图库",
+    proofLink: "样片图库",
   },
 };

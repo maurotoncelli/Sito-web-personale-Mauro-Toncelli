@@ -579,6 +579,6 @@ export const ar: Messages = {
   },
   footer: {
     droneLink: "خدمات الدرون التقنية",
-    proofLink: "منطقة العملاء — معرض العيّنات",
+    proofLink: "معرض العيّنات",
   },
 };

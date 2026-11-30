@@ -579,7 +579,7 @@ export const it = {
   },
   footer: {
     droneLink: "Servizi tecnici con drone",
-    proofLink: "Area clienti — Proof gallery",
+    proofLink: "Proof gallery",
   },
 };
 

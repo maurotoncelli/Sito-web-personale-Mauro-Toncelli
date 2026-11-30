@@ -12,6 +12,7 @@ export function Footer({
   droneLink,
   proofLink,
   cookiePrefsLabel,
+  areaLabel,
 }: {
   locale: string;
   nav: Messages["nav"];
@@ -20,6 +21,7 @@ export function Footer({
   droneLink: string;
   proofLink: string;
   cookiePrefsLabel: string;
+  areaLabel?: string | null;
 }) {
   const items = [
     { href: `/${locale}/portfolio`, label: nav.portfolio },
@@ -48,6 +50,14 @@ export function Footer({
               {item.label}
             </Link>
           ))}
+          {areaLabel && (
+            <Link
+              href={`/${locale}/area`}
+              className="text-[13px] font-medium tracking-[0.1em] uppercase text-muted transition-colors hover:text-foreground"
+            >
+              {areaLabel}
+            </Link>
+          )}
           <Link
             href={`/${locale}/servizi/drone`}
             className="text-[13px] font-medium tracking-[0.1em] uppercase text-muted transition-colors hover:text-foreground"

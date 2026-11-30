@@ -222,8 +222,9 @@ export const it = {
   privacy:
     "Questa pagina è personale: chi ha il link vede queste informazioni. Non inoltrarlo a chi non deve vederle.",
   entry: {
+    title: "Area personale",
     intro:
-      "Ogni lavoro ha la sua pagina personale. Aprila dal link che ti ho mandato, oppure incolla qui il link o il suo codice.",
+      "Qui segui il tuo lavoro: a che punto è, preventivo, pagamenti e file. Apri la pagina dal link che ti ho mandato, oppure incolla qui il link o il suo codice.",
     label: "Link o codice",
     submit: "Apri",
     error: "Codice non valido. Controlla il link che hai ricevuto oppure scrivimi.",

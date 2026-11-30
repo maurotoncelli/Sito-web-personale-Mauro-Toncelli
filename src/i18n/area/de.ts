@@ -222,8 +222,9 @@ export const de: AreaMessages = {
   privacy:
     "Diese Seite ist persönlich: Wer den Link hat, sieht diese Informationen. Leiten Sie ihn nicht an Unbefugte weiter.",
   entry: {
+    title: "Kundenbereich",
     intro:
-      "Jeder Auftrag hat seine eigene Seite. Öffnen Sie sie über den Link, den ich Ihnen geschickt habe, oder fügen Sie hier den Link oder seinen Code ein.",
+      "Hier verfolgen Sie Ihren Auftrag: Stand, Angebot, Zahlungen und Dateien. Öffnen Sie die Seite über den Link, den ich Ihnen geschickt habe, oder fügen Sie hier den Link oder seinen Code ein.",
     label: "Link oder Code",
     submit: "Öffnen",
     error: "Ungültiger Code. Prüfen Sie den erhaltenen Link oder schreiben Sie mir.",
