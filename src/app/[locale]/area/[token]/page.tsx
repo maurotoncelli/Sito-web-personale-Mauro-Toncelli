@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { DeliveryGallery, type GalleryItem } from "@/components/area/DeliveryGallery";
 import { DownloadButton } from "@/components/area/DownloadButton";
 import { NoteActions } from "@/components/area/NoteActions";
+import { QuoteAccept } from "@/components/area/QuoteAccept";
 import { RatePay } from "@/components/area/RatePay";
 import { buttonPrimary, buttonSecondary, type AreaAuth } from "@/components/area/api";
 import { getMessages, isLocale } from "@/i18n";
@@ -123,11 +124,15 @@ export default async function AreaJobPage({ params, searchParams }: Props) {
 
   const deliveries = await Promise.all(view.deliveries.map((d) => prepareDelivery(d)));
 
+  // Un preventivo ancora da accettare è la prima cosa della pagina.
+  const quoteFirst = view.quote.status === "open" || view.quote.status === "expired";
+  const hasQuote = Boolean(s.quote && s.quote.items.length > 0);
   const sections = [
+    quoteFirst && hasQuote && "preventivo",
     view.rates.length > 0 && "pagamenti",
     deliveries.length > 0 && "file",
     view.notes.length > 0 && "brief",
-    s.quote && s.quote.items.length > 0 && "preventivo",
+    !quoteFirst && hasQuote && "preventivo",
     s.documents.length > 0 && "documenti",
     s.updates.length > 0 && "aggiornamenti",
     s.info && "info",
@@ -147,8 +152,149 @@ export default async function AreaJobPage({ params, searchParams }: Props) {
     { label: t.facts.when, value: when },
     { label: t.facts.where, value: where },
     { label: t.facts.delivery, value: longDate(s.dates.delivery, locale) },
-    { label: t.facts.total, value: s.total ? cash(s.total) : "" },
+    // Finché il cliente sceglie le opzioni, il totale è quello che compone lui.
+    {
+      label: t.facts.total,
+      // Appena accettato vale il totale accettato, anche se FlowDesk non l'ha ancora registrato.
+      value: quoteFirst
+        ? ""
+        : view.quote.accepted?.pending
+          ? cash(view.quote.accepted.total)
+          : s.total
+            ? cash(s.total)
+            : "",
+    },
   ].filter((f) => f.value);
+
+  const accepted = view.quote.accepted;
+  const quoteSection = s.quote && hasQuote && (
+    <Section id="preventivo" number={number("preventivo")} title={t.quote.title}>
+      {view.quote.status === "open" && s.quote.accept ? (
+        <QuoteAccept
+          auth={auth}
+          items={s.quote.items}
+          accept={s.quote.accept}
+          currency={s.currency}
+          validUntil={s.quote.validUntil}
+          jobTerms={s.quote.terms}
+          questionAt={view.quote.questionAt ? dateTime(view.quote.questionAt, locale) : undefined}
+          previewNote={t.previewBanner}
+          t={t.quote}
+        />
+      ) : accepted ? (
+        <div className="max-w-4xl">
+          <div className="border border-emerald-600/40 bg-emerald-500/10 p-5 md:p-7">
+            <p className="text-lg font-medium">
+              {fill(t.quote.acceptedBy, { name: accepted.name, date: dateTime(accepted.at, locale) })}
+            </p>
+            {accepted.pending && <p className="mt-2 text-sm">{t.quote.acceptedPending}</p>}
+          </div>
+          <ul className="mt-6 divide-y divide-border border-y border-border">
+            {accepted.items.map((item, i) => (
+              <li key={i} className="flex flex-wrap items-start justify-between gap-x-8 gap-y-1 py-4">
+                <p className="min-w-0 max-w-2xl font-medium">{item.name}</p>
+                <p className="font-medium">{cash(item.subtotal)}</p>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-5 text-xl font-bold">
+            {t.quote.acceptedTotal} {cash(accepted.total)}
+          </p>
+          {s.quote.accept?.priceNote && (
+            <p className="mt-1 text-sm text-muted">{s.quote.accept.priceNote}</p>
+          )}
+          <p className="mt-4 text-sm text-muted">
+            {t.quote.acceptedHash}:{" "}
+            <span className="break-all" dir="ltr">
+              {accepted.recordHash}
+            </span>
+          </p>
+          {(s.quote.terms || (s.quote.accept?.documents.length ?? 0) > 0) && (
+            <div className="mt-8 border-t border-border">
+              {[
+                ...(s.quote.terms ? [{ key: "job", title: t.quote.jobTerms, text: s.quote.terms }] : []),
+                ...(s.quote.accept?.documents ?? []).map((doc) => ({
+                  key: doc.id,
+                  title: `${{ terms: t.quote.docTerms, withdrawal: t.quote.docWithdrawal, privacy: t.quote.docPrivacy }[doc.id]} · ${fill(t.quote.docVersion, { n: doc.version })}`,
+                  text: doc.text,
+                })),
+              ].map((doc) => (
+                <details key={doc.key} className="group border-b border-border">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 font-medium [&::-webkit-details-marker]:hidden">
+                    {doc.title}
+                    <span aria-hidden="true" className="text-muted transition-transform group-open:rotate-45">
+                      +
+                    </span>
+                  </summary>
+                  <div
+                    className="max-h-[28rem] overflow-y-auto pb-5 pe-2 text-sm whitespace-pre-line text-muted"
+                    lang="it"
+                    dir="ltr"
+                  >
+                    {doc.text}
+                  </div>
+                </details>
+              ))}
+            </div>
+          )}
+        </div>
+      ) : (
+        <>
+          {view.quote.status === "expired" && (
+            <p className="mb-6 max-w-3xl border border-amber-600/40 bg-amber-500/10 px-4 py-3">
+              {fill(t.quote.expired, { date: longDate(s.quote.validUntil, locale) })}
+            </p>
+          )}
+            <ul className="max-w-4xl divide-y divide-border border-y border-border">
+              {s.quote.items.map((item, i) => (
+                <li key={i} className="flex flex-wrap items-start justify-between gap-x-8 gap-y-1 py-4">
+                  <div className="min-w-0 max-w-2xl">
+                    <p className="font-medium">
+                      {item.name}
+                      {item.optionGroup && (
+                        <span className="ms-3 text-[11px] tracking-[0.15em] uppercase text-muted">
+                          {fill(t.quote.option, { group: item.optionGroup })}
+                        </span>
+                      )}
+                      {item.isOptional && (
+                        <span className="ms-3 text-[11px] tracking-[0.15em] uppercase text-muted">
+                          {t.quote.optional}
+                        </span>
+                      )}
+                    </p>
+                    {item.description && (
+                      <p className="mt-1 whitespace-pre-line text-sm text-muted">{item.description}</p>
+                    )}
+                    {item.quantity && item.rate && item.quantity !== 1 ? (
+                      <p className="mt-1 text-sm text-muted" dir="ltr">
+                        {item.quantity} {item.unit ?? ""} × {cash(item.rate)}
+                      </p>
+                    ) : null}
+                  </div>
+                  <p className="font-medium">{cash(item.subtotal)}</p>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-5 text-xl font-bold">
+              {s.quote.min !== s.quote.max
+                ? fill(t.quote.range, { min: cash(s.quote.min), max: cash(s.quote.max) })
+                : `${t.quote.total} ${cash(s.quote.max)}`}
+            </p>
+            {s.quote.validUntil && (
+              <p className="mt-1 text-sm text-muted">
+                {fill(t.quote.validUntil, { date: longDate(s.quote.validUntil, locale) })}
+              </p>
+            )}
+            {s.quote.terms && (
+              <div className="mt-8 max-w-3xl">
+                <h3 className="text-base">{t.quote.terms}</h3>
+                <p className="mt-2 whitespace-pre-line text-sm text-muted">{s.quote.terms}</p>
+              </div>
+            )}
+        </>
+      )}
+    </Section>
+  );
 
   return (
     <div className="mx-auto max-w-[1400px] px-5 py-16 md:px-8 md:py-24">
@@ -167,7 +313,7 @@ export default async function AreaJobPage({ params, searchParams }: Props) {
         <div>
           <p className="eyebrow">
             {t.eyebrow}
-            {s.kind === "quote" && ` · ${t.quoteTag}`}
+            {s.kind === "quote" && ` · ${accepted ? t.quote.acceptedTitle : t.quoteTag}`}
           </p>
           <h1 className="mt-2 text-3xl md:text-5xl">{s.title}</h1>
           <p className="mt-4 text-sm text-muted">
@@ -215,6 +361,8 @@ export default async function AreaJobPage({ params, searchParams }: Props) {
           </ol>
         </nav>
       )}
+
+      {quoteFirst && quoteSection}
 
       {view.rates.length > 0 && (
         <Section id="pagamenti" number={number("pagamenti")} title={t.pay.title}>
@@ -467,56 +615,7 @@ export default async function AreaJobPage({ params, searchParams }: Props) {
         </Section>
       )}
 
-      {s.quote && s.quote.items.length > 0 && (
-        <Section id="preventivo" number={number("preventivo")} title={t.quote.title}>
-          <ul className="max-w-4xl divide-y divide-border border-y border-border">
-            {s.quote.items.map((item, i) => (
-              <li key={i} className="flex flex-wrap items-start justify-between gap-x-8 gap-y-1 py-4">
-                <div className="min-w-0 max-w-2xl">
-                  <p className="font-medium">
-                    {item.name}
-                    {item.optionGroup && (
-                      <span className="ms-3 text-[11px] tracking-[0.15em] uppercase text-muted">
-                        {fill(t.quote.option, { group: item.optionGroup })}
-                      </span>
-                    )}
-                    {item.isOptional && (
-                      <span className="ms-3 text-[11px] tracking-[0.15em] uppercase text-muted">
-                        {t.quote.optional}
-                      </span>
-                    )}
-                  </p>
-                  {item.description && (
-                    <p className="mt-1 whitespace-pre-line text-sm text-muted">{item.description}</p>
-                  )}
-                  {item.quantity && item.rate && item.quantity !== 1 ? (
-                    <p className="mt-1 text-sm text-muted" dir="ltr">
-                      {item.quantity} {item.unit ?? ""} × {cash(item.rate)}
-                    </p>
-                  ) : null}
-                </div>
-                <p className="font-medium">{cash(item.subtotal)}</p>
-              </li>
-            ))}
-          </ul>
-          <p className="mt-5 text-xl font-bold">
-            {s.quote.min !== s.quote.max
-              ? fill(t.quote.range, { min: cash(s.quote.min), max: cash(s.quote.max) })
-              : `${t.quote.total} ${cash(s.quote.max)}`}
-          </p>
-          {s.quote.validUntil && (
-            <p className="mt-1 text-sm text-muted">
-              {fill(t.quote.validUntil, { date: longDate(s.quote.validUntil, locale) })}
-            </p>
-          )}
-          {s.quote.terms && (
-            <div className="mt-8 max-w-3xl">
-              <h3 className="text-base">{t.quote.terms}</h3>
-              <p className="mt-2 whitespace-pre-line text-sm text-muted">{s.quote.terms}</p>
-            </div>
-          )}
-        </Section>
-      )}
+      {!quoteFirst && quoteSection}
 
       {s.documents.length > 0 && (
         <Section id="documenti" number={number("documenti")} title={t.docs.title}>
@@ -616,7 +715,10 @@ function NextBox({
   let text = t.next.none;
   let cta: { href: string; label: string } | null = null;
 
-  if (next.kind === "pay") {
+  if (next.kind === "quote") {
+    text = t.quote.next;
+    cta = { href: "#preventivo", label: t.quote.nextCta };
+  } else if (next.kind === "pay") {
     const values = {
       rate: rateName(next.rate),
       amount: cash(next.rate.amount),

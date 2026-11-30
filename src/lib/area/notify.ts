@@ -7,6 +7,46 @@ import { site } from "@/data/site";
  * casella SMTP del modulo contatti. Se l'invio fallisce non blocca il cliente:
  * l'evento è comunque nel registro e FlowDesk lo rilegge.
  */
+function transport() {
+  const { SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS } = process.env;
+  if (!SMTP_HOST || !SMTP_USER || !SMTP_PASS) return null;
+  const port = Number(SMTP_PORT ?? 465);
+  return {
+    from: SMTP_USER,
+    mailer: nodemailer.createTransport({
+      host: SMTP_HOST,
+      port,
+      secure: port === 465,
+      auth: { user: SMTP_USER, pass: SMTP_PASS },
+    }),
+  };
+}
+
+/**
+ * Email al cliente: la conferma del preventivo accettato, con dentro tutto
+ * quello che ha accettato (è il «supporto durevole» che la legge chiede per i
+ * contratti a distanza). Mauro la riceve in copia nascosta. Se non parte,
+ * chi chiama lo segna e FlowDesk avvisa Mauro di mandarla a mano.
+ */
+export async function sendClientMail(to: string, subject: string, lines: string[]): Promise<boolean> {
+  const t = transport();
+  if (!t) return false;
+  try {
+    await t.mailer.sendMail({
+      from: `"${site.name}" <${t.from}>`,
+      to,
+      bcc: process.env.AREA_NOTIFY_EMAIL || site.email,
+      replyTo: site.email,
+      subject,
+      text: lines.join("\n"),
+    });
+    return true;
+  } catch (err) {
+    console.error("area client mail failed:", err);
+    return false;
+  }
+}
+
 export async function notifyOwner(subject: string, lines: string[]): Promise<boolean> {
   const { SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS } = process.env;
   if (!SMTP_HOST || !SMTP_USER || !SMTP_PASS) return false;

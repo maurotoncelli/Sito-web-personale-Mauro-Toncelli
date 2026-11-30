@@ -3,7 +3,7 @@ export type AreaAuth = { token: string; preview?: string; locale: string };
 
 export async function areaPost<T = Record<string, unknown>>(
   auth: AreaAuth,
-  action: "transfer" | "note" | "download" | "pay",
+  action: "transfer" | "note" | "download" | "pay" | "quote",
   body: Record<string, unknown>
 ): Promise<T> {
   const res = await fetch(`/api/area/c/${auth.token}/${action}`, {

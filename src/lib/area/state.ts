@@ -6,6 +6,7 @@ import type {
   AreaSnapshot,
   AreaUnlockRule,
 } from "./types";
+import { ratesFromRecord } from "./quote";
 
 /**
  * Stato mostrato al cliente = copia scritta da FlowDesk + eventi online.
@@ -15,7 +16,9 @@ import type {
  *   copia di FlowDesk dice ancora di no;
  * - il bonifico dichiarato dal cliente NON sblocca nulla: mette solo la rata
  *   «in verifica» finché Mauro non la segna pagata;
- * - lo sblocco di una consegna si calcola qui, a ogni richiesta.
+ * - lo sblocco di una consegna si calcola qui, a ogni richiesta;
+ * - un preventivo accettato dalla pagina è accettato da subito, e le sue rate
+ *   si vedono (e si pagano) anche prima che FlowDesk le registri.
  */
 
 const REVIEW_DAYS = 10;
@@ -45,7 +48,29 @@ export type DeliveryView = AreaDelivery & {
   downloads: number;
 };
 
+/**
+ * Preventivo accettabile dalla pagina.
+ * - none: non c'è niente da accettare;
+ * - open: il cliente può accettare adesso;
+ * - expired: era accettabile ma la validità è passata;
+ * - accepted: accettato (pending = FlowDesk non l'ha ancora registrato).
+ */
+export type QuoteView = {
+  status: "none" | "open" | "expired" | "accepted";
+  accepted: {
+    name: string;
+    at: string;
+    total: number;
+    items: { name: string; subtotal: number }[];
+    recordHash: string;
+    pending: boolean;
+  } | null;
+  /** Ultima domanda o richiesta di modifica mandata dal cliente. */
+  questionAt: string | null;
+};
+
 export type NextAction =
+  | { kind: "quote" }
   | { kind: "pay"; rate: RateView; delivery: DeliveryView | null }
   | { kind: "confirm"; note: NoteView }
   | { kind: "download"; delivery: DeliveryView }
@@ -56,6 +81,7 @@ export type AreaView = {
   rates: RateView[];
   notes: NoteView[];
   deliveries: DeliveryView[];
+  quote: QuoteView;
   totalDue: number;
   totalPaid: number;
   next: NextAction;
@@ -101,15 +127,25 @@ export function buildView(snapshot: AreaSnapshot, events: AreaEvent[], now = new
   }
   const downloads = new Map<string, number>();
 
+  const quote = quoteView(snapshot, events, today);
+  // Rate nate dall'accettazione: finché FlowDesk non le registra si usano
+  // quelle scritte nella copia accettata, con il loro nome provvisorio.
+  const baseRates =
+    snapshot.rates.length === 0 && quote.accepted?.pending ? quote.pendingRates : snapshot.rates;
+  // Un evento scritto con il nome provvisorio («a1») vale per la rata vera.
+  const alias = new Map<string, string>();
+  for (const r of baseRates) if (r.ref) alias.set(r.ref, r.id);
+  const rateKey = (id: string) => alias.get(id) ?? id;
+
   for (const e of events) {
     const d = e.data as Record<string, string | undefined>;
     if (e.type === "payment_succeeded" && d.rateId) {
-      paidOnline.set(d.rateId, e.createdAt);
-      refunded.delete(d.rateId);
+      paidOnline.set(rateKey(d.rateId), e.createdAt);
+      refunded.delete(rateKey(d.rateId));
     } else if (e.type === "payment_refunded" && d.rateId) {
-      refunded.add(d.rateId);
+      refunded.add(rateKey(d.rateId));
     } else if (e.type === "transfer_declared" && d.rateId) {
-      declared.set(d.rateId, e.createdAt);
+      declared.set(rateKey(d.rateId), e.createdAt);
     } else if (e.type === "note_acknowledged" && d.noteId) {
       acks.set(d.noteId, { at: e.createdAt, name: d.name ?? "", hash: d.hash ?? "" });
     } else if (e.type === "note_comment" && d.noteId && d.text && !knownComments.has(e.id)) {
@@ -128,7 +164,7 @@ export function buildView(snapshot: AreaSnapshot, events: AreaEvent[], now = new
   }
   const hasAllRuleDelivery = snapshot.deliveries.some((d) => d.rule.kind === "all" && !d.forcedUnlock);
 
-  const rates: RateView[] = snapshot.rates.map((r) => {
+  const rates: RateView[] = baseRates.map((r) => {
     const onlineAt = paidOnline.get(r.id);
     const isPaid = r.status === "paid" || (Boolean(onlineAt) && !refunded.has(r.id));
     const declaredAt = declared.get(r.id) ?? null;
@@ -199,9 +235,66 @@ export function buildView(snapshot: AreaSnapshot, events: AreaEvent[], now = new
     rates,
     notes,
     deliveries,
+    quote: { status: quote.status, accepted: quote.accepted, questionAt: quote.questionAt },
     totalDue,
     totalPaid,
-    next: nextAction(rates, notes, deliveries),
+    next: quote.status === "open" ? { kind: "quote" } : nextAction(rates, notes, deliveries),
+  };
+}
+
+function quoteView(
+  snapshot: AreaSnapshot,
+  events: AreaEvent[],
+  today: string
+): QuoteView & { pendingRates: AreaRate[] } {
+  const accept = snapshot.quote?.accept;
+  let questionAt: string | null = null;
+  for (const e of events) if (e.type === "quote_change_requested") questionAt = e.createdAt;
+  const none = { status: "none" as const, accepted: null, questionAt, pendingRates: [] };
+  if (!accept) return none;
+
+  if (accept.accepted) {
+    const a = accept.accepted;
+    return {
+      status: "accepted",
+      accepted: { name: a.name, at: a.at, total: a.total, items: a.items, recordHash: a.recordHash, pending: false },
+      questionAt,
+      pendingRates: [],
+    };
+  }
+  if (!accept.open) return none;
+
+  // Accettazione fatta sulla pagina e non ancora letta da FlowDesk: vale se
+  // riguarda proprio questa versione del preventivo.
+  const event = [...events]
+    .reverse()
+    .find((e) => e.type === "quote_accepted" && e.data.version === accept.version);
+  if (event) {
+    let record: { items?: { name?: string; subtotal?: number }[]; rates?: unknown } = {};
+    try {
+      record = JSON.parse(String(event.data.recordJson ?? "{}"));
+    } catch {}
+    return {
+      status: "accepted",
+      accepted: {
+        name: String(event.data.name ?? ""),
+        at: event.createdAt,
+        total: Number(event.data.total) || 0,
+        items: (record.items ?? []).map((it) => ({ name: String(it.name ?? ""), subtotal: Number(it.subtotal) || 0 })),
+        recordHash: String(event.data.recordHash ?? ""),
+        pending: true,
+      },
+      questionAt,
+      pendingRates: ratesFromRecord(snapshot.jobCode, record.rates),
+    };
+  }
+
+  const validUntil = snapshot.quote?.validUntil;
+  return {
+    status: validUntil && validUntil < today ? "expired" : "open",
+    accepted: null,
+    questionAt,
+    pendingRates: [],
   };
 }
 

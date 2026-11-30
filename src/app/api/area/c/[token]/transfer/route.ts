@@ -17,7 +17,9 @@ export async function POST(req: Request, ctx: Ctx) {
   if (c instanceof Response) return c;
 
   const rateId = cleanText(c.body.rateId, 40);
-  const rate = c.view.rates.find((r) => r.id === rateId);
+  // Vale anche il nome provvisorio («a1») di una rata nata da un preventivo
+  // accettato: la pagina del cliente può essere rimasta aperta da prima.
+  const rate = c.view.rates.find((r) => r.id === rateId || r.ref === rateId);
   if (!rate || !rate.payable) return Response.json({ error: "bad-rate" }, { status: 400 });
   if (rate.state === "paid" || rate.state === "review") {
     return Response.json({ ok: true, state: rate.state });

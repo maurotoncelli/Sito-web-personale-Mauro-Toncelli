@@ -62,6 +62,23 @@ export function validateSnapshot(jobCode: string, s: unknown): string | null {
   for (const doc of snap.documents!) {
     if (badKey(doc.key)) return `documento fuori dalla cartella del lavoro: ${doc.name}`;
   }
+  // Preventivo accettabile: senza versione, rate o testi non si può accettare nulla.
+  const accept = snap.quote?.accept;
+  if (accept) {
+    if (typeof accept.version !== "string" || !accept.version) return "preventivo senza versione";
+    if (accept.clientType !== "consumer" && accept.clientType !== "business") return "tipo di cliente non valido";
+    if (!Array.isArray(accept.plan) || !Array.isArray(accept.documents)) return "preventivo senza rate o testi";
+    if (accept.open) {
+      const sum = accept.plan.reduce((total, step) => total + (Number(step?.percent) || 0), 0);
+      if (Math.abs(sum - 100) > 0.001) return "le rate del preventivo non fanno 100%";
+      if (!accept.documents.some((d) => d.id === "terms" && d.text)) return "mancano le condizioni generali";
+    }
+    for (const doc of accept.documents) {
+      if (!["terms", "withdrawal", "privacy"].includes(doc.id) || typeof doc.text !== "string") {
+        return "testo legale non riconosciuto";
+      }
+    }
+  }
   for (const n of snap.notes!) {
     if (!n.id || typeof n.text !== "string" || !n.hash) return "annotazione incompleta";
   }

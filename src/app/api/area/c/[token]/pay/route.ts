@@ -22,7 +22,9 @@ export async function POST(req: Request, ctx: Ctx) {
   const c = await clientContext(req, token);
   if (c instanceof Response) return c;
 
-  const rate = c.view.rates.find((r) => r.id === cleanText(c.body.rateId, 40));
+  const rateId = cleanText(c.body.rateId, 40);
+  // Vale anche il nome provvisorio («a1») di una rata nata da un preventivo accettato.
+  const rate = c.view.rates.find((r) => r.id === rateId || r.ref === rateId);
   if (!rate || !rate.payable || rate.amount <= 0) {
     return Response.json({ error: "bad-rate" }, { status: 400 });
   }

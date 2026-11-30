@@ -22,6 +22,12 @@ export type AreaRate = {
   reference: string;
   /** false = importo ancora da definire: si vede ma non si paga. */
   payable: boolean;
+  /**
+   * Nome («a1», «a2»…) che la rata aveva sulla pagina quando è nata da un
+   * preventivo accettato online, prima che FlowDesk la registrasse. Gli eventi
+   * scritti con quel nome valgono per questa rata.
+   */
+  ref?: string;
 };
 
 export type AreaFileRef = {
@@ -123,6 +129,53 @@ export type AreaQuoteItem = {
   isOptional?: boolean;
 };
 
+/** Una rata dello schema di pagamento proposto con il preventivo. */
+export type AreaPlanStep = {
+  label: string;
+  /** Parte del totale, in percento. La somma delle rate fa 100. */
+  percent: number;
+  /** Quando si paga: all'accettazione (entro `days` giorni), alla consegna, a una data. */
+  due: "acceptance" | "delivery" | "date";
+  days?: number;
+  date?: string;
+};
+
+/** Testo legale che il cliente legge prima di accettare. Sempre in italiano. */
+export type AreaLegalDocument = {
+  id: "terms" | "withdrawal" | "privacy";
+  text: string;
+  version: number;
+};
+
+/**
+ * Preventivo che il cliente può accettare dalla pagina. C'è solo se Mauro lo
+ * ha acceso sul lavoro in FlowDesk, oppure se è già stato accettato.
+ */
+export type AreaQuoteAccept = {
+  /** true = adesso si può accettare. */
+  open: boolean;
+  /** Impronta di tutto ciò che si accetta: voci, rate, testi. */
+  version: string;
+  clientType: "consumer" | "business";
+  plan: AreaPlanStep[];
+  /** Nota accanto al totale, es. sull'IVA. */
+  priceNote?: string;
+  /** true = si chiede anche il consenso, facoltativo, all'uso delle immagini nel portfolio. */
+  askPortfolio?: boolean;
+  documents: AreaLegalDocument[];
+  /** Elenco delle clausole che un'azienda approva in modo specifico. */
+  businessClauses?: string;
+  /** Accettazione già registrata in FlowDesk. */
+  accepted?: {
+    name: string;
+    at: string;
+    total: number;
+    items: { name: string; subtotal: number }[];
+    recordHash: string;
+    eventId?: string;
+  } | null;
+};
+
 export type AreaSnapshot = {
   v: 1;
   jobCode: string;
@@ -146,6 +199,7 @@ export type AreaSnapshot = {
     validUntil?: string | null;
     min: number;
     max: number;
+    accept?: AreaQuoteAccept;
   } | null;
   rates: AreaRate[];
   bank?: { beneficiary: string; iban: string; bic?: string; bankName?: string } | null;
@@ -175,7 +229,10 @@ export type AreaEventType =
   | "file_downloaded"
   | "checkout_started"
   | "payment_succeeded"
-  | "payment_refunded";
+  | "payment_refunded"
+  | "quote_accepted"
+  | "quote_confirmation_sent"
+  | "quote_change_requested";
 
 export type AreaEvent = {
   id: string;
@@ -192,4 +249,5 @@ export const STATE_EVENT_TYPES: AreaEventType[] = [
   "note_comment",
   "payment_succeeded",
   "payment_refunded",
+  "quote_accepted",
 ];
