@@ -132,6 +132,8 @@ export const de: AreaMessages = {
     terms: "Bedingungen",
     next: "Ihr Angebot ist bereit: Lesen Sie es in Ruhe und wählen Sie die Optionen. Wenn es für Sie passt, können Sie es hier annehmen.",
     nextCta: "Zum Angebot",
+    readMore: "Mehr lesen",
+    readLess: "Schließen",
     intro: "Lesen Sie die Positionen und wählen Sie, was Sie brauchen: Summe und Zahlungen passen sich bei der Auswahl an. Wenn alles passt, können Sie unten bestätigen.",
     included: "Enthalten",
     add: "Hinzufügen",

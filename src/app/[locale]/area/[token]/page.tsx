@@ -5,6 +5,7 @@ import { DeliveryGallery, type GalleryItem } from "@/components/area/DeliveryGal
 import { DownloadButton } from "@/components/area/DownloadButton";
 import { NoteActions } from "@/components/area/NoteActions";
 import { QuoteAccept } from "@/components/area/QuoteAccept";
+import { ReadMore } from "@/components/area/ReadMore";
 import { RatePay } from "@/components/area/RatePay";
 import { buttonPrimary, buttonSecondary, type AreaAuth } from "@/components/area/api";
 import { getMessages, isLocale } from "@/i18n";
@@ -219,21 +220,13 @@ export default async function AreaJobPage({ params, searchParams }: Props) {
                   text: doc.text,
                 })),
               ].map((doc) => (
-                <details key={doc.key} className="group border-b border-border">
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 font-medium [&::-webkit-details-marker]:hidden">
-                    {doc.title}
-                    <span aria-hidden="true" className="text-muted transition-transform group-open:rotate-45">
-                      +
-                    </span>
-                  </summary>
-                  <div
-                    className="max-h-[28rem] overflow-y-auto pb-5 pe-2 text-sm whitespace-pre-line text-muted"
-                    lang="it"
-                    dir="ltr"
-                  >
-                    {doc.text}
-                  </div>
-                </details>
+                <ReadMore
+                  key={doc.key}
+                  title={doc.title}
+                  text={doc.text}
+                  more={t.quote.readMore}
+                  less={t.quote.readLess}
+                />
               ))}
             </div>
           )}

@@ -124,6 +124,8 @@ export const zh: AreaMessages = {
     terms: "条款",
     next: "报价已准备好：请慢慢阅读并选择选项。如果满意，您可以在此确认接受。",
     nextCta: "查看报价",
+    readMore: "展开阅读",
+    readLess: "收起",
     intro: "请阅读各项内容并选择您需要的项目：总价和付款安排会随您的选择更新。满意后，可在页面底部确认。",
     included: "已包含",
     add: "添加",

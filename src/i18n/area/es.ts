@@ -131,6 +131,8 @@ export const es: AreaMessages = {
     terms: "Condiciones",
     next: "Tu presupuesto está listo: léelo con calma y elige las opciones. Si te convence, puedes aceptarlo desde aquí.",
     nextCta: "Ir al presupuesto",
+    readMore: "Leer más",
+    readLess: "Cerrar",
     intro: "Lee las partidas y elige lo que necesitas: el total y los pagos se actualizan mientras eliges. Cuando te convenza, puedes confirmarlo al final de la página.",
     included: "Incluido",
     add: "Añadir",

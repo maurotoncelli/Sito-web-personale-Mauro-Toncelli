@@ -130,6 +130,8 @@ export const en: AreaMessages = {
     terms: "Terms",
     next: "Your quote is ready: take your time to read it and choose the options. If you're happy with it, you can accept it here.",
     nextCta: "Go to the quote",
+    readMore: "Read more",
+    readLess: "Close",
     intro: "Read the items and choose what you need: total and payments update as you choose. When you're happy with it, you can confirm at the bottom of the page.",
     included: "Included",
     add: "Add",

@@ -13,6 +13,7 @@ import {
 } from "@/lib/area/quote";
 import type { AreaQuoteAccept, AreaQuoteItem } from "@/lib/area/types";
 import { areaPost, buttonPrimary, buttonSecondary, inputClass, type AreaAuth } from "./api";
+import { ReadMore } from "./ReadMore";
 
 const NAME_KEY = "mt-area-name";
 const EMAIL = /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]{2,}$/;
@@ -68,6 +69,7 @@ export function QuoteAccept({
   useEffect(() => {
     try {
       const saved = localStorage.getItem(NAME_KEY);
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- lettura una tantum dal dispositivo
       if (saved) setName(saved);
     } catch {}
   }, []);
@@ -133,7 +135,7 @@ export function QuoteAccept({
       }
       rememberName();
       // Si ricarica dalla sezione dei pagamenti: lì ci sono i dati per versare.
-      window.location.hash = "pagamenti";
+      window.location.assign("#pagamenti");
       window.location.reload();
     } catch (err) {
       const code = err instanceof Error ? err.message : "";
@@ -213,17 +215,7 @@ export function QuoteAccept({
 
   const docTitle = { terms: t.docTerms, withdrawal: t.docWithdrawal, privacy: t.docPrivacy };
   const details = (key: string, title: string, text: string) => (
-    <details key={key} className="group border-b border-border">
-      <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 font-medium [&::-webkit-details-marker]:hidden">
-        {title}
-        <span aria-hidden="true" className="text-muted transition-transform group-open:rotate-45">
-          +
-        </span>
-      </summary>
-      <div className="max-h-[28rem] overflow-y-auto pb-5 pe-2 text-sm whitespace-pre-line text-muted" lang="it" dir="ltr">
-        {text}
-      </div>
-    </details>
+    <ReadMore key={key} title={title} text={text} more={t.readMore} less={t.readLess} />
   );
 
   return (

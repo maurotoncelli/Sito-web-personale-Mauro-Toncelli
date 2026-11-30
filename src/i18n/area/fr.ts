@@ -131,6 +131,8 @@ export const fr: AreaMessages = {
     terms: "Conditions",
     next: "Votre devis est prêt : prenez le temps de le lire et de choisir les options. S'il vous convient, vous pouvez l'accepter ici.",
     nextCta: "Voir le devis",
+    readMore: "Lire la suite",
+    readLess: "Fermer",
     intro: "Lisez les postes et choisissez ce qu'il vous faut : le total et les paiements se mettent à jour selon vos choix. Quand il vous convient, vous pouvez le confirmer en bas de page.",
     included: "Inclus",
     add: "Ajouter",

@@ -132,6 +132,8 @@ export const it = {
     terms: "Condizioni",
     next: "Il preventivo è pronto: leggilo con calma e scegli le opzioni. Se ti convince, puoi accettarlo da qui.",
     nextCta: "Vai al preventivo",
+    readMore: "Leggi di più",
+    readLess: "Chiudi",
     intro: "Leggi le voci e scegli quello che ti serve: totale e pagamenti si aggiornano mentre scegli. Quando ti convince, lo confermi in fondo alla pagina.",
     included: "Compreso",
     add: "Aggiungi",
