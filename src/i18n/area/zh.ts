@@ -33,6 +33,8 @@ export const zh: AreaMessages = {
       confirmed: "已确认",
       production: "拍摄",
       editing: "后期制作",
+      build: "制作",
+      review: "修改确认",
       delivered: "已交付",
       closed: "已完成",
     },

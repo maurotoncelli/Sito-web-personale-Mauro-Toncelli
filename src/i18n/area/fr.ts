@@ -34,6 +34,8 @@ export const fr: AreaMessages = {
       confirmed: "Confirmé",
       production: "Prise de vue",
       editing: "Post-production",
+      build: "Réalisation",
+      review: "Révision",
       delivered: "Livré",
       closed: "Terminé",
     },

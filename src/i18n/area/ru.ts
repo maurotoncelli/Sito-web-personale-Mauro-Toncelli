@@ -34,6 +34,8 @@ export const ru: AreaMessages = {
       confirmed: "Подтверждено",
       production: "Съёмка",
       editing: "Постобработка",
+      build: "Разработка",
+      review: "Правки",
       delivered: "Сдано",
       closed: "Завершено",
     },

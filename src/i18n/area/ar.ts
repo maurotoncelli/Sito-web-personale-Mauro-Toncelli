@@ -33,6 +33,8 @@ export const ar: AreaMessages = {
       confirmed: "تم التأكيد",
       production: "التصوير",
       editing: "المعالجة",
+      build: "التنفيذ",
+      review: "المراجعة",
       delivered: "تم التسليم",
       closed: "مكتمل",
     },

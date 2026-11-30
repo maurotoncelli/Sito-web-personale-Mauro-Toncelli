@@ -37,6 +37,8 @@ export const it = {
       confirmed: "Confermato",
       production: "Realizzazione",
       editing: "Post-produzione",
+      build: "Realizzazione",
+      review: "Revisione",
       delivered: "Consegnato",
       closed: "Concluso",
     },

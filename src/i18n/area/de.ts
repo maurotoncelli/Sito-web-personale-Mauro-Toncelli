@@ -34,6 +34,8 @@ export const de: AreaMessages = {
       confirmed: "Bestätigt",
       production: "Aufnahme",
       editing: "Nachbearbeitung",
+      build: "Umsetzung",
+      review: "Korrekturrunde",
       delivered: "Geliefert",
       closed: "Abgeschlossen",
     },
