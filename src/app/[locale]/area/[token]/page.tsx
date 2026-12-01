@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { DeliveryGallery, type GalleryItem } from "@/components/area/DeliveryGallery";
 import { DownloadButton } from "@/components/area/DownloadButton";
@@ -10,6 +11,7 @@ import { RatePay } from "@/components/area/RatePay";
 import { buttonPrimary, buttonSecondary, type AreaAuth } from "@/components/area/api";
 import { getMessages, isLocale } from "@/i18n";
 import { getAreaMessages, type AreaMessages } from "@/i18n/area";
+import { getAreaPrivacy } from "@/i18n/area/privacy";
 import { isPreview, jobFromToken } from "@/lib/area/auth";
 import { addEvent, eventsForJob, recentEventCount } from "@/lib/area/db";
 import { dateTime, fileSize, fill, longDate, money, plainAmount } from "@/lib/area/format";
@@ -729,7 +731,12 @@ export default async function AreaJobPage({ params, searchParams }: Props) {
             </a>
           )}
         </div>
-        <p className="mt-12 max-w-3xl text-sm text-muted">{t.privacy}</p>
+        <p className="mt-12 max-w-3xl text-sm text-muted">
+          {t.privacy}{" "}
+          <Link href={`/${locale}/area/privacy`} className="underline underline-offset-4 hover:text-foreground">
+            {getAreaPrivacy(locale).linkLabel}
+          </Link>
+        </p>
       </Section>
     </div>
   );

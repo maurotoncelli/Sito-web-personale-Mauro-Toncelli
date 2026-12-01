@@ -1,0 +1,120 @@
+import type { PrivacyDoc } from "./it";
+
+/** Traduzione di `it.ts`, versione 1. In caso di dubbio vale l'italiano. */
+export const en: PrivacyDoc = {
+  linkLabel: "Privacy notice",
+  title: "Privacy notice for the client area",
+  version: "Version 1 · 1 December 2026",
+  backLabel: "Client area",
+  translationNote: "This is a translation. If anything is unclear, the Italian version applies.",
+  sections: [
+    {
+      title: "In short",
+      text: [
+        "This area is only for you and me, to follow the job you have given me or are considering. I do not sell your data, I do not use it for advertising and I do not pass it on to anyone else. It is seen only by the technical providers that make the page work, listed below.",
+      ],
+      list: [],
+      after: [],
+    },
+    {
+      title: "Who handles your data",
+      text: [
+        "The data controller is Mauro Toncelli, photographer and videomaker (sole proprietor). The registered address and VAT number are those shown in your quote or agreement.",
+        "For any question about your data, write to me at {email}.",
+      ],
+      list: [],
+      after: [],
+    },
+    {
+      title: "What the client area is",
+      text: [
+        "It is the private page of a job. You open it with the link I sent you, with no registration and no password. Anyone who has the link can see the page: keep it to yourself and to the people involved in the job. If you think it has ended up in the wrong hands, write to me and I will replace it.",
+      ],
+      list: [],
+      after: [],
+    },
+    {
+      title: "What data it contains",
+      text: [],
+      list: [
+        "Your name.",
+        "The job details: title, dates, place, quote, terms, instalments and payment status, updates and useful information.",
+        "The job files, when there are any: photographs, videos and documents. They may show you and other people.",
+        "What you do on the page: confirmations, comments, requests, acceptance of a quote, notice of a bank transfer. For these actions I record the date and time, the name and any email address you type, the network address (IP) and the type of browser.",
+        "Downloads: date, time and the file downloaded.",
+        "Visits to the page: date and time, language and type of device (phone or computer). Not the IP address.",
+      ],
+      after: [
+        "The area does not hold your card details or your bank details. If card payment is switched on one day, it will go through Stripe and I will not see your card details.",
+      ],
+    },
+    {
+      title: "Why I use it and on what basis",
+      text: [],
+      list: [
+        "To carry out the job, show you how it is progressing, deliver the files and manage payments: the contract between us, or the steps before it if you are considering a quote (GDPR, Art. 6(1)(b)).",
+        "To keep evidence of acceptances, confirmations and decisions: my legitimate interest in being able to show what we agreed (Art. 6(1)(f)).",
+        "To protect access to the page and prevent misuse: legitimate interest (Art. 6(1)(f)).",
+        "Invoices and accounting: legal obligation (Art. 6(1)(c)).",
+      ],
+      after: [
+        "I use images from a job in my portfolio only if you give me separate consent, which you can withdraw whenever you like.",
+        "I make no automated decisions about you and I do no profiling.",
+        "You are not legally required to give me this data, but without it I cannot prepare the page for your job.",
+      ],
+    },
+    {
+      title: "Who else can see it",
+      text: ["No one, apart from the technical providers that make the area work, each only for its own part:"],
+      list: [
+        "Vercel Inc. (United States): hosts the website. The pages of the area are processed on servers in Frankfurt, Germany.",
+        "Neon (a US company), through Vercel: stores the page data in a database in Frankfurt, Germany.",
+        "The provider of my mailbox: sends notices and confirmations by email.",
+        "Cloudflare, Inc. (United States): will store the files to download, once file delivery from the area is switched on.",
+        "Stripe: will handle card payments, once they are switched on.",
+      ],
+      after: [
+        "A copy of the job details and of your actions is kept in my management software, on my computer, and in its backups.",
+        "Vercel and Neon are US companies. I have chosen servers in the European Union; if for technical reasons some data is processed outside the Union, the safeguards provided by the GDPR apply (EU-US Data Privacy Framework or standard contractual clauses).",
+      ],
+    },
+    {
+      title: "For how long",
+      text: [],
+      list: [
+        "Page of a confirmed job: for the duration of the job and for as long as the files can be downloaded, normally 12 months from delivery. Then I take it off the website, together with the data and files it contains.",
+        "Page of a quote that has not been confirmed: for as long as the proposal is open. Then I take it off the website.",
+        "Record of acceptances, confirmations and decisions: in my management software, for the duration of our relationship and for 10 years after it ends.",
+        "Invoices and accounting: 10 years, as the law requires.",
+      ],
+      after: [],
+    },
+    {
+      title: "Your rights",
+      text: [
+        "You can ask me to see your data, correct it, erase it, restrict its use or receive a copy of it, and you can object to processing based on legitimate interest. Write to me at {email}: I reply within one month.",
+        "If you ask for erasure I remove everything from the area. I keep only what the law requires me to keep or what is needed to assert a legal right.",
+        "You can also lodge a complaint with the data protection authority of the country where you live. In Italy it is the Garante per la protezione dei dati personali (garanteprivacy.it).",
+      ],
+      list: [],
+      after: [],
+    },
+    {
+      title: "Cookies and statistics",
+      text: [
+        "On the pages of the area the website statistics (Google Analytics) are switched off and there are no profiling cookies. Only technical preferences stay in your browser: the light or dark theme and, if you type it, your name, so that you do not have to type it again.",
+        "The pages of the area do not appear in search engines.",
+      ],
+      list: [],
+      after: [],
+    },
+    {
+      title: "Changes",
+      text: [
+        "If I change this notice in any significant way I will let you know. The version in force is always the one on this page.",
+      ],
+      list: [],
+      after: [],
+    },
+  ],
+};

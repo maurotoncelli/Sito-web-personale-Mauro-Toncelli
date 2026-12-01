@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { buttonPrimary, inputClass } from "@/components/area/api";
 import { isLocale } from "@/i18n";
 import { getAreaMessages } from "@/i18n/area";
+import { getAreaPrivacy } from "@/i18n/area/privacy";
 import { isToken, jobFromToken } from "@/lib/area/auth";
 import { areaEnabled } from "@/lib/area/db";
 
@@ -58,6 +60,11 @@ export default async function AreaEntryPage({
           {t.entry.submit}
         </button>
       </form>
+      <p className="mt-10 text-sm text-muted">
+        <Link href={`/${locale}/area/privacy`} className="underline underline-offset-4 hover:text-foreground">
+          {getAreaPrivacy(locale).linkLabel}
+        </Link>
+      </p>
     </div>
   );
 }
