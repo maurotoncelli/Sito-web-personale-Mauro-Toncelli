@@ -1,10 +1,10 @@
 import type { PrivacyDoc } from "./it";
 
-/** Traduzione di `it.ts`, versione 1. In caso di dubbio vale l'italiano. */
+/** Traduzione di `it.ts`, versione 2. In caso di dubbio vale l'italiano. */
 export const es: PrivacyDoc = {
   linkLabel: "Aviso de privacidad",
   title: "Aviso de privacidad del área personal",
-  version: "Versión 1 · 1 de diciembre de 2026",
+  version: "Versión 2 · 1 de diciembre de 2026",
   backLabel: "Área personal",
   translationNote: "Esto es una traducción. En caso de duda, prevalece la versión italiana.",
   sections: [
@@ -70,12 +70,12 @@ export const es: PrivacyDoc = {
         "Vercel Inc. (Estados Unidos): aloja el sitio. Las páginas del área se procesan en servidores de Fráncfort, Alemania.",
         "Neon (empresa estadounidense), a través de Vercel: conserva los datos de la página en una base de datos en Fráncfort, Alemania.",
         "El proveedor de mi buzón de correo: envía los avisos y las confirmaciones por correo electrónico.",
-        "Cloudflare, Inc. (Estados Unidos): conservará los archivos para descargar, cuando la entrega de archivos desde el área esté activa.",
+        "Cloudflare, Inc. (Estados Unidos): conserva los archivos para descargar (documentos, fotografías y vídeos) en servidores de la Unión Europea.",
         "Stripe: gestionará los pagos con tarjeta, cuando estén activos.",
       ],
       after: [
         "Una copia de los datos del trabajo y de tus acciones queda en mi programa de gestión, en mi ordenador, y en sus copias de seguridad.",
-        "Vercel y Neon son empresas estadounidenses. He elegido servidores en la Unión Europea; si por razones técnicas algunos datos se tratan fuera de la Unión, se aplican las garantías previstas por el RGPD (Marco de Privacidad de Datos UE-EE. UU. o cláusulas contractuales tipo).",
+        "Vercel, Neon y Cloudflare son empresas estadounidenses. He elegido servidores en la Unión Europea; si por razones técnicas algunos datos se tratan fuera de la Unión, se aplican las garantías previstas por el RGPD (Marco de Privacidad de Datos UE-EE. UU. o cláusulas contractuales tipo).",
       ],
     },
     {

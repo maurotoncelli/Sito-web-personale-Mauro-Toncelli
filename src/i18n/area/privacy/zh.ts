@@ -1,10 +1,10 @@
 import type { PrivacyDoc } from "./it";
 
-/** Traduzione di `it.ts`, versione 1. In caso di dubbio vale l'italiano. */
+/** Traduzione di `it.ts`, versione 2. In caso di dubbio vale l'italiano. */
 export const zh: PrivacyDoc = {
   linkLabel: "隐私声明",
   title: "客户专区隐私声明",
-  version: "第 1 版 · 2026 年 12 月 1 日",
+  version: "第 2 版 · 2026 年 12 月 1 日",
   backLabel: "客户专区",
   translationNote: "本文为译文。如有疑义，以意大利语版本为准。",
   sections: [
@@ -70,12 +70,12 @@ export const zh: PrivacyDoc = {
         "Vercel Inc.（美国）：托管网站。专区页面在德国法兰克福的服务器上处理。",
         "Neon（美国公司），通过 Vercel 提供：将页面数据保存在德国法兰克福的数据库中。",
         "我的电子邮箱服务商：通过电子邮件发送通知和确认。",
-        "Cloudflare, Inc.（美国）：在专区的文件交付功能启用后，将保存供下载的文件。",
+        "Cloudflare, Inc.（美国）：将供下载的文件（文档、照片和视频）保存在欧盟境内的服务器上。",
         "Stripe：在银行卡支付启用后，将处理银行卡支付。",
       ],
       after: [
         "项目数据和您的操作记录的副本保存在我电脑上的管理软件及其备份中。",
-        "Vercel 和 Neon 是美国公司。我选择了位于欧盟境内的服务器；如因技术原因部分数据在欧盟境外处理，则适用 GDPR 规定的保障措施（欧盟—美国数据隐私框架或标准合同条款）。",
+        "Vercel、Neon 和 Cloudflare 是美国公司。我选择了位于欧盟境内的服务器；如因技术原因部分数据在欧盟境外处理，则适用 GDPR 规定的保障措施（欧盟—美国数据隐私框架或标准合同条款）。",
       ],
     },
     {

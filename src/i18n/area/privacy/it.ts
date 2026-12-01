@@ -1,7 +1,8 @@
 /**
  * Informativa sulla privacy dell'area personale (art. 13 GDPR).
  *
- * Versione 1 dell'1 dicembre 2026, scritta dall'assistente AI su richiesta di
+ * Versione 2 dell'1 dicembre 2026 (la 2 aggiunge l'archivio dei file su
+ * Cloudflare R2, attivo dallo stesso giorno), scritta dall'assistente AI su richiesta di
  * Mauro e pubblicata per sua decisione senza la verifica di un avvocato: da
  * far controllare alla prima occasione. L'italiano è il testo di riferimento,
  * le altre lingue sono traduzioni.
@@ -34,7 +35,7 @@ export type PrivacyDoc = {
 export const it: PrivacyDoc = {
   linkLabel: "Informativa sulla privacy",
   title: "Informativa sulla privacy dell'area personale",
-  version: "Versione 1 · 1 dicembre 2026",
+  version: "Versione 2 · 1 dicembre 2026",
   backLabel: "Area personale",
   translationNote: "",
   sections: [
@@ -100,12 +101,12 @@ export const it: PrivacyDoc = {
         "Vercel Inc. (Stati Uniti): ospita il sito. Le pagine dell'area vengono elaborate su server a Francoforte, in Germania.",
         "Neon (società statunitense), tramite Vercel: conserva i dati della pagina in un database a Francoforte, in Germania.",
         "Il fornitore della mia casella di posta: invia gli avvisi e le conferme per email.",
-        "Cloudflare, Inc. (Stati Uniti): conserverà i file da scaricare, quando la consegna dei file dall'area sarà attiva.",
+        "Cloudflare, Inc. (Stati Uniti): conserva i file da scaricare (documenti, fotografie e video) su server nell'Unione europea.",
         "Stripe: gestirà i pagamenti con carta, quando saranno attivi.",
       ],
       after: [
         "Una copia dei dati del lavoro e delle tue azioni resta nel mio gestionale, sul mio computer, e nelle sue copie di sicurezza.",
-        "Vercel e Neon sono società statunitensi. Ho scelto server nell'Unione europea; se per ragioni tecniche alcuni dati vengono trattati fuori dall'Unione, valgono le garanzie previste dal GDPR (Data Privacy Framework UE-USA o clausole contrattuali tipo).",
+        "Vercel, Neon e Cloudflare sono società statunitensi. Ho scelto server nell'Unione europea; se per ragioni tecniche alcuni dati vengono trattati fuori dall'Unione, valgono le garanzie previste dal GDPR (Data Privacy Framework UE-USA o clausole contrattuali tipo).",
       ],
     },
     {

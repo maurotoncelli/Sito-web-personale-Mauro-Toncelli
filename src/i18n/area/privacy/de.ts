@@ -1,10 +1,10 @@
 import type { PrivacyDoc } from "./it";
 
-/** Traduzione di `it.ts`, versione 1. In caso di dubbio vale l'italiano. */
+/** Traduzione di `it.ts`, versione 2. In caso di dubbio vale l'italiano. */
 export const de: PrivacyDoc = {
   linkLabel: "Datenschutzhinweise",
   title: "Datenschutzhinweise für den Kundenbereich",
-  version: "Version 1 · 1. Dezember 2026",
+  version: "Version 2 · 1. Dezember 2026",
   backLabel: "Kundenbereich",
   translationNote: "Dies ist eine Übersetzung. Im Zweifel gilt die italienische Fassung.",
   sections: [
@@ -70,12 +70,12 @@ export const de: PrivacyDoc = {
         "Vercel Inc. (USA): hostet die Website. Die Seiten des Bereichs werden auf Servern in Frankfurt am Main verarbeitet.",
         "Neon (US-Unternehmen), über Vercel: speichert die Daten der Seite in einer Datenbank in Frankfurt am Main.",
         "Der Anbieter meines E-Mail-Postfachs: versendet Benachrichtigungen und Bestätigungen per E-Mail.",
-        "Cloudflare, Inc. (USA): wird die Dateien zum Herunterladen speichern, sobald die Dateiübergabe über den Bereich aktiv ist.",
+        "Cloudflare, Inc. (USA): speichert die Dateien zum Herunterladen (Dokumente, Fotos und Videos) auf Servern in der Europäischen Union.",
         "Stripe: wird die Kartenzahlungen abwickeln, sobald sie aktiv sind.",
       ],
       after: [
         "Eine Kopie der Auftragsdaten und Ihrer Aktionen bleibt in meiner Verwaltungssoftware auf meinem Computer und in deren Sicherungskopien.",
-        "Vercel und Neon sind US-Unternehmen. Ich habe Server in der Europäischen Union gewählt; werden aus technischen Gründen einzelne Daten außerhalb der Union verarbeitet, gelten die Garantien der DSGVO (EU-US Data Privacy Framework oder Standardvertragsklauseln).",
+        "Vercel, Neon und Cloudflare sind US-Unternehmen. Ich habe Server in der Europäischen Union gewählt; werden aus technischen Gründen einzelne Daten außerhalb der Union verarbeitet, gelten die Garantien der DSGVO (EU-US Data Privacy Framework oder Standardvertragsklauseln).",
       ],
     },
     {

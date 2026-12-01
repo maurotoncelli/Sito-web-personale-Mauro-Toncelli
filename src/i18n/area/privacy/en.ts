@@ -1,10 +1,10 @@
 import type { PrivacyDoc } from "./it";
 
-/** Traduzione di `it.ts`, versione 1. In caso di dubbio vale l'italiano. */
+/** Traduzione di `it.ts`, versione 2. In caso di dubbio vale l'italiano. */
 export const en: PrivacyDoc = {
   linkLabel: "Privacy notice",
   title: "Privacy notice for the client area",
-  version: "Version 1 · 1 December 2026",
+  version: "Version 2 · 1 December 2026",
   backLabel: "Client area",
   translationNote: "This is a translation. If anything is unclear, the Italian version applies.",
   sections: [
@@ -70,12 +70,12 @@ export const en: PrivacyDoc = {
         "Vercel Inc. (United States): hosts the website. The pages of the area are processed on servers in Frankfurt, Germany.",
         "Neon (a US company), through Vercel: stores the page data in a database in Frankfurt, Germany.",
         "The provider of my mailbox: sends notices and confirmations by email.",
-        "Cloudflare, Inc. (United States): will store the files to download, once file delivery from the area is switched on.",
+        "Cloudflare, Inc. (United States): stores the files to download (documents, photographs and videos) on servers in the European Union.",
         "Stripe: will handle card payments, once they are switched on.",
       ],
       after: [
         "A copy of the job details and of your actions is kept in my management software, on my computer, and in its backups.",
-        "Vercel and Neon are US companies. I have chosen servers in the European Union; if for technical reasons some data is processed outside the Union, the safeguards provided by the GDPR apply (EU-US Data Privacy Framework or standard contractual clauses).",
+        "Vercel, Neon and Cloudflare are US companies. I have chosen servers in the European Union; if for technical reasons some data is processed outside the Union, the safeguards provided by the GDPR apply (EU-US Data Privacy Framework or standard contractual clauses).",
       ],
     },
     {

@@ -1,10 +1,10 @@
 import type { PrivacyDoc } from "./it";
 
-/** Traduzione di `it.ts`, versione 1. In caso di dubbio vale l'italiano. */
+/** Traduzione di `it.ts`, versione 2. In caso di dubbio vale l'italiano. */
 export const fr: PrivacyDoc = {
   linkLabel: "Politique de confidentialité",
   title: "Politique de confidentialité de l'espace client",
-  version: "Version 1 · 1er décembre 2026",
+  version: "Version 2 · 1er décembre 2026",
   backLabel: "Espace client",
   translationNote: "Ceci est une traduction. En cas de doute, la version italienne fait foi.",
   sections: [
@@ -70,12 +70,12 @@ export const fr: PrivacyDoc = {
         "Vercel Inc. (États-Unis) : héberge le site. Les pages de l'espace sont traitées sur des serveurs à Francfort, en Allemagne.",
         "Neon (société américaine), via Vercel : conserve les données de la page dans une base de données à Francfort, en Allemagne.",
         "Le fournisseur de ma messagerie : envoie les avis et les confirmations par e-mail.",
-        "Cloudflare, Inc. (États-Unis) : conservera les fichiers à télécharger, lorsque la remise des fichiers depuis l'espace sera activée.",
+        "Cloudflare, Inc. (États-Unis) : conserve les fichiers à télécharger (documents, photographies et vidéos) sur des serveurs situés dans l'Union européenne.",
         "Stripe : gérera les paiements par carte, lorsqu'ils seront activés.",
       ],
       after: [
         "Une copie des données du projet et de vos actions reste dans mon logiciel de gestion, sur mon ordinateur, et dans ses sauvegardes.",
-        "Vercel et Neon sont des sociétés américaines. J'ai choisi des serveurs dans l'Union européenne ; si, pour des raisons techniques, certaines données sont traitées hors de l'Union, les garanties prévues par le RGPD s'appliquent (Data Privacy Framework UE-États-Unis ou clauses contractuelles types).",
+        "Vercel, Neon et Cloudflare sont des sociétés américaines. J'ai choisi des serveurs dans l'Union européenne ; si, pour des raisons techniques, certaines données sont traitées hors de l'Union, les garanties prévues par le RGPD s'appliquent (Data Privacy Framework UE-États-Unis ou clauses contractuelles types).",
       ],
     },
     {
