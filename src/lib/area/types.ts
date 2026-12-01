@@ -199,6 +199,7 @@ export type AreaSnapshot = {
   quote?: {
     items: AreaQuoteItem[];
     terms?: string;
+    priceNote?: string;
     validUntil?: string | null;
     min: number;
     max: number;

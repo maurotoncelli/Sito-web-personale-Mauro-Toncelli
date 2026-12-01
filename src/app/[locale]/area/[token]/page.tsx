@@ -125,9 +125,13 @@ export default async function AreaJobPage({ params, searchParams }: Props) {
 
   const deliveries = await Promise.all(view.deliveries.map((d) => prepareDelivery(d)));
 
-  // Un preventivo ancora da accettare è la prima cosa della pagina.
-  const quoteFirst = view.quote.status === "open" || view.quote.status === "expired";
+  const accepted = view.quote.accepted;
   const hasQuote = Boolean(s.quote && s.quote.items.length > 0);
+  // Un preventivo ancora aperto è sempre la prima cosa della pagina.
+  const quoteFirst =
+    view.quote.status === "open" ||
+    view.quote.status === "expired" ||
+    (s.kind === "quote" && !accepted && hasQuote);
   const sections = [
     quoteFirst && hasQuote && "preventivo",
     view.rates.length > 0 && "pagamenti",
@@ -167,7 +171,6 @@ export default async function AreaJobPage({ params, searchParams }: Props) {
     },
   ].filter((f) => f.value);
 
-  const accepted = view.quote.accepted;
   const quoteSection = s.quote && hasQuote && (
     <Section id="preventivo" number={number("preventivo")} title={t.quote.title}>
       {view.quote.status === "open" && s.quote.accept ? (
@@ -273,15 +276,57 @@ export default async function AreaJobPage({ params, searchParams }: Props) {
                 ? fill(t.quote.range, { min: cash(s.quote.min), max: cash(s.quote.max) })
                 : `${t.quote.total} ${cash(s.quote.max)}`}
             </p>
-            {s.quote.validUntil && (
+            {(s.quote.priceNote || s.quote.validUntil) && (
               <p className="mt-1 text-sm text-muted">
-                {fill(t.quote.validUntil, { date: longDate(s.quote.validUntil, locale) })}
+                {[
+                  s.quote.priceNote,
+                  s.quote.validUntil ? fill(t.quote.validUntil, { date: longDate(s.quote.validUntil, locale) }) : "",
+                ]
+                  .filter(Boolean)
+                  .join(" · ")}
               </p>
             )}
             {s.quote.terms && (
-              <div className="mt-8 max-w-3xl">
-                <h3 className="text-base">{t.quote.terms}</h3>
-                <p className="mt-2 whitespace-pre-line text-sm text-muted">{s.quote.terms}</p>
+              <div className="mt-8 max-w-4xl border-y border-border">
+                <ReadMore
+                  title={t.quote.jobTerms}
+                  text={s.quote.terms}
+                  more={t.quote.readMore}
+                  less={t.quote.readLess}
+                />
+              </div>
+            )}
+            {s.kind === "quote" && view.quote.status === "none" && (
+              <div className="mt-8 max-w-4xl border border-border p-6 md:p-8">
+                <div className="flex flex-wrap items-center gap-4">
+                  <button
+                    type="button"
+                    disabled
+                    aria-disabled="true"
+                    className={`${buttonPrimary} cursor-not-allowed opacity-45 hover:opacity-45`}
+                  >
+                    {t.quote.payDisabledCta}
+                  </button>
+                  {s.contact.whatsapp && (
+                    <a
+                      href={`https://wa.me/${s.contact.whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(`${s.title} (${s.jobCode})`)}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={buttonSecondary}
+                    >
+                      {t.contact.whatsapp}
+                    </a>
+                  )}
+                  {s.contact.email && (
+                    <a
+                      href={`mailto:${s.contact.email}?subject=${encodeURIComponent(`${s.title} (${s.jobCode})`)}`}
+                      className="text-sm underline underline-offset-4"
+                    >
+                      {s.contact.email}
+                    </a>
+                  )}
+                </div>
+                <p className="mt-4 max-w-2xl text-sm text-muted">{t.quote.payDisabledNote}</p>
               </div>
             )}
         </>
@@ -710,6 +755,14 @@ function NextBox({
 
   if (next.kind === "quote") {
     text = t.quote.next;
+    cta = { href: "#preventivo", label: t.quote.nextCta };
+  } else if (
+    next.kind === "none" &&
+    view.snapshot.kind === "quote" &&
+    !view.quote.accepted &&
+    Boolean(view.snapshot.quote?.items.length)
+  ) {
+    text = t.quote.nextReadOnly;
     cta = { href: "#preventivo", label: t.quote.nextCta };
   } else if (next.kind === "pay") {
     const values = {
