@@ -157,7 +157,7 @@ export default async function LocaleLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
         />
         <IrisLoader />
-        <Header locale={locale} nav={m.nav} languageLabel={m.common.language} />
+        <Header locale={locale} nav={m.nav} languageLabel={m.common.language} areaLabel={areaLabel} />
         <main className="flex-1">{children}</main>
         <Footer locale={locale} nav={m.nav} areaLabel={areaLabel} claim={m.brand.claim} locations={m.brand.locations} droneLink={m.footer.droneLink} proofLink={m.footer.proofLink} cookiePrefsLabel={m.cookies.prefsLink} />
         <CookieBanner t={m.cookies} />

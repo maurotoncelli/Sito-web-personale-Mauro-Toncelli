@@ -13,10 +13,13 @@ export function Header({
   locale,
   nav,
   languageLabel,
+  areaLabel,
 }: {
   locale: string;
   nav: Messages["nav"];
   languageLabel: string;
+  /** Nome dell'area personale dei clienti; assente dove l'area è spenta. */
+  areaLabel?: string | null;
 }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
@@ -59,8 +62,8 @@ export function Header({
         {/* Nav estesa solo da lg (1024px): sotto — incluso iPad portrait a 768px —
             non c'è spazio per logo + 5 voci senza sovrapposizioni.
             I social non stanno nella barra: solo nel menu mobile aperto,
-            nel footer e nella pagina contatti. Anche l'ingresso
-            «Area personale» sta solo nel footer. */}
+            nel footer e nella pagina contatti. Lo stesso vale per
+            l'ingresso «Area personale»: menu mobile aperto e footer. */}
         <nav
           className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-7 lg:flex"
           aria-label="Principale"
@@ -130,6 +133,15 @@ export function Header({
               {item.label}
             </Link>
           ))}
+          {areaLabel && (
+            <Link
+              href={`/${locale}/area`}
+              onClick={() => setOpen(false)}
+              className="border-b border-border py-4 text-xl font-semibold tracking-[0.1em] uppercase"
+            >
+              {areaLabel}
+            </Link>
+          )}
           <SocialIcons className="mt-8" />
         </nav>
       )}
