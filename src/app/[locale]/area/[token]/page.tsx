@@ -8,13 +8,16 @@ import { NoteActions } from "@/components/area/NoteActions";
 import { QuoteAccept } from "@/components/area/QuoteAccept";
 import { ReadMore } from "@/components/area/ReadMore";
 import { RatePay } from "@/components/area/RatePay";
+import { WeddingShowcasePage } from "@/components/area/WeddingShowcasePage";
 import { buttonPrimary, buttonSecondary, type AreaAuth } from "@/components/area/api";
 import { getMessages, isLocale } from "@/i18n";
 import { getAreaMessages, type AreaMessages } from "@/i18n/area";
 import { getAreaPrivacy } from "@/i18n/area/privacy";
+import { getShowcaseMessages } from "@/i18n/showcase";
 import { isPreview, jobFromToken } from "@/lib/area/auth";
 import { addEvent, eventsForJob, recentEventCount } from "@/lib/area/db";
 import { dateTime, fileSize, fill, longDate, money, plainAmount } from "@/lib/area/format";
+import { isShowcaseToken } from "@/lib/area/showcase";
 import { buildView, type DeliveryView, type RateState, type RateView } from "@/lib/area/state";
 import { fileUrl } from "@/lib/area/storage";
 import { stripeEnabled } from "@/lib/area/stripe";
@@ -39,7 +42,16 @@ const VIEW_DEDUPE_MINUTES = 30;
 const BOTS = /bot|crawl|spider|preview|whatsapp|facebookexternalhit|telegram|slack|skype|discord|twitter|linkedin|curl|wget|headless/i;
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { locale } = await params;
+  const { locale, token } = await params;
+  if (isShowcaseToken(token)) {
+    const s = getShowcaseMessages(locale);
+    return {
+      title: s.metaTitle,
+      robots: { index: false, follow: false, nocache: true },
+      referrer: "no-referrer",
+      alternates: {},
+    };
+  }
   const t = getAreaMessages(locale);
   // Titolo generico: nell'anteprima del link non compaiono né cliente né lavoro.
   return {
@@ -94,6 +106,9 @@ function Section({
 export default async function AreaJobPage({ params, searchParams }: Props) {
   const { locale, token } = await params;
   if (!isLocale(locale)) notFound();
+  if (isShowcaseToken(token)) {
+    return <WeddingShowcasePage locale={locale} token={token} />;
+  }
   const job = await jobFromToken(token);
   if (!job) notFound();
 

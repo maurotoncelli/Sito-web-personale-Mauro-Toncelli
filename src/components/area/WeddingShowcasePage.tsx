@@ -1,6 +1,4 @@
-import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
 import {
   PrivateShowcase,
   type ShowcaseFilmView,
@@ -9,46 +7,29 @@ import {
 import { buttonPrimary, buttonSecondary } from "@/components/area/api";
 import { site } from "@/data/site";
 import { weddingShowcaseFilms, weddingShowcasePhotos } from "@/data/wedding-showcase";
-import { getMessages, isLocale } from "@/i18n";
+import { getMessages, type Locale } from "@/i18n";
 import { getShowcaseMessages } from "@/i18n/showcase";
-import { isShowcaseToken } from "@/lib/area/showcase";
 import { fileUrl } from "@/lib/area/storage";
 
 /**
- * Vetrina privata matrimoni (`/[locale]/privato/[token]`).
- * Accessibile solo tramite link segreto, non indicizzata, senza GA4.
+ * Vetrina privata matrimoni, resa dentro `/[locale]/area/[token]` quando il
+ * codice corrisponde a `PRIVATE_SHOWCASE_TOKEN` (così non aggiunge funzioni
+ * serverless su Vercel ed eredita tutte le protezioni `noindex` / `no-referrer`
+ * / `no-store` / niente GA4 dell'area).
  *
  * I film NON hanno alcun indirizzo nell'HTML: arrivano solo le copertine JPEG,
  * e il video parte da Cloudflare R2 solo quando il visitatore preme play.
  */
-export const dynamic = "force-dynamic";
 
 const ASSET_SECONDS = 6 * 3600;
 
-export async function generateMetadata({
-  params,
+export async function WeddingShowcasePage({
+  locale,
+  token,
 }: {
-  params: Promise<{ locale: string; token: string }>;
-}): Promise<Metadata> {
-  const { locale, token } = await params;
-  if (!isLocale(locale) || !isShowcaseToken(token)) {
-    return { robots: { index: false, follow: false } };
-  }
-  const t = getShowcaseMessages(locale);
-  return {
-    title: t.metaTitle,
-    robots: { index: false, follow: false },
-  };
-}
-
-export default async function PrivateWeddingShowcasePage({
-  params,
-}: {
-  params: Promise<{ locale: string; token: string }>;
+  locale: Locale;
+  token: string;
 }) {
-  const { locale, token } = await params;
-  if (!isLocale(locale) || !isShowcaseToken(token)) notFound();
-
   const t = getShowcaseMessages(locale);
   const m = getMessages(locale);
 
