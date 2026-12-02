@@ -1,7 +1,9 @@
 import * as download from "@/lib/area/api/c-download";
 import * as note from "@/lib/area/api/c-note";
 import * as pay from "@/lib/area/api/c-pay";
+import * as play from "@/lib/area/api/c-play";
 import * as quote from "@/lib/area/api/c-quote";
+import * as showcasePlay from "@/lib/area/api/s-play";
 import * as transfer from "@/lib/area/api/c-transfer";
 import * as devBlob from "@/lib/area/api/dev-blob";
 import * as stripeWebhook from "@/lib/area/api/stripe-webhook";
@@ -18,7 +20,8 @@ import * as syncUploads from "@/lib/area/api/sync-uploads";
  * facevano fallire la pubblicazione. Gli indirizzi restano identici, il codice
  * di ogni chiamata sta in `src/lib/area/api/`.
  *
- *   /api/area/c/<token>/download | note | pay | quote | transfer   POST
+ *   /api/area/c/<token>/download | note | pay | play | quote | transfer   POST
+ *   /api/area/s/<token>/play                                              POST
  *   /api/area/sync/ping, /sync/events                               GET
  *   /api/area/sync/uploads                                          POST, DELETE
  *   /api/area/sync/jobs/<codice>                                    PUT, DELETE
@@ -42,6 +45,8 @@ function resolve(path: string[]): Route | null {
         return { POST: (req) => note.POST(req, ctx) };
       case "pay":
         return { POST: (req) => pay.POST(req, ctx) };
+      case "play":
+        return { POST: (req) => play.POST(req, ctx) };
       case "quote":
         return { POST: (req) => quote.POST(req, ctx) };
       case "transfer":
@@ -49,6 +54,11 @@ function resolve(path: string[]): Route | null {
       default:
         return null;
     }
+  }
+
+  if (area === "s" && path.length === 3 && second === "play") {
+    const ctx = { params: Promise.resolve({ token: first }) };
+    return { POST: (req) => showcasePlay.POST(req, ctx) };
   }
 
   if (area === "sync") {

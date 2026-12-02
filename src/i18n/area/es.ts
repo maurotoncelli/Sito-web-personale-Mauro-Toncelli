@@ -102,6 +102,9 @@ export const es: AreaMessages = {
     error: "La descarga ha fallado. Inténtalo de nuevo en un momento.",
     payToUnlock: "Pagar y desbloquear",
     open: "Abrir {name}",
+    play: "Ver el vídeo",
+    playLoading: "Cargando el vídeo…",
+    playError: "El vídeo no arranca. Inténtalo de nuevo en un momento.",
   },
   notes: {
     title: "Brief y decisiones",

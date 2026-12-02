@@ -18,17 +18,22 @@ export async function POST(req: Request) {
   }
   if (!isSyncAuthorized(req)) return Response.json({ error: "unauthorized" }, { status: 401 });
 
-  let body: { jobCode?: string; keys?: string[] };
+  let body: { jobCode?: string; scope?: string; keys?: string[] };
   try {
     body = await req.json();
   } catch {
     return Response.json({ error: "bad-json" }, { status: 400 });
   }
-  const { jobCode, keys } = body;
-  if (!jobCode || !isJobCode(jobCode) || !Array.isArray(keys) || keys.length > MAX_FILES_PER_CALL) {
+  const { jobCode, scope, keys } = body;
+  const prefix =
+    scope === "showcase"
+      ? "showcase/"
+      : jobCode && isJobCode(jobCode)
+        ? jobPrefix(jobCode)
+        : null;
+  if (!prefix || !Array.isArray(keys) || keys.length > MAX_FILES_PER_CALL) {
     return Response.json({ error: "bad-request" }, { status: 400 });
   }
-  const prefix = jobPrefix(jobCode);
   const origin = new URL(req.url).origin;
   const uploads = [];
   for (const key of keys) {

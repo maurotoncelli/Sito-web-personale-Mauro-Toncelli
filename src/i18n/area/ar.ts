@@ -97,6 +97,9 @@ export const ar: AreaMessages = {
     error: "فشل التنزيل. حاول مجددًا بعد قليل.",
     payToUnlock: "ادفع وافتح الملفات",
     open: "فتح {name}",
+    play: "تشغيل الفيديو",
+    playLoading: "جارٍ تحميل الفيديو…",
+    playError: "تعذّر تشغيل الفيديو. حاول مجددًا بعد قليل.",
   },
   notes: {
     title: "الموجز والقرارات",

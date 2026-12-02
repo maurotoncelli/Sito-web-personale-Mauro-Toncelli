@@ -97,6 +97,9 @@ export const zh: AreaMessages = {
     error: "下载失败，请稍后重试。",
     payToUnlock: "付款并解锁",
     open: "打开 {name}",
+    play: "播放视频",
+    playLoading: "正在加载视频…",
+    playError: "视频无法播放，请稍后重试。",
   },
   notes: {
     title: "需求说明与决定",

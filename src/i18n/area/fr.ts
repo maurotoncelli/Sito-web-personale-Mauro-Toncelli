@@ -102,6 +102,9 @@ export const fr: AreaMessages = {
     error: "Le téléchargement a échoué. Réessayez dans un instant.",
     payToUnlock: "Payer et débloquer",
     open: "Ouvrir {name}",
+    play: "Regarder la vidéo",
+    playLoading: "Chargement de la vidéo…",
+    playError: "La vidéo ne démarre pas. Réessayez dans un instant.",
   },
   notes: {
     title: "Brief et décisions",

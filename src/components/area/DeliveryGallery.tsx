@@ -1,8 +1,8 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type { AreaMessages } from "@/i18n/area/it";
-import type { AreaAuth } from "./api";
+import { areaPost, type AreaAuth } from "./api";
 import { DownloadButton } from "./DownloadButton";
 
 export type GalleryItem = {
@@ -11,11 +11,168 @@ export type GalleryItem = {
   kind: "image" | "video";
   /** Miniatura (per i video: fotogramma di copertina). */
   thumb: string;
-  /** Bloccata: anteprima con filigrana. Sbloccata: versione per il web. */
+  /**
+   * Foto: anteprima con filigrana se bloccata, versione per il web se sbloccata.
+   * Video: vuoto. L'indirizzo si chiede a /play quando il cliente preme play.
+   */
   view: string;
   hasWeb: boolean;
   hasFull: boolean;
 };
+
+/**
+ * Un video della consegna. Finché non si preme play c'è solo la copertina:
+ * del film non parte nemmeno un byte. Al play si chiede l'indirizzo, che vale
+ * qualche ora; se scade a metà visione se ne chiede uno nuovo e si riprende
+ * dallo stesso punto.
+ */
+function LazyVideo({
+  auth,
+  deliveryId,
+  item,
+  unlocked,
+  t,
+}: {
+  auth: AreaAuth;
+  deliveryId: string;
+  item: GalleryItem;
+  unlocked: boolean;
+  t: AreaMessages["files"];
+}) {
+  const video = useRef<HTMLVideoElement>(null);
+  const [url, setUrl] = useState<string | null>(null);
+  const [state, setState] = useState<"" | "busy" | "error">("");
+  /** Ultimo punto guardato, in secondi. */
+  const position = useRef(0);
+  /** Punto da cui riprendere dopo un indirizzo nuovo. */
+  const resumeAt = useRef<number | null>(null);
+  /** Punto dell'ultimo errore: due errori nello stesso punto non si ritentano da soli. */
+  const failedAt = useRef<number | null>(null);
+
+  /** Momento in cui l'indirizzo in uso va considerato scaduto. */
+  const expiresAt = useRef(0);
+  const requesting = useRef(false);
+
+  const request = useCallback(async () => {
+    if (requesting.current) return;
+    requesting.current = true;
+    setState("busy");
+    try {
+      const res = await areaPost<{ url: string; expires?: number }>(auth, "play", {
+        deliveryId,
+        itemId: item.id,
+      });
+      // Cinque minuti di margine sulla durata dichiarata dal server.
+      expiresAt.current = Date.now() + Math.max(60, (res.expires ?? 3600) - 300) * 1000;
+      setUrl(res.url);
+      setState("");
+    } catch {
+      setUrl(null);
+      setState("error");
+    } finally {
+      requesting.current = false;
+    }
+  }, [auth, deliveryId, item.id]);
+
+  /**
+   * Chiamata quando al lettore serve altro video (salto, ripresa dopo una
+   * pausa, attesa di dati). Se l'indirizzo è scaduto se ne chiede uno nuovo
+   * subito: Safari, con un indirizzo scaduto, non dà errore e resta fermo.
+   */
+  function renewIfExpired() {
+    const el = video.current;
+    if (!el || !url || Date.now() < expiresAt.current) return;
+    resumeAt.current = el.currentTime || position.current;
+    void request();
+  }
+
+  function onError() {
+    // Il punto dove il cliente voleva essere: se ha appena spostato il cursore
+    // vale quello, non l'ultimo fotogramma visto.
+    const at = video.current?.currentTime || position.current;
+    resumeAt.current = at;
+    if (failedAt.current !== null && Math.abs(at - failedAt.current) < 2) {
+      setUrl(null);
+      setState("error");
+      return;
+    }
+    failedAt.current = at;
+    void request();
+  }
+
+  // L'indirizzo è arrivato (o è stato rinnovato): si parte.
+  useEffect(() => {
+    if (url) video.current?.play().catch(() => {});
+  }, [url]);
+
+  function start() {
+    failedAt.current = null;
+    // Chiamato dentro il tocco, prima che arrivi l'indirizzo: su iPhone Safari
+    // lascia partire un video con l'audio solo se il play nasce da un tocco.
+    video.current?.play().catch(() => {});
+    void request();
+  }
+
+  // Il lettore c'è da subito ma senza indirizzo: mostra la copertina e non
+  // scarica niente. Occupa tutto lo spazio, così la pagina non salta al play.
+  return (
+    <div className="relative h-full w-full">
+      <video
+        ref={video}
+        src={url ?? undefined}
+        poster={item.thumb}
+        controls={Boolean(url)}
+        playsInline
+        preload="none"
+        controlsList={unlocked ? undefined : "nodownload"}
+        onContextMenu={unlocked ? undefined : (e) => e.preventDefault()}
+        onLoadedMetadata={(e) => {
+          const at = resumeAt.current;
+          resumeAt.current = null;
+          if (at) e.currentTarget.currentTime = at;
+        }}
+        onTimeUpdate={(e) => {
+          // Mentre si ricarica il lettore torna a zero: quel valore non conta.
+          if (resumeAt.current === null) position.current = e.currentTarget.currentTime;
+        }}
+        onSeeking={(e) => {
+          if (resumeAt.current === null) position.current = e.currentTarget.currentTime;
+          renewIfExpired();
+        }}
+        onPlay={renewIfExpired}
+        onWaiting={renewIfExpired}
+        onStalled={renewIfExpired}
+        onError={url ? onError : undefined}
+        className="h-full w-full"
+      />
+      {!url && (
+        <button
+          type="button"
+          onClick={start}
+          disabled={state === "busy"}
+          className="group absolute inset-0 flex flex-col items-center justify-center gap-4 bg-black/30 px-4 text-center disabled:cursor-wait"
+        >
+          <svg
+            width="72"
+            height="72"
+            viewBox="0 0 44 44"
+            aria-hidden="true"
+            className="transition-transform duration-300 group-hover:scale-110"
+          >
+            <circle cx="22" cy="22" r="21" fill="none" stroke="#fff" strokeWidth="1.5" />
+            <path d="M18 14.5v15l12-7.5z" fill="#fff" />
+          </svg>
+          <span
+            role={state === "error" ? "alert" : undefined}
+            className="text-[13px] font-medium tracking-[0.15em] uppercase text-white"
+          >
+            {state === "busy" ? t.playLoading : state === "error" ? t.playError : t.play}
+          </span>
+        </button>
+      )}
+    </div>
+  );
+}
 
 /**
  * Griglia di una consegna con visualizzatore a tutto schermo.
@@ -125,15 +282,13 @@ export function DeliveryGallery({
 
           <div className="relative flex min-h-0 flex-1 items-center justify-center px-2 md:px-16">
             {current.kind === "video" ? (
-              <video
+              <LazyVideo
                 key={current.id}
-                src={current.view}
-                poster={current.thumb}
-                controls
-                playsInline
-                controlsList={unlocked ? undefined : "nodownload"}
-                onContextMenu={unlocked ? undefined : (e) => e.preventDefault()}
-                className="max-h-full max-w-full"
+                auth={auth}
+                deliveryId={deliveryId}
+                item={current}
+                unlocked={unlocked}
+                t={t}
               />
             ) : (
               // eslint-disable-next-line @next/next/no-img-element -- indirizzi firmati e temporanei

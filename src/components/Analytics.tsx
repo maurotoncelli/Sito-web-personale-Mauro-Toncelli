@@ -14,9 +14,9 @@ const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
  */
 export function Analytics() {
   const [enabled, setEnabled] = useState(false);
-  // Area clienti: l'indirizzo contiene il codice segreto del lavoro, quindi
-  // lì le statistiche restano spente anche se GA è già stato caricato prima.
-  const inArea = /^\/[a-z]{2}\/area(\/|$)/.test(usePathname() ?? "");
+  // Area clienti e vetrina privata: l'indirizzo contiene il codice segreto,
+  // quindi lì le statistiche restano spente anche se GA è già stato caricato prima.
+  const inArea = /^\/[a-z]{2}\/(area|privato)(\/|$)/.test(usePathname() ?? "");
 
   useEffect(() => {
     if (!GA_ID) return;

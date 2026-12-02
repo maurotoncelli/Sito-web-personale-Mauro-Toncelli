@@ -838,13 +838,18 @@ async function prepareDelivery(d: DeliveryView) {
 
   for (const item of d.items) {
     const v = item.variants;
-    const viewRef = canDownload ? (v.web ?? v.preview) : v.preview;
+    const isVideo = item.kind === "video";
+    // Stessa scelta di /play: un video sbloccato senza copia leggera si guarda
+    // dall'originale.
+    const viewRef = canDownload ? (v.web ?? v.preview ?? (isVideo ? v.full : undefined)) : v.preview;
     // Bloccata: anche la miniatura è quella con la filigrana.
     const thumbRef = canDownload ? v.thumb : (v.lthumb ?? v.preview);
     if (item.kind !== "file" && thumbRef && viewRef) {
+      // L'indirizzo di un video non entra nella pagina: lo chiede il
+      // visualizzatore a /play quando il cliente preme play.
       const [thumb, view] = await Promise.all([
         fileUrl(thumbRef.key, { expires: VIEW_SECONDS, stable: true }),
-        fileUrl(viewRef.key, { expires: VIEW_SECONDS, stable: true }),
+        isVideo ? "" : fileUrl(viewRef.key, { expires: VIEW_SECONDS, stable: true }),
       ]);
       media.push({
         id: item.id,

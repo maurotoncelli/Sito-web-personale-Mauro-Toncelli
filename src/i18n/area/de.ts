@@ -103,6 +103,9 @@ export const de: AreaMessages = {
     error: "Download fehlgeschlagen. Bitte versuchen Sie es gleich noch einmal.",
     payToUnlock: "Zahlen und freischalten",
     open: "{name} öffnen",
+    play: "Video ansehen",
+    playLoading: "Video wird geladen…",
+    playError: "Das Video startet nicht. Bitte versuchen Sie es gleich noch einmal.",
   },
   notes: {
     title: "Briefing und Entscheidungen",

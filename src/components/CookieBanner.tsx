@@ -14,9 +14,9 @@ export function CookieBanner({ t }: { t: Messages["cookies"] }) {
   const [visible, setVisible] = useState(false);
   const [manage, setManage] = useState(false);
   const [statsChecked, setStatsChecked] = useState(true);
-  // Area clienti: lì le statistiche sono sempre spente (vedi Analytics.tsx),
+  // Area clienti e vetrina privata: lì le statistiche sono sempre spente,
   // quindi il banner non si presenta da solo. Resta apribile dal footer.
-  const inArea = /^\/[a-z]{2}\/area(\/|$)/.test(usePathname() ?? "");
+  const inArea = /^\/[a-z]{2}\/(area|privato)(\/|$)/.test(usePathname() ?? "");
 
   useEffect(() => {
     if (getConsent() === null) setVisible(true);

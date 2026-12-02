@@ -101,6 +101,9 @@ export const en: AreaMessages = {
     error: "Download failed. Please try again shortly.",
     payToUnlock: "Pay and unlock",
     open: "Open {name}",
+    play: "Play video",
+    playLoading: "Loading the video…",
+    playError: "The video did not start. Please try again shortly.",
   },
   notes: {
     title: "Brief and decisions",

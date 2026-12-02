@@ -103,6 +103,9 @@ export const it = {
     error: "Download non riuscito. Riprova tra poco.",
     payToUnlock: "Paga e sblocca",
     open: "Apri {name}",
+    play: "Guarda il video",
+    playLoading: "Carico il video…",
+    playError: "Il video non parte. Riprova tra poco.",
   },
   notes: {
     title: "Brief e decisioni",
