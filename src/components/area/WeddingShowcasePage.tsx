@@ -2,11 +2,17 @@ import Link from "next/link";
 import {
   PrivateShowcase,
   type ShowcaseFilmView,
+  type ShowcaseGalleryView,
   type ShowcasePhotoView,
 } from "@/components/area/PrivateShowcase";
 import { buttonPrimary, buttonSecondary } from "@/components/area/api";
+import { mediaGroup } from "@/data/portfolio";
 import { site } from "@/data/site";
-import { weddingShowcaseFilms, weddingShowcasePhotos } from "@/data/wedding-showcase";
+import {
+  weddingShowcaseFilms,
+  weddingShowcasePhotos,
+  weddingShowcasePortfolioGroups,
+} from "@/data/wedding-showcase";
 import { getMessages, type Locale } from "@/i18n";
 import { getShowcaseMessages } from "@/i18n/showcase";
 import { fileUrl } from "@/lib/area/storage";
@@ -54,6 +60,39 @@ export async function WeddingShowcasePage({
     ),
   ]);
 
+  // Foto di matrimonio già pubbliche nel portfolio del sito: non passano da R2,
+  // le serve next/image come nelle pagine pubbliche (senza doppioni di indirizzo).
+  const seen = new Set<string>();
+  const portfolioPhotos: ShowcasePhotoView[] = weddingShowcasePortfolioGroups
+    .flatMap((key) => mediaGroup(key))
+    .filter((p) => (seen.has(p.src) ? false : (seen.add(p.src), true)))
+    .map((p) => ({
+      id: p.src,
+      thumb: p.src,
+      view: p.src,
+      width: p.width,
+      height: p.height,
+      alt: p.title,
+      site: true,
+    }));
+
+  const galleries: ShowcaseGalleryView[] = [
+    {
+      id: "reportage",
+      eyebrow: t.photosEyebrow,
+      title: t.photosTitle,
+      intro: t.photosIntro,
+      photos,
+    },
+    {
+      id: "portfolio",
+      eyebrow: t.portfolioEyebrow,
+      title: t.portfolioTitle,
+      intro: t.portfolioIntro,
+      photos: portfolioPhotos,
+    },
+  ];
+
   const waHref = `https://wa.me/${site.whatsapp.replace(/^\+/, "")}?text=${encodeURIComponent(t.whatsappMessage)}`;
 
   return (
@@ -68,7 +107,7 @@ export async function WeddingShowcasePage({
       <PrivateShowcase
         token={token}
         films={films}
-        photos={photos}
+        galleries={galleries}
         t={t}
         common={{
           close: m.common.close,

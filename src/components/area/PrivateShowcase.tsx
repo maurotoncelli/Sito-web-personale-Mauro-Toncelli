@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { ShowcaseMessages } from "@/i18n/showcase";
 
@@ -17,6 +18,17 @@ export type ShowcasePhotoView = {
   view: string;
   width: number;
   height: number;
+  alt?: string;
+  /** true = foto già pubblica del sito (in public/), servita da next/image. */
+  site?: boolean;
+};
+
+export type ShowcaseGalleryView = {
+  id: string;
+  eyebrow: string;
+  title: string;
+  intro: string;
+  photos: ShowcasePhotoView[];
 };
 
 /**
@@ -235,35 +247,44 @@ function FilmModal({
 
 /**
  * Vetrina privata matrimoni: film completi (caricati solo al play) +
- * reportage fotografico in griglia masonry con lightbox.
+ * una o più gallery fotografiche in griglia masonry con lightbox.
  */
 export function PrivateShowcase({
   token,
   films,
-  photos,
+  galleries,
   t,
   common,
 }: {
   token: string;
   films: ShowcaseFilmView[];
-  photos: ShowcasePhotoView[];
+  galleries: ShowcaseGalleryView[];
   t: ShowcaseMessages;
   common: { close: string; previous: string; next: string };
 }) {
   const [activeFilm, setActiveFilm] = useState<ShowcaseFilmView | null>(null);
-  const [photoIndex, setPhotoIndex] = useState<number | null>(null);
-  const currentPhoto = photoIndex === null ? null : photos[photoIndex];
+  // Foto aperta: quale gallery e quale posizione al suo interno.
+  const [open, setOpen] = useState<{ gallery: number; index: number } | null>(null);
+  const openGallery = open ? galleries[open.gallery] : null;
+  const photos = openGallery?.photos ?? [];
+  const photoIndex = open ? open.index : null;
+  const currentPhoto = open ? photos[open.index] : null;
+  const isOpen = open !== null;
 
   const stepPhoto = useCallback(
     (delta: number) =>
-      setPhotoIndex((i) => (i === null ? i : (i + delta + photos.length) % photos.length)),
-    [photos.length]
+      setOpen((cur) => {
+        if (!cur) return cur;
+        const n = galleries[cur.gallery]?.photos.length ?? 0;
+        return n ? { gallery: cur.gallery, index: (cur.index + delta + n) % n } : cur;
+      }),
+    [galleries]
   );
 
   useEffect(() => {
-    if (photoIndex === null) return;
+    if (!isOpen) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setPhotoIndex(null);
+      if (e.key === "Escape") setOpen(null);
       const rtl = document.documentElement.dir === "rtl";
       if (e.key === "ArrowRight") stepPhoto(rtl ? -1 : 1);
       if (e.key === "ArrowLeft") stepPhoto(rtl ? 1 : -1);
@@ -275,7 +296,7 @@ export function PrivateShowcase({
       window.removeEventListener("keydown", onKey);
       document.body.style.overflow = overflow;
     };
-  }, [photoIndex, stepPhoto]);
+  }, [isOpen, stepPhoto]);
 
   return (
     <>
@@ -338,46 +359,65 @@ export function PrivateShowcase({
         </div>
       </section>
 
-      {/* 02 — Reportage fotografico */}
-      {photos.length > 0 && (
-        <section className="mt-20 border-t border-border pt-12 md:mt-24 md:pt-16">
-          <div className="flex flex-wrap items-baseline justify-between gap-4">
-            <div>
-              <p className="eyebrow">{t.photosEyebrow}</p>
-              <h2 className="mt-2 text-2xl md:text-3xl">{t.photosTitle}</h2>
-            </div>
-            <p className="text-sm text-muted">
-              {t.photosCount.replace("{n}", String(photos.length))}
-            </p>
-          </div>
-          <p className="mt-3 max-w-2xl text-muted">{t.photosIntro}</p>
-
-          <div className="mt-8 columns-1 gap-3 sm:columns-2 lg:columns-3">
-            {photos.map((photo, i) => (
-              <div key={photo.id} className="mb-3 break-inside-avoid">
-                <button
-                  type="button"
-                  onClick={() => setPhotoIndex(i)}
-                  aria-label={t.openPhoto.replace("{n}", String(i + 1))}
-                  className="group block w-full cursor-zoom-in overflow-hidden bg-surface"
-                >
-                  {/* eslint-disable-next-line @next/next/no-img-element -- indirizzo firmato R2 */}
-                  <img
-                    src={photo.thumb}
-                    alt={`${t.photosTitle} — ${i + 1}`}
-                    width={photo.width}
-                    height={photo.height}
-                    loading="lazy"
-                    decoding="async"
-                    draggable={false}
-                    onContextMenu={(e) => e.preventDefault()}
-                    className="h-auto w-full transition-transform duration-500 group-hover:scale-[1.02]"
-                  />
-                </button>
+      {/* 02, 03… — Gallery fotografiche */}
+      {galleries.map(
+        (gallery, g) =>
+          gallery.photos.length > 0 && (
+            <section
+              key={gallery.id}
+              className="mt-20 border-t border-border pt-12 md:mt-24 md:pt-16"
+            >
+              <div className="flex flex-wrap items-baseline justify-between gap-4">
+                <div>
+                  <p className="eyebrow">{gallery.eyebrow}</p>
+                  <h2 className="mt-2 text-2xl md:text-3xl">{gallery.title}</h2>
+                </div>
+                <p className="text-sm text-muted">
+                  {t.photosCount.replace("{n}", String(gallery.photos.length))}
+                </p>
               </div>
-            ))}
-          </div>
-        </section>
+              <p className="mt-3 max-w-2xl text-muted">{gallery.intro}</p>
+
+              <div className="mt-8 columns-1 gap-3 sm:columns-2 lg:columns-3">
+                {gallery.photos.map((photo, i) => (
+                  <div key={photo.id} className="mb-3 break-inside-avoid">
+                    <button
+                      type="button"
+                      onClick={() => setOpen({ gallery: g, index: i })}
+                      aria-label={`${gallery.title} — ${t.openPhoto.replace("{n}", String(i + 1))}`}
+                      className="group block w-full cursor-zoom-in overflow-hidden bg-surface"
+                    >
+                      {photo.site ? (
+                        <Image
+                          src={photo.thumb}
+                          alt={photo.alt || `${gallery.title} — ${i + 1}`}
+                          width={photo.width}
+                          height={photo.height}
+                          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                          draggable={false}
+                          onContextMenu={(e) => e.preventDefault()}
+                          className="h-auto w-full transition-transform duration-500 group-hover:scale-[1.02]"
+                        />
+                      ) : (
+                        /* eslint-disable-next-line @next/next/no-img-element -- indirizzo firmato R2 */
+                        <img
+                          src={photo.thumb}
+                          alt={photo.alt || `${gallery.title} — ${i + 1}`}
+                          width={photo.width}
+                          height={photo.height}
+                          loading="lazy"
+                          decoding="async"
+                          draggable={false}
+                          onContextMenu={(e) => e.preventDefault()}
+                          className="h-auto w-full transition-transform duration-500 group-hover:scale-[1.02]"
+                        />
+                      )}
+                    </button>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )
       )}
 
       {/* Cinema modal per i film */}
@@ -393,11 +433,11 @@ export function PrivateShowcase({
       )}
 
       {/* Lightbox per le foto */}
-      {currentPhoto && photoIndex !== null && (
+      {currentPhoto && openGallery && photoIndex !== null && (
         <div
           role="dialog"
           aria-modal="true"
-          aria-label={`${t.photosTitle} ${photoIndex + 1} / ${photos.length}`}
+          aria-label={`${openGallery.title} ${photoIndex + 1} / ${photos.length}`}
           className="fixed inset-0 z-[100] flex flex-col bg-black/95 text-white"
         >
           <div className="flex items-center justify-between gap-4 px-4 py-3 md:px-8">
@@ -406,11 +446,11 @@ export function PrivateShowcase({
                 {photoIndex + 1} / {photos.length}
               </span>
               <span className="mx-2 opacity-40">·</span>
-              <span>{t.photosTitle}</span>
+              <span>{openGallery.title}</span>
             </p>
             <button
               type="button"
-              onClick={() => setPhotoIndex(null)}
+              onClick={() => setOpen(null)}
               className="shrink-0 text-[13px] font-medium tracking-[0.15em] uppercase text-white/80 hover:text-white"
             >
               {common.close}
@@ -418,15 +458,29 @@ export function PrivateShowcase({
           </div>
 
           <div className="relative flex min-h-0 flex-1 items-center justify-center px-2 pb-6 md:px-16">
-            {/* eslint-disable-next-line @next/next/no-img-element -- indirizzo firmato R2 */}
-            <img
-              key={currentPhoto.id}
-              src={currentPhoto.view}
-              alt={`${t.photosTitle} — ${photoIndex + 1}`}
-              draggable={false}
-              onContextMenu={(e) => e.preventDefault()}
-              className="max-h-full max-w-full object-contain"
-            />
+            {currentPhoto.site ? (
+              <Image
+                key={currentPhoto.id}
+                src={currentPhoto.view}
+                alt={currentPhoto.alt || `${openGallery.title} — ${photoIndex + 1}`}
+                width={currentPhoto.width}
+                height={currentPhoto.height}
+                sizes="100vw"
+                draggable={false}
+                onContextMenu={(e) => e.preventDefault()}
+                className="h-auto max-h-full w-auto max-w-full object-contain"
+              />
+            ) : (
+              /* eslint-disable-next-line @next/next/no-img-element -- indirizzo firmato R2 */
+              <img
+                key={currentPhoto.id}
+                src={currentPhoto.view}
+                alt={currentPhoto.alt || `${openGallery.title} — ${photoIndex + 1}`}
+                draggable={false}
+                onContextMenu={(e) => e.preventDefault()}
+                className="max-h-full max-w-full object-contain"
+              />
+            )}
             {photos.length > 1 && (
               <>
                 <button

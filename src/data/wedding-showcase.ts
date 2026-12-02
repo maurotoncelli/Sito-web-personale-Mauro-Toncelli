@@ -60,3 +60,10 @@ export const weddingShowcaseFilms: ShowcaseFilm[] = [
 
 /** Selezione reportage fotografico (Justine & Riccardo, ottimizzate WebP su R2). */
 export const weddingShowcasePhotos: ShowcasePhoto[] = photosJson as ShowcasePhoto[];
+
+/**
+ * Gruppi di `media.json` (foto già pubbliche nel portfolio del sito) mostrati
+ * in coda alla vetrina. Seguono da soli il portfolio: se lì si aggiunge o si
+ * toglie una foto, cambia anche qui.
+ */
+export const weddingShowcasePortfolioGroups: string[] = ["portfolio/matrimonio"];

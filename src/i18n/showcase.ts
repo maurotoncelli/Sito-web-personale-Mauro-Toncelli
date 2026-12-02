@@ -18,6 +18,9 @@ export type ShowcaseMessages = {
   photosIntro: string;
   photosCount: string;
   openPhoto: string;
+  portfolioEyebrow: string;
+  portfolioTitle: string;
+  portfolioIntro: string;
   ctaEyebrow: string;
   ctaTitle: string;
   ctaText: string;
@@ -46,6 +49,9 @@ const messages: Record<Locale, ShowcaseMessages> = {
     photosIntro: "Una selezione dal racconto fotografico della giornata. Clicca su una foto per vederla a schermo intero.",
     photosCount: "{n} fotografie",
     openPhoto: "Apri fotografia {n}",
+    portfolioEyebrow: "03 — Dal portfolio",
+    portfolioTitle: "Altri matrimoni",
+    portfolioIntro: "Altre immagini di matrimonio dal mio portfolio. Clicca su una foto per vederla a schermo intero.",
     ctaEyebrow: "Il tuo matrimonio",
     ctaTitle: "Raccontami la tua data",
     ctaText: "Se questo modo di raccontare rispecchia quello che cerchi, scrivimi data e luogo: ti rispondo io direttamente.",
@@ -72,6 +78,9 @@ const messages: Record<Locale, ShowcaseMessages> = {
     photosIntro: "A curated selection from the wedding day story. Click any photograph to view full-screen.",
     photosCount: "{n} photographs",
     openPhoto: "Open photograph {n}",
+    portfolioEyebrow: "03 — From the portfolio",
+    portfolioTitle: "More weddings",
+    portfolioIntro: "More wedding images from my portfolio. Click any photograph to view full-screen.",
     ctaEyebrow: "Your wedding",
     ctaTitle: "Tell me about your date",
     ctaText: "If this storytelling feels right for you, send me your date and venue — I reply personally.",
@@ -98,6 +107,9 @@ const messages: Record<Locale, ShowcaseMessages> = {
     photosIntro: "Eine Auswahl der Tagesreportage. Klicken Sie auf ein Foto für die Vollbildansicht.",
     photosCount: "{n} Fotografien",
     openPhoto: "Foto {n} öffnen",
+    portfolioEyebrow: "03 — Aus dem Portfolio",
+    portfolioTitle: "Weitere Hochzeiten",
+    portfolioIntro: "Weitere Hochzeitsbilder aus meinem Portfolio. Klicken Sie auf ein Foto für die Vollbildansicht.",
     ctaEyebrow: "Ihre Hochzeit",
     ctaTitle: "Erzählen Sie mir von Ihrem Termin",
     ctaText: "Wenn diese Bildsprache zu Ihnen passt, schreiben Sie mir Datum und Ort — ich antworte persönlich.",
@@ -124,6 +136,9 @@ const messages: Record<Locale, ShowcaseMessages> = {
     photosIntro: "Une sélection du reportage de la journée. Cliquez sur une photo pour l'afficher en plein écran.",
     photosCount: "{n} photographies",
     openPhoto: "Ouvrir la photo {n}",
+    portfolioEyebrow: "03 — Extraits du portfolio",
+    portfolioTitle: "Autres mariages",
+    portfolioIntro: "D'autres images de mariage tirées de mon portfolio. Cliquez sur une photo pour l'afficher en plein écran.",
     ctaEyebrow: "Votre mariage",
     ctaTitle: "Parlez-moi de votre date",
     ctaText: "Si cette approche correspond à ce que vous cherchez, écrivez-moi votre date et le lieu — je vous réponds personnellement.",
@@ -150,6 +165,9 @@ const messages: Record<Locale, ShowcaseMessages> = {
     photosIntro: "Una selección de la historia del día. Haz clic en cualquier foto para verla en pantalla completa.",
     photosCount: "{n} fotografías",
     openPhoto: "Abrir fotografía {n}",
+    portfolioEyebrow: "03 — Del portfolio",
+    portfolioTitle: "Otras bodas",
+    portfolioIntro: "Más imágenes de boda de mi portfolio. Haz clic en cualquier foto para verla en pantalla completa.",
     ctaEyebrow: "Tu boda",
     ctaTitle: "Cuéntame vuestra fecha",
     ctaText: "Si esta manera de contar historias encaja con lo que buscáis, escríbeme fecha y lugar — respondo personalmente.",
@@ -175,6 +193,9 @@ const messages: Record<Locale, ShowcaseMessages> = {
     photosIntro: "婚礼当日精选照片，点击任意照片可全屏查看。",
     photosCount: "{n} 张照片",
     openPhoto: "打开第 {n} 张照片",
+    portfolioEyebrow: "03 — 作品集精选",
+    portfolioTitle: "更多婚礼",
+    portfolioIntro: "作品集中的更多婚礼照片，点击任意照片可全屏查看。",
     ctaEyebrow: "您的婚礼",
     ctaTitle: "告诉我您的日期",
     ctaText: "如果这种叙事风格符合您的期待，欢迎发送日期和地点，我会亲自回复。",
@@ -201,6 +222,9 @@ const messages: Record<Locale, ShowcaseMessages> = {
     photosIntro: "Избранные кадры свадебного дня. Нажмите на фотографию, чтобы открыть её на весь экран.",
     photosCount: "{n} фотографий",
     openPhoto: "Открыть фото {n}",
+    portfolioEyebrow: "03 — Из портфолио",
+    portfolioTitle: "Другие свадьбы",
+    portfolioIntro: "Другие свадебные кадры из моего портфолио. Нажмите на фотографию, чтобы открыть её на весь экран.",
     ctaEyebrow: "Ваша свадьба",
     ctaTitle: "Расскажите о вашей дате",
     ctaText: "Если вам близок такой стиль съёмки, напишите дату и место — я отвечу лично.",
@@ -227,6 +251,9 @@ const messages: Record<Locale, ShowcaseMessages> = {
     photosIntro: "مجموعة مختارة من صور يوم الزفاف. اضغط على أي صورة لعرضها بملء الشاشة.",
     photosCount: "{n} صورة",
     openPhoto: "فتح الصورة {n}",
+    portfolioEyebrow: "03 — من معرض الأعمال",
+    portfolioTitle: "حفلات زفاف أخرى",
+    portfolioIntro: "صور زفاف أخرى من معرض أعمالي. اضغط على أي صورة لعرضها بملء الشاشة.",
     ctaEyebrow: "حفل زفافك",
     ctaTitle: "أخبرني بتاريخ زفافك",
     ctaText: "إذا كان هذا الأسلوب يعكس ما تبحث عنه، أرسل لي التاريخ والمكان وسأرد عليك بنفسي.",
