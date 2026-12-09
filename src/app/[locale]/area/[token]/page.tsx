@@ -147,11 +147,14 @@ export default async function AreaJobPage({ params, searchParams }: Props) {
   const hasQuote = Boolean(s.quote && s.quote.items.length > 0);
   const hasContract = Boolean(s.contract && view.contract.status !== "none");
   const contractBeforePay = hasContract && view.contract.status === "open";
+  // Contratto firmato dalla pagina con le sue rate: è già un lavoro, anche se
+  // FlowDesk non l'ha ancora registrato.
+  const signedPending = Boolean(view.contract.signed?.pending);
   // Un preventivo ancora aperto è sempre la prima cosa della pagina.
   const quoteFirst =
     view.quote.status === "open" ||
     view.quote.status === "expired" ||
-    (s.kind === "quote" && !accepted && hasQuote);
+    (s.kind === "quote" && !accepted && !signedPending && hasQuote);
   const sections = [
     quoteFirst && hasQuote && "preventivo",
     contractBeforePay && "contratto",
@@ -187,7 +190,9 @@ export default async function AreaJobPage({ params, searchParams }: Props) {
         ? ""
         : view.quote.accepted?.pending
           ? cash(view.quote.accepted.total)
-          : s.total
+          : signedPending && typeof view.contract.signed?.choicePrice === "number"
+            ? cash(view.contract.signed.choicePrice)
+            : s.total
             ? cash(s.total)
             : "",
     },
@@ -208,6 +213,7 @@ export default async function AreaJobPage({ params, searchParams }: Props) {
         pdfDays={contractPdfDays()}
         privacyHref={`/${locale}/area/privacy`}
         privacyLabel={getAreaPrivacy(locale).linkLabel}
+        planLabels={{ title: t.quote.planTitle, onDelivery: t.quote.dueDelivery, byDate: t.quote.dueDate }}
         currency={s.currency}
         hasRates={view.rates.length > 0}
         previewNote={t.previewBanner}

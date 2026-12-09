@@ -2,7 +2,8 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { AreaMessages } from "@/i18n/area/it";
-import { dateTime, fill, money } from "@/lib/area/format";
+import { dateTime, fill, longDate, money } from "@/lib/area/format";
+import { contractRates, type PlannedRate } from "@/lib/area/quote";
 import type { AreaContract, AreaContractSignedSummary } from "@/lib/area/types";
 import { areaPost, buttonPrimary, buttonSecondary, inputClass, type AreaAuth } from "./api";
 
@@ -279,6 +280,7 @@ export function ContractSection({
   pdfDays,
   privacyHref,
   privacyLabel,
+  planLabels,
   currency,
   hasRates,
   previewNote,
@@ -293,6 +295,8 @@ export function ContractSection({
   pdfDays: number;
   privacyHref: string;
   privacyLabel: string;
+  /** Parole già usate per le rate del preventivo: titolo, «alla consegna», «entro il {date}». */
+  planLabels: { title: string; onDelivery: string; byDate: string };
   currency: string;
   hasRates: boolean;
   previewNote: string;
@@ -300,6 +304,14 @@ export function ContractSection({
 }) {
   const locale = auth.locale;
   const cash = (amount: number) => money(amount, currency, locale);
+  const dueText = (rate: PlannedRate) =>
+    rate.due === "delivery"
+      ? planLabels.onDelivery
+      : rate.due === "acceptance"
+        ? rate.days
+          ? fill(t.dueSignature, { days: rate.days })
+          : t.dueSignatureNow
+        : fill(planLabels.byDate, { date: longDate(rate.dueDate, locale) });
   const pdfHref = `/api/area/c/${auth.token}/contract-pdf?locale=${encodeURIComponent(locale)}${
     auth.preview ? `&anteprima=${encodeURIComponent(auth.preview)}` : ""
   }`;
@@ -327,6 +339,13 @@ export function ContractSection({
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
+
+  // Rate che nascono con la firma, per la proposta scelta in questo momento.
+  const hasChoices = Boolean(contract.choices && contract.choices.length > 0);
+  const hasPlan = Boolean(contract.plan && contract.plan.length > 0);
+  const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Rome" }).format(new Date());
+  const planRates =
+    hasPlan && (!hasChoices || choiceId) ? contractRates(contract.plan, hasChoices ? choiceId : "", today) : [];
 
   function updateSigner(index: number, patch: Partial<SignerForm>) {
     setError("");
@@ -564,7 +583,7 @@ export function ContractSection({
         <div className="mt-8 border-y border-border py-4">
           <button
             type="button"
-            className="text-[13px] font-medium tracking-[0.1em] uppercase underline underline-offset-4"
+            className="py-2.5 text-[13px] font-medium tracking-[0.1em] uppercase underline underline-offset-4"
             onClick={() => setTextOpen((o) => !o)}
           >
             {textOpen ? t.hideText : t.showAllText}
@@ -605,7 +624,7 @@ export function ContractSection({
           </div>
           <button
             type="button"
-            className="text-[13px] font-medium tracking-[0.1em] uppercase underline underline-offset-4"
+            className="py-2.5 text-[13px] font-medium tracking-[0.1em] uppercase underline underline-offset-4"
             onClick={() => setTextOpen((o) => !o)}
           >
             {textOpen ? t.hideText : t.showAllText}
@@ -651,7 +670,11 @@ export function ContractSection({
                       )}
                     </span>
                     {ch.description && (
-                      <span className={`text-xs leading-relaxed ${active ? "text-background/80" : "text-muted"}`}>
+                      <span
+                        className={`text-xs leading-relaxed whitespace-pre-line ${
+                          active ? "text-background/80" : "text-muted"
+                        }`}
+                      >
                         {ch.description}
                       </span>
                     )}
@@ -659,6 +682,30 @@ export function ContractSection({
                 );
               })}
             </div>
+          </fieldset>
+        )}
+
+        {/* 1b. Rate che nascono con la firma, per la proposta scelta */}
+        {hasPlan && (
+          <fieldset className="border border-border p-5 md:p-7">
+            <legend className="px-2 text-[11px] font-medium tracking-[0.15em] uppercase text-muted">
+              {planLabels.title}
+            </legend>
+            {planRates.length > 0 ? (
+              <ul className="mt-1 divide-y divide-border">
+                {planRates.map((rate) => (
+                  <li key={rate.ref} className="flex items-baseline justify-between gap-x-6 py-3">
+                    <span className="min-w-0">
+                      <span className="font-medium">{rate.label}</span>
+                      <span className="text-sm text-muted"> · {dueText(rate)}</span>
+                    </span>
+                    <span className="shrink-0 font-medium">{cash(rate.amount)}</span>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="mt-1 text-sm text-muted">{t.planPick}</p>
+            )}
           </fieldset>
         )}
 
@@ -706,10 +753,10 @@ export function ContractSection({
                     const active = conditions[cond.id] !== undefined && conditions[cond.id] !== false;
                     return (
                       <div key={cond.id} className="grid gap-2">
-                        <label className="flex cursor-pointer items-center gap-3 text-sm">
+                        <label className="flex min-h-10 cursor-pointer items-center gap-3 text-sm">
                           <input
                             type="checkbox"
-                            className="size-4 shrink-0 accent-foreground"
+                            className="size-5 shrink-0 accent-foreground"
                             checked={active}
                             onChange={() => toggleCondition(cond.id, cond.kind)}
                           />

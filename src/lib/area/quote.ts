@@ -1,4 +1,11 @@
-import type { AreaPlanStep, AreaQuoteAccept, AreaQuoteItem, AreaRate } from "./types";
+import type {
+  AreaContractPlanStep,
+  AreaPlanStep,
+  AreaPlannedRate,
+  AreaQuoteAccept,
+  AreaQuoteItem,
+  AreaRate,
+} from "./types";
 
 /**
  * Preventivo accettabile dalla pagina: come si scelgono le voci, quanto fa il
@@ -71,21 +78,42 @@ export function resolveSelection(items: AreaQuoteItem[], selection: QuoteSelecti
   return { ok: true, indexes, total: cents / 100 };
 }
 
-function addDays(day: string, days: number): string {
+export function addDays(day: string, days: number): string {
   const date = new Date(`${day}T12:00:00Z`);
   date.setUTCDate(date.getUTCDate() + days);
   return date.toISOString().slice(0, 10);
 }
 
-export type PlannedRate = {
-  /** «a1», «a2»…: il nome della rata finché FlowDesk non la registra. */
-  ref: string;
-  label: string;
-  amount: number;
-  due: AreaPlanStep["due"];
-  days?: number;
-  dueDate: string | null;
-};
+/** «a1», «a2»… in `ref`: il nome della rata finché FlowDesk non la registra. */
+export type PlannedRate = AreaPlannedRate;
+
+/**
+ * Le rate che nascono firmando un contratto, per la proposta scelta (`""` se
+ * il contratto non ha proposte). Una rata senza importo per quella proposta
+ * non nasce. `day` è il giorno della firma (a Roma).
+ */
+export function contractRates(
+  plan: AreaContractPlanStep[] | undefined,
+  choiceId: string,
+  day: string,
+): PlannedRate[] {
+  return (plan ?? [])
+    .map((step) => ({ step, cents: Math.round((Number(step.amounts?.[choiceId]) || 0) * 100) }))
+    .filter(({ cents }) => cents > 0)
+    .map(({ step, cents }, i) => ({
+      ref: `a${i + 1}`,
+      label: step.label,
+      amount: cents / 100,
+      due: step.due,
+      days: step.due === "acceptance" ? (step.days ?? 0) : undefined,
+      dueDate:
+        step.due === "acceptance"
+          ? addDays(day, step.days ?? 0)
+          : step.due === "date" && step.date
+            ? step.date
+            : null,
+    }));
+}
 
 /**
  * Le rate che nascono dalle voci scelte e da uno schema.

@@ -180,6 +180,8 @@ export async function deleteJob(jobCode: string): Promise<void> {
 
 // ─── Eventi ───────────────────────────────────────────────────────────────────
 
+// Attenzione: «id» qui esce come testo. Un «order by id» userebbe questo testo
+// («10» prima di «9»): negli ordinamenti si scrive sempre «area_events.id».
 const EVENT_COLUMNS = `id::text as id, job_code, type, data,
   to_char(created_at at time zone 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS"Z"') as created_at`;
 
@@ -208,7 +210,7 @@ export async function addEvent(
 
 export async function eventsForJob(jobCode: string): Promise<AreaEvent[]> {
   const rows = await q(
-    `select ${EVENT_COLUMNS} from area_events where job_code = $1 order by id`,
+    `select ${EVENT_COLUMNS} from area_events where job_code = $1 order by area_events.id`,
     [jobCode]
   );
   return rows.map(toEvent);
@@ -216,7 +218,7 @@ export async function eventsForJob(jobCode: string): Promise<AreaEvent[]> {
 
 export async function eventsAfter(after: string, limit: number): Promise<AreaEvent[]> {
   const rows = await q(
-    `select ${EVENT_COLUMNS} from area_events where id > $1::bigint order by id limit $2::int`,
+    `select ${EVENT_COLUMNS} from area_events where id > $1::bigint order by area_events.id limit $2::int`,
     [after, limit]
   );
   return rows.map(toEvent);
@@ -300,7 +302,7 @@ export async function checkContractCode(input: {
     `select id::text as id from area_contract_codes
      where job_code = $1 and contract_version = $2 and email = $3 and code_hash = $4
        and used_at is null and expires_at > now() and attempts < $5
-     order by id desc limit 1`,
+     order by area_contract_codes.id desc limit 1`,
     [input.jobCode, input.contractVersion, input.email.toLowerCase(), input.codeHash, MAX_CODE_ATTEMPTS]
   );
   return rows[0]?.id ? String(rows[0].id) : null;

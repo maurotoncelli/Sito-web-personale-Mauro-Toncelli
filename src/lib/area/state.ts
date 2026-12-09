@@ -20,7 +20,9 @@ import { ratesFromRecord } from "./quote";
  *   «in verifica» finché Mauro non la segna pagata;
  * - lo sblocco di una consegna si calcola qui, a ogni richiesta;
  * - un preventivo accettato dalla pagina è accettato da subito, e le sue rate
- *   si vedono (e si pagano) anche prima che FlowDesk le registri.
+ *   si vedono (e si pagano) anche prima che FlowDesk le registri;
+ * - lo stesso vale per un contratto firmato dalla pagina che porta con sé uno
+ *   schema di rate: firmare è accettare.
  */
 
 const REVIEW_DAYS = 10;
@@ -152,11 +154,16 @@ export function buildView(snapshot: AreaSnapshot, events: AreaEvent[], now = new
   const downloads = new Map<string, number>();
 
   const quote = quoteView(snapshot, events, today);
-  const contract = contractView(snapshot, events, now);
-  // Rate nate dall'accettazione: finché FlowDesk non le registra si usano
-  // quelle scritte nella copia accettata, con il loro nome provvisorio.
+  const { pendingRates: signedRates, ...contract } = contractView(snapshot, events, now);
+  // Rate nate dall'accettazione o dalla firma del contratto: finché FlowDesk
+  // non le registra si usano quelle scritte nella copia accettata o firmata,
+  // con il loro nome provvisorio.
   const baseRates =
-    snapshot.rates.length === 0 && quote.accepted?.pending ? quote.pendingRates : snapshot.rates;
+    snapshot.rates.length > 0
+      ? snapshot.rates
+      : quote.accepted?.pending
+        ? quote.pendingRates
+        : signedRates;
   // Un evento scritto con il nome provvisorio («a1») vale per la rata vera.
   const alias = new Map<string, string>();
   for (const r of baseRates) if (r.ref) alias.set(r.ref, r.id);
@@ -322,21 +329,36 @@ export function signedContractRecord(
       portfolio: record.portfolio ?? { channels: [], conditions: {} },
       specificClausesApproved: Boolean(record.specificClausesApproved),
       declarationAccepted: Boolean(record.declarationAccepted),
+      rates: Array.isArray(record.rates) ? record.rates : undefined,
+      total: typeof record.total === "number" ? record.total : undefined,
       ip: typeof record.ip === "string" ? record.ip : undefined,
       eventId: event.id,
     },
   };
 }
 
-function contractView(snapshot: AreaSnapshot, events: AreaEvent[], now: Date): ContractView {
+/** Le rate scritte nella copia firmata di un contratto, così come sono. */
+function recordRates(event: AreaEvent): unknown {
+  try {
+    return JSON.parse(String(event.data.recordJson ?? "{}")).rates;
+  } catch {
+    return undefined;
+  }
+}
+
+function contractView(
+  snapshot: AreaSnapshot,
+  events: AreaEvent[],
+  now: Date
+): ContractView & { pendingRates: AreaRate[] } {
   const c = snapshot.contract;
-  if (!c) return { status: "none", signed: null, pdfUntil: null };
+  if (!c) return { status: "none", signed: null, pdfUntil: null, pendingRates: [] };
   const full = signedContractRecord(snapshot, events, now);
   const event = signedEvent(snapshot, events);
   const pdfUntil = full && event ? recordUntil(event).toISOString() : null;
 
   if (c.signed) {
-    return { status: "signed", signed: { ...c.signed, pending: false }, pdfUntil };
+    return { status: "signed", signed: { ...c.signed, pending: false }, pdfUntil, pendingRates: [] };
   }
   // Firmato sulla pagina e non ancora letto da FlowDesk: vale da subito.
   if (event) {
@@ -357,9 +379,12 @@ function contractView(snapshot: AreaSnapshot, events: AreaEvent[], now: Date): C
         pending: true,
       },
       pdfUntil,
+      // Le rate nate con la firma si vedono (e si pagano) da subito. Si leggono
+      // dalla copia firmata anche quando il PDF non si scarica più da qui.
+      pendingRates: ratesFromRecord(snapshot.jobCode, recordRates(event)),
     };
   }
-  return { status: c.open ? "open" : "none", signed: null, pdfUntil: null };
+  return { status: c.open ? "open" : "none", signed: null, pdfUntil: null, pendingRates: [] };
 }
 
 function quoteView(

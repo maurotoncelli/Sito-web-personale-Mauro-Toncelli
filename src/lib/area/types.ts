@@ -143,6 +143,20 @@ export type AreaPlanStep = {
   date?: string;
 };
 
+/**
+ * Una rata già calcolata, com'è scritta nella copia accettata o firmata:
+ * importo, scadenza e il nome provvisorio («a1», «a2»…) con cui la pagina la
+ * mostra finché FlowDesk non la registra.
+ */
+export type AreaPlannedRate = {
+  ref: string;
+  label: string;
+  amount: number;
+  due: AreaPlanStep["due"];
+  days?: number;
+  dueDate: string | null;
+};
+
 /** Testo legale che il cliente legge prima di accettare. Sempre in italiano. */
 export type AreaLegalDocument = {
   id: "terms" | "withdrawal" | "privacy";
@@ -187,6 +201,21 @@ export type AreaContractChoice = {
   price?: number;
 };
 
+/**
+ * Una rata che nasce quando il contratto viene firmato. L'importo è scritto
+ * per ciascuna proposta, perché le rate di un contratto sono cifre concordate
+ * e non percentuali.
+ */
+export type AreaContractPlanStep = {
+  label: string;
+  /** Quando si paga: alla firma (entro `days` giorni), a una data, alla consegna. */
+  due: "acceptance" | "date" | "delivery";
+  days?: number;
+  date?: string;
+  /** Importo per proposta (chiave = id della proposta; "" = contratto senza proposte). */
+  amounts: Record<string, number>;
+};
+
 /** Un pulsante/opzione di pubblicazione immagini o condizione facoltativa. */
 export type AreaContractOption = {
   id: string;
@@ -221,6 +250,9 @@ export type AreaContractSigned = {
   };
   specificClausesApproved: boolean;
   declarationAccepted: boolean;
+  /** Rate nate con la firma (se il contratto ha uno schema di rate) e loro totale. */
+  rates?: AreaPlannedRate[];
+  total?: number;
   ip?: string;
   eventId?: string;
   pending?: boolean;
@@ -271,6 +303,11 @@ export type AreaContract = {
     channels: AreaContractOption[];
     conditions: AreaContractOption[];
   };
+  /**
+   * Rate che nascono alla firma. Se c'è, firmare vuol dire anche accettare il
+   * preventivo: FlowDesk lo trasforma in lavoro e registra queste rate.
+   */
+  plan?: AreaContractPlanStep[];
   /** true = dopo la firma mostra subito il rimando alla sezione Pagamenti (#pagamenti). */
   linkToPayment?: boolean;
   paymentNote?: string;

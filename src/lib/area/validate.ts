@@ -94,6 +94,38 @@ export function validateSnapshot(jobCode: string, s: unknown): string | null {
     if (typeof c.bodyMarkdown !== "string" || !c.bodyMarkdown.trim()) return "contratto senza testo";
     if (c.signersCount !== 1 && c.signersCount !== 2) return "numero di firmatari non valido";
     if (!Array.isArray(c.signerRoles) || c.signerRoles.length < c.signersCount) return "ruoli firmatari mancanti";
+    if (c.plan !== undefined) {
+      // Rate che nascono alla firma: per ogni proposta devono fare il suo prezzo.
+      if (!Array.isArray(c.plan)) return "rate del contratto non valide";
+      const choices = Array.isArray(c.choices) ? c.choices : [];
+      const keys = choices.length > 0 ? choices.map((ch) => ch.id) : [""];
+      const cents = new Map<string, number>(keys.map((k) => [k, 0]));
+      for (const step of c.plan) {
+        if (!step || typeof step.label !== "string" || !step.label.trim()) return "rata del contratto senza nome";
+        if (!["acceptance", "date", "delivery"].includes(step.due)) return "rata del contratto: scadenza non riconosciuta";
+        if (step.due === "date" && !/^\d{4}-\d{2}-\d{2}$/.test(String(step.date ?? ""))) {
+          return "rata del contratto senza data";
+        }
+        if (!step.amounts || typeof step.amounts !== "object") return "rata del contratto senza importi";
+        for (const [key, amount] of Object.entries(step.amounts)) {
+          if (!cents.has(key)) return "rata del contratto legata a una proposta che non c'è";
+          if (typeof amount !== "number" || !Number.isFinite(amount) || amount < 0) {
+            return "rata del contratto con un importo non valido";
+          }
+          cents.set(key, cents.get(key)! + Math.round(amount * 100));
+        }
+      }
+      if (c.open && c.plan.length > 0) {
+        for (const key of keys) {
+          const price = choices.find((ch) => ch.id === key)?.price;
+          const sum = cents.get(key) ?? 0;
+          if (sum <= 0) return "una proposta del contratto non ha rate";
+          if (typeof price === "number" && sum !== Math.round(price * 100)) {
+            return "le rate del contratto non fanno il prezzo della proposta";
+          }
+        }
+      }
+    }
     if (c.signed) {
       // Online torna solo il riepilogo della firma. Una copia con residenza,
       // codice fiscale, email o tratto della firma si rifiuta per intero.

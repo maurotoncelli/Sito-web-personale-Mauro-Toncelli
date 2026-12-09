@@ -14,6 +14,9 @@ export function money(amount: number, currency: string, locale: string): string 
       currency,
       minimumFractionDigits: Number.isInteger(amount) ? 0 : 2,
       maximumFractionDigits: 2,
+      // In italiano e spagnolo le migliaia a quattro cifre uscirebbero senza
+      // punto («2750 €»): in un contratto e in un preventivo si scrive «2.750 €».
+      useGrouping: "always",
     }).format(amount);
   } catch {
     return `${amount.toFixed(2)} ${currency}`;

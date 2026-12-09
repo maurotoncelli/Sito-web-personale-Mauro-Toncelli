@@ -16,6 +16,8 @@ import {
 } from "@/lib/area/db";
 import { dateTime, fill } from "@/lib/area/format";
 import { notifyOwner, sendClientMail } from "@/lib/area/notify";
+import { contractRates } from "@/lib/area/quote";
+import { todayInRome } from "@/lib/area/state";
 import type { AreaContractSignerRecord, AreaContractSigned } from "@/lib/area/types";
 
 /**
@@ -245,6 +247,12 @@ export async function POST(req: Request, ctx: Ctx) {
   const ip = clientIp(req);
   const signedAt = new Date().toISOString();
 
+  // Rate che nascono con la firma, per la proposta scelta. Si scrivono nella
+  // copia firmata: FlowDesk registra queste, e la pagina le mostra da subito.
+  const rates = contractRates(contract.plan, choiceId ?? "", todayInRome(new Date(signedAt)));
+  const ratesTotal = rates.reduce((sum, r) => sum + Math.round(r.amount * 100), 0) / 100;
+  const total = typeof choicePrice === "number" ? choicePrice : rates.length > 0 ? ratesTotal : undefined;
+
   // Copia canonica immutabile di tutto ciò che è stato firmato.
   const recordCore = {
     v: 1,
@@ -256,6 +264,9 @@ export async function POST(req: Request, ctx: Ctx) {
     choiceId,
     choiceLabel,
     choicePrice,
+    // Senza schema di rate queste due chiavi non compaiono nella copia.
+    rates: rates.length > 0 ? rates : undefined,
+    total,
     signers,
     portfolio: { channels, conditions },
     specificClauses: contract.specificClauses ?? "",
@@ -279,6 +290,8 @@ export async function POST(req: Request, ctx: Ctx) {
     portfolio: { channels, conditions },
     specificClausesApproved: recordCore.specificClausesApproved,
     declarationAccepted: true,
+    rates: recordCore.rates,
+    total,
     ip,
   };
 
@@ -332,6 +345,9 @@ export async function POST(req: Request, ctx: Ctx) {
   await notifyOwner(`Contratto firmato — ${s.title}`, [
     `${namesLine} ha firmato online il contratto di «${s.title}» (${s.jobCode}).`,
     ...(choiceLabel ? [`Proposta scelta: ${choiceLabel}`] : []),
+    ...(rates.length > 0
+      ? [`Rate nate con la firma: ${rates.map((r) => `${r.label} ${r.amount.toFixed(2)} ${s.currency}`).join(" · ")}`]
+      : []),
     `Email verificate: ${recipientEmails.join(", ")}`,
     `Pubblicazione social: ${channels.length > 0 ? channels.join(", ") : "nessuna autorizzazione"}`,
     `Impronta SHA-256: ${recordHash}`,
@@ -345,6 +361,7 @@ export async function POST(req: Request, ctx: Ctx) {
     ok: true,
     hash: recordHash,
     emailSent: mailSent,
-    linkToPayment: Boolean(contract.linkToPayment && c.view.rates.length > 0),
+    // Le rate appena nate dalla firma sono già sulla pagina, nella sezione dei pagamenti.
+    linkToPayment: Boolean(contract.linkToPayment && (c.view.rates.length > 0 || rates.length > 0)),
   });
 }

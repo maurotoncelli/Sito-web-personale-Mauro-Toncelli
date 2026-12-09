@@ -1,6 +1,7 @@
 import { PDFDocument, StandardFonts, rgb, type PDFFont, type PDFPage } from "pdf-lib";
-import { dateTime, money } from "./format";
-import type { AreaContract, AreaContractSigned, AreaSnapshot } from "./types";
+import { dateTime, longDate, money } from "./format";
+import { contractRates } from "./quote";
+import type { AreaContract, AreaContractSigned, AreaPlannedRate, AreaSnapshot } from "./types";
 
 /**
  * Genera il PDF del contratto in stile editoriale pulito (A4, testata sottile,
@@ -268,6 +269,34 @@ export async function generateContractPdf(
       drawCheckboxLine(picked, `${ch.label}${priceText}${ch.description ? ` (${ch.description})` : ""}`);
     }
     y -= 4;
+  }
+
+  // ── Rate che nascono con la firma ──────────────────────────────────────────
+  // Firmato: quelle scritte nella copia firmata. Bozza: quelle di ogni proposta.
+  const rateLine = (r: AreaPlannedRate) => {
+    const when =
+      r.due === "delivery"
+        ? "alla consegna"
+        : r.due === "acceptance"
+          ? r.days
+            ? `entro ${r.days} giorni dalla firma`
+            : "alla firma"
+          : `entro il ${longDate(r.dueDate, locale)}`;
+    drawTextLines(`* ${r.label}: ${money(r.amount, snapshot.currency, locale)} - ${when}`, { indent: 8, after: 2 });
+  };
+  if (signed?.rates && signed.rates.length > 0) {
+    drawHeading("Rate di pagamento", 2);
+    signed.rates.forEach(rateLine);
+    y -= 4;
+  } else if (!signed && contract.plan && contract.plan.length > 0) {
+    drawHeading("Rate di pagamento", 2);
+    const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Rome" }).format(new Date());
+    const groups = contract.choices && contract.choices.length > 0 ? contract.choices : [{ id: "", label: "" }];
+    for (const ch of groups) {
+      if (ch.label) drawTextLines(ch.label, { font: bold, size: 9, after: 2 });
+      contractRates(contract.plan, ch.id, today).forEach(rateLine);
+      y -= 3;
+    }
   }
 
   // ── Corpo del contratto (Markdown semplice) ────────────────────────────────
