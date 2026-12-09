@@ -87,6 +87,34 @@ export function validateSnapshot(jobCode: string, s: unknown): string | null {
       }
     }
   }
+  if (snap.contract) {
+    const c = snap.contract;
+    if (typeof c.version !== "string" || !c.version) return "contratto senza versione";
+    if (typeof c.title !== "string" || !c.title.trim()) return "contratto senza titolo";
+    if (typeof c.bodyMarkdown !== "string" || !c.bodyMarkdown.trim()) return "contratto senza testo";
+    if (c.signersCount !== 1 && c.signersCount !== 2) return "numero di firmatari non valido";
+    if (!Array.isArray(c.signerRoles) || c.signerRoles.length < c.signersCount) return "ruoli firmatari mancanti";
+    if (c.signed) {
+      // Online torna solo il riepilogo della firma. Una copia con residenza,
+      // codice fiscale, email o tratto della firma si rifiuta per intero.
+      const sig = c.signed as Record<string, unknown>;
+      if (typeof sig.recordHash !== "string" || !/^[0-9a-f]{64}$/.test(sig.recordHash)) {
+        return "firma del contratto senza impronta";
+      }
+      const allowed = ["at", "version", "recordHash", "choiceLabel", "choicePrice", "signers", "portfolio"];
+      if (Object.keys(sig).some((k) => !allowed.includes(k))) return "firma del contratto con dati in più";
+      if (!Array.isArray(sig.signers)) return "firma del contratto senza firmatari";
+      for (const signer of sig.signers as Record<string, unknown>[]) {
+        if (!signer || Object.keys(signer).some((k) => k !== "role" && k !== "fullName")) {
+          return "firma del contratto con dati personali in più";
+        }
+      }
+      const portfolio = sig.portfolio as Record<string, unknown> | undefined;
+      if (!portfolio || Object.keys(portfolio).some((k) => k !== "channels") || !Array.isArray(portfolio.channels)) {
+        return "firma del contratto: pubblicazione non valida";
+      }
+    }
+  }
   for (const n of snap.notes!) {
     if (!n.id || typeof n.text !== "string" || !n.hash) return "annotazione incompleta";
   }

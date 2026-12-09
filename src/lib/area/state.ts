@@ -1,4 +1,6 @@
 import type {
+  AreaContractSigned,
+  AreaContractSignedSummary,
   AreaDelivery,
   AreaEvent,
   AreaNote,
@@ -69,8 +71,29 @@ export type QuoteView = {
   questionAt: string | null;
 };
 
+export type ContractView = {
+  status: "none" | "open" | "signed";
+  /** Solo il riepilogo: è quello che arriva al browser. */
+  signed: AreaContractSignedSummary | null;
+  /** Fino a quando il PDF firmato si scarica dalla pagina (istante ISO); null = non più. */
+  pdfUntil: string | null;
+};
+
+/**
+ * Giorni in cui il PDF firmato si scarica dalla pagina. Per quel tempo i dati
+ * completi della firma (residenza, codice fiscale, email, tratto) restano
+ * online; poi non vengono più letti e vengono cancellati (vedi
+ * `purgeSignedContractRecords`). Il contratto completo resta in FlowDesk.
+ */
+export function contractPdfDays(): number {
+  const raw = process.env.AREA_CONTRACT_PDF_DAYS;
+  const days = raw === undefined || raw.trim() === "" ? NaN : Number(raw);
+  return Number.isFinite(days) && days >= 0 ? days : 30;
+}
+
 export type NextAction =
   | { kind: "quote" }
+  | { kind: "contract" }
   | { kind: "pay"; rate: RateView; delivery: DeliveryView | null }
   | { kind: "confirm"; note: NoteView }
   | { kind: "download"; delivery: DeliveryView }
@@ -82,6 +105,7 @@ export type AreaView = {
   notes: NoteView[];
   deliveries: DeliveryView[];
   quote: QuoteView;
+  contract: ContractView;
   totalDue: number;
   totalPaid: number;
   next: NextAction;
@@ -128,6 +152,7 @@ export function buildView(snapshot: AreaSnapshot, events: AreaEvent[], now = new
   const downloads = new Map<string, number>();
 
   const quote = quoteView(snapshot, events, today);
+  const contract = contractView(snapshot, events, now);
   // Rate nate dall'accettazione: finché FlowDesk non le registra si usano
   // quelle scritte nella copia accettata, con il loro nome provvisorio.
   const baseRates =
@@ -236,10 +261,105 @@ export function buildView(snapshot: AreaSnapshot, events: AreaEvent[], now = new
     notes,
     deliveries,
     quote: { status: quote.status, accepted: quote.accepted, questionAt: quote.questionAt },
+    contract,
     totalDue,
     totalPaid,
-    next: quote.status === "open" ? { kind: "quote" } : nextAction(rates, notes, deliveries),
+    next:
+      quote.status === "open"
+        ? { kind: "quote" }
+        : contract.status === "open"
+          ? { kind: "contract" }
+          : nextAction(rates, notes, deliveries),
   };
+}
+
+/** L'evento della firma: quello che FlowDesk ha registrato, o l'ultimo di questa versione. */
+function signedEvent(snapshot: AreaSnapshot, events: AreaEvent[]): AreaEvent | null {
+  const c = snapshot.contract;
+  if (!c) return null;
+  const match = c.signed
+    ? (e: AreaEvent) => e.data.recordHash === c.signed!.recordHash
+    : (e: AreaEvent) => e.data.version === c.version;
+  return [...events].reverse().find((e) => e.type === "contract_signed" && match(e)) ?? null;
+}
+
+/** Istante fino al quale i dati completi della firma si possono ancora leggere. */
+function recordUntil(event: AreaEvent): Date {
+  return new Date(Date.parse(event.createdAt) + contractPdfDays() * 86400000);
+}
+
+/**
+ * Dati completi della firma, per generare il PDF: solo entro i giorni
+ * previsti e solo se l'evento li contiene ancora. Non vanno mai al browser.
+ */
+export function signedContractRecord(
+  snapshot: AreaSnapshot,
+  events: AreaEvent[],
+  now = new Date()
+): { signed: AreaContractSigned; recordJson: string; bodyHash: string } | null {
+  const event = signedEvent(snapshot, events);
+  if (!event || typeof event.data.recordJson !== "string") return null;
+  if (now.getTime() >= recordUntil(event).getTime()) return null;
+  const recordJson = event.data.recordJson;
+  let record: Partial<AreaContractSigned> & { bodyHash?: string };
+  try {
+    record = JSON.parse(recordJson);
+  } catch {
+    return null;
+  }
+  if (!record || typeof record !== "object" || !Array.isArray(record.signers)) return null;
+  return {
+    recordJson,
+    bodyHash: typeof record.bodyHash === "string" ? record.bodyHash : "",
+    signed: {
+      at: String(record.at ?? event.createdAt),
+      version: String(record.version ?? event.data.version ?? ""),
+      recordHash: String(event.data.recordHash ?? ""),
+      choiceId: record.choiceId,
+      choiceLabel: record.choiceLabel,
+      choicePrice: record.choicePrice,
+      signers: record.signers,
+      portfolio: record.portfolio ?? { channels: [], conditions: {} },
+      specificClausesApproved: Boolean(record.specificClausesApproved),
+      declarationAccepted: Boolean(record.declarationAccepted),
+      ip: typeof record.ip === "string" ? record.ip : undefined,
+      eventId: event.id,
+    },
+  };
+}
+
+function contractView(snapshot: AreaSnapshot, events: AreaEvent[], now: Date): ContractView {
+  const c = snapshot.contract;
+  if (!c) return { status: "none", signed: null, pdfUntil: null };
+  const full = signedContractRecord(snapshot, events, now);
+  const event = signedEvent(snapshot, events);
+  const pdfUntil = full && event ? recordUntil(event).toISOString() : null;
+
+  if (c.signed) {
+    return { status: "signed", signed: { ...c.signed, pending: false }, pdfUntil };
+  }
+  // Firmato sulla pagina e non ancora letto da FlowDesk: vale da subito.
+  if (event) {
+    const names = Array.isArray(event.data.names) ? event.data.names.map(String) : [];
+    return {
+      status: "signed",
+      signed: {
+        at: full?.signed.at ?? event.createdAt,
+        version: String(event.data.version ?? c.version),
+        recordHash: String(event.data.recordHash ?? ""),
+        choiceLabel: typeof event.data.choiceLabel === "string" ? event.data.choiceLabel : undefined,
+        choicePrice: typeof event.data.choicePrice === "number" ? event.data.choicePrice : undefined,
+        signers: names.map((fullName, i) => ({
+          role: c.signerRoles[i] || "",
+          fullName,
+        })),
+        portfolio: { channels: full?.signed.portfolio.channels ?? [] },
+        pending: true,
+      },
+      pdfUntil,
+    };
+  }
+  return { status: c.open ? "open" : "none", signed: null, pdfUntil: null };
 }
 
 function quoteView(

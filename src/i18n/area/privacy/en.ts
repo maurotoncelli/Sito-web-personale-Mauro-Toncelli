@@ -1,10 +1,10 @@
 import type { PrivacyDoc } from "./it";
 
-/** Traduzione di `it.ts`, versione 2. In caso di dubbio vale l'italiano. */
+/** Traduzione di `it.ts`, versione 3. In caso di dubbio vale l'italiano. */
 export const en: PrivacyDoc = {
   linkLabel: "Privacy notice",
   title: "Privacy notice for the client area",
-  version: "Version 2 · 1 December 2026",
+  version: "Version 3 · 9 December 2026",
   backLabel: "Client area",
   translationNote: "This is a translation. If anything is unclear, the Italian version applies.",
   sections: [
@@ -41,6 +41,7 @@ export const en: PrivacyDoc = {
         "The job details: title, dates, place, quote, terms, instalments and payment status, updates and useful information.",
         "The job files, when there are any: photographs, videos and documents. They may show you and other people.",
         "What you do on the page: confirmations, comments, requests, acceptance of a quote, notice of a bank transfer. For these actions I record the date and time, the name and any email address you type, the network address (IP) and the type of browser.",
+        "If you sign the contract on the page: the full name, email address, home address and tax code or VAT number of each person signing, the signature drawn on screen, the choices made (proposal and permissions to publish images), the date and time, the network address (IP) and the type of browser. To verify the email address I send you a code valid for 15 minutes: only a fingerprint of it is kept on the website, not the code itself.",
         "Downloads: date, time and the file downloaded.",
         "Visits to the page: date and time, language and type of device (phone or computer). Not the IP address.",
       ],
@@ -53,7 +54,7 @@ export const en: PrivacyDoc = {
       text: [],
       list: [
         "To carry out the job, show you how it is progressing, deliver the files and manage payments: the contract between us, or the steps before it if you are considering a quote (GDPR, Art. 6(1)(b)).",
-        "To keep evidence of acceptances, confirmations and decisions: my legitimate interest in being able to show what we agreed (Art. 6(1)(f)).",
+        "To keep evidence of acceptances, signatures, confirmations and decisions: my legitimate interest in being able to show what we agreed (Art. 6(1)(f)).",
         "To protect access to the page and prevent misuse: legitimate interest (Art. 6(1)(f)).",
         "Invoices and accounting: legal obligation (Art. 6(1)(c)).",
       ],
@@ -69,7 +70,7 @@ export const en: PrivacyDoc = {
       list: [
         "Vercel Inc. (United States): hosts the website. The pages of the area are processed on servers in Frankfurt, Germany.",
         "Neon (a US company), through Vercel: stores the page data in a database in Frankfurt, Germany.",
-        "The provider of my mailbox: sends notices and confirmations by email.",
+        "The provider of my mailbox: sends notices and confirmations by email, including the verification code and the copy of the signed contract.",
         "Cloudflare, Inc. (United States): stores the files to download (documents, photographs and videos) on servers in the European Union.",
         "Stripe: will handle card payments, once they are switched on.",
       ],
@@ -84,6 +85,7 @@ export const en: PrivacyDoc = {
       list: [
         "Page of a confirmed job: for the duration of the job and for as long as the files can be downloaded, normally 12 months from delivery. Then I take it off the website, together with the data and files it contains.",
         "Page of a quote that has not been confirmed: for as long as the proposal is open. Then I take it off the website.",
+        "Contract signed on the page: home address, tax code, email address and signature stay on the website for 30 days from signing, the period in which you can download the PDF. I then delete them from the website, where only the names of the signers, the date, the choices and the fingerprint of the document remain. The full contract stays in my management software, for the duration of our relationship and for 10 years after it ends.",
         "Record of acceptances, confirmations and decisions: in my management software, for the duration of our relationship and for 10 years after it ends.",
         "Invoices and accounting: 10 years, as the law requires.",
       ],

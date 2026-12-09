@@ -21,7 +21,8 @@ const MAX_BODY_CHARS = 20_000;
 
 export async function clientContext(
   req: Request,
-  token: string
+  token: string,
+  maxBodyChars: number = MAX_BODY_CHARS
 ): Promise<ClientContext | Response> {
   if (!areaEnabled()) return Response.json({ error: "not-found" }, { status: 404 });
   const job = await jobFromToken(token);
@@ -30,7 +31,7 @@ export async function clientContext(
   let body: Record<string, unknown> = {};
   try {
     const raw = await req.text();
-    if (raw.length > MAX_BODY_CHARS) return Response.json({ error: "too-large" }, { status: 413 });
+    if (raw.length > maxBodyChars) return Response.json({ error: "too-large" }, { status: 413 });
     const parsed: unknown = raw ? JSON.parse(raw) : {};
     if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
       body = parsed as Record<string, unknown>;

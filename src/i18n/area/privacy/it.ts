@@ -1,11 +1,16 @@
 /**
  * Informativa sulla privacy dell'area personale (art. 13 GDPR).
  *
- * Versione 2 dell'1 dicembre 2026 (la 2 aggiunge l'archivio dei file su
- * Cloudflare R2, attivo dallo stesso giorno), scritta dall'assistente AI su richiesta di
+ * Versione 3 del 9 dicembre 2026 (la 2 aggiungeva l'archivio dei file su
+ * Cloudflare R2; la 3 aggiunge la firma del contratto dalla pagina: dati
+ * raccolti, codice di verifica via email, 30 giorni sul sito e poi solo nel
+ * gestionale), scritta dall'assistente AI su richiesta di
  * Mauro e pubblicata per sua decisione senza la verifica di un avvocato: da
  * far controllare alla prima occasione. L'italiano è il testo di riferimento,
  * le altre lingue sono traduzioni.
+ *
+ * I «30 giorni» del contratto firmato sono il valore predefinito di
+ * `contractPdfDays()` in `src/lib/area/state.ts`: se cambia lì, cambia qui.
  *
  * Ogni frase descrive una cosa che l'area fa davvero. Se cambia un fornitore,
  * un dato registrato o un tempo di conservazione, va cambiato qui, in tutte
@@ -35,7 +40,7 @@ export type PrivacyDoc = {
 export const it: PrivacyDoc = {
   linkLabel: "Informativa sulla privacy",
   title: "Informativa sulla privacy dell'area personale",
-  version: "Versione 2 · 1 dicembre 2026",
+  version: "Versione 3 · 9 dicembre 2026",
   backLabel: "Area personale",
   translationNote: "",
   sections: [
@@ -72,6 +77,7 @@ export const it: PrivacyDoc = {
         "I dati del lavoro: titolo, date, luogo, preventivo, condizioni, rate e stato dei pagamenti, aggiornamenti e informazioni utili.",
         "I file del lavoro, quando ci sono: fotografie, video e documenti. Possono ritrarre te e altre persone.",
         "Quello che fai nella pagina: conferme, osservazioni, richieste, accettazione di un preventivo, segnalazione di un bonifico. Di queste azioni registro data e ora, il nome e l'eventuale email che scrivi, l'indirizzo di rete (IP) e il tipo di browser.",
+        "Se firmi il contratto dalla pagina: nome e cognome, email, residenza e codice fiscale o partita IVA di chi firma, la firma disegnata a schermo, le scelte fatte (proposta e autorizzazioni alla pubblicazione di immagini), data e ora, indirizzo di rete (IP) e tipo di browser. Per verificare l'email ti mando un codice valido 15 minuti: sul sito ne resta solo un'impronta, non il codice.",
         "I download: data, ora e file scaricato.",
         "Le visite alla pagina: data e ora, lingua e tipo di dispositivo (telefono o computer). Non l'indirizzo IP.",
       ],
@@ -84,7 +90,7 @@ export const it: PrivacyDoc = {
       text: [],
       list: [
         "Svolgere il lavoro, mostrarti a che punto è, consegnarti i file e gestire i pagamenti: il contratto tra noi, o le trattative che lo precedono se stai valutando un preventivo (GDPR, art. 6, par. 1, lett. b).",
-        "Conservare la prova di accettazioni, conferme e decisioni: il mio legittimo interesse a poter dimostrare che cosa abbiamo concordato (lett. f).",
+        "Conservare la prova di accettazioni, firme, conferme e decisioni: il mio legittimo interesse a poter dimostrare che cosa abbiamo concordato (lett. f).",
         "Proteggere l'accesso alla pagina e prevenire abusi: legittimo interesse (lett. f).",
         "Fatture e contabilità: obbligo di legge (lett. c).",
       ],
@@ -100,7 +106,7 @@ export const it: PrivacyDoc = {
       list: [
         "Vercel Inc. (Stati Uniti): ospita il sito. Le pagine dell'area vengono elaborate su server a Francoforte, in Germania.",
         "Neon (società statunitense), tramite Vercel: conserva i dati della pagina in un database a Francoforte, in Germania.",
-        "Il fornitore della mia casella di posta: invia gli avvisi e le conferme per email.",
+        "Il fornitore della mia casella di posta: invia gli avvisi e le conferme per email, compresi il codice di verifica e la copia del contratto firmato.",
         "Cloudflare, Inc. (Stati Uniti): conserva i file da scaricare (documenti, fotografie e video) su server nell'Unione europea.",
         "Stripe: gestirà i pagamenti con carta, quando saranno attivi.",
       ],
@@ -115,6 +121,7 @@ export const it: PrivacyDoc = {
       list: [
         "Pagina di un lavoro confermato: per la durata del lavoro e finché i file restano scaricabili, di norma 12 mesi dalla consegna. Poi la tolgo dal sito, con i dati e i file che contiene.",
         "Pagina di un preventivo non confermato: finché la proposta è aperta. Poi la tolgo dal sito.",
+        "Contratto firmato dalla pagina: residenza, codice fiscale, email e firma restano sul sito per 30 giorni dalla firma, il tempo in cui puoi scaricare il PDF. Poi li cancello dal sito, dove restano solo i nomi di chi ha firmato, la data, le scelte e l'impronta del documento. Il contratto completo resta nel mio gestionale, per la durata del rapporto e per 10 anni dopo la fine.",
         "Registro di accettazioni, conferme e decisioni: nel mio gestionale, per la durata del rapporto e per 10 anni dopo la fine.",
         "Fatture e contabilità: 10 anni, come chiede la legge.",
       ],

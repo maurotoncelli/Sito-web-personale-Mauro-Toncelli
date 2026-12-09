@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { headers } from "next/headers";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ContractSection } from "@/components/area/ContractSection";
 import { DeliveryGallery, type GalleryItem } from "@/components/area/DeliveryGallery";
 import { DownloadButton } from "@/components/area/DownloadButton";
 import { NoteActions } from "@/components/area/NoteActions";
@@ -18,7 +19,7 @@ import { isPreview, jobFromToken } from "@/lib/area/auth";
 import { addEvent, eventsForJob, recentEventCount } from "@/lib/area/db";
 import { dateTime, fileSize, fill, longDate, money, plainAmount } from "@/lib/area/format";
 import { isShowcaseToken } from "@/lib/area/showcase";
-import { buildView, type DeliveryView, type RateState, type RateView } from "@/lib/area/state";
+import { buildView, contractPdfDays, type DeliveryView, type RateState, type RateView } from "@/lib/area/state";
 import { fileUrl } from "@/lib/area/storage";
 import { stripeEnabled } from "@/lib/area/stripe";
 
@@ -144,6 +145,8 @@ export default async function AreaJobPage({ params, searchParams }: Props) {
 
   const accepted = view.quote.accepted;
   const hasQuote = Boolean(s.quote && s.quote.items.length > 0);
+  const hasContract = Boolean(s.contract && view.contract.status !== "none");
+  const contractBeforePay = hasContract && view.contract.status === "open";
   // Un preventivo ancora aperto è sempre la prima cosa della pagina.
   const quoteFirst =
     view.quote.status === "open" ||
@@ -151,7 +154,9 @@ export default async function AreaJobPage({ params, searchParams }: Props) {
     (s.kind === "quote" && !accepted && hasQuote);
   const sections = [
     quoteFirst && hasQuote && "preventivo",
+    contractBeforePay && "contratto",
     view.rates.length > 0 && "pagamenti",
+    hasContract && !contractBeforePay && "contratto",
     deliveries.length > 0 && "file",
     view.notes.length > 0 && "brief",
     !quoteFirst && hasQuote && "preventivo",
@@ -187,6 +192,29 @@ export default async function AreaJobPage({ params, searchParams }: Props) {
             : "",
     },
   ].filter((f) => f.value);
+
+  // «Fino al…»: si scrive il giorno prima della scadenza, così quel giorno il
+  // PDF si scarica davvero fino a sera.
+  const contractPdfLastDay = view.contract.pdfUntil
+    ? new Date(Date.parse(view.contract.pdfUntil) - 86400000).toISOString().slice(0, 10)
+    : null;
+  const contractSection = hasContract && s.contract && (
+    <Section id="contratto" number={number("contratto")} title={t.contract.title}>
+      <ContractSection
+        auth={auth}
+        contract={s.contract}
+        signed={view.contract.signed}
+        pdfUntil={contractPdfLastDay ? longDate(contractPdfLastDay, locale) : null}
+        pdfDays={contractPdfDays()}
+        privacyHref={`/${locale}/area/privacy`}
+        privacyLabel={getAreaPrivacy(locale).linkLabel}
+        currency={s.currency}
+        hasRates={view.rates.length > 0}
+        previewNote={t.previewBanner}
+        t={t.contract}
+      />
+    </Section>
+  );
 
   const quoteSection = s.quote && hasQuote && (
     <Section id="preventivo" number={number("preventivo")} title={t.quote.title}>
@@ -419,6 +447,8 @@ export default async function AreaJobPage({ params, searchParams }: Props) {
 
       {quoteFirst && quoteSection}
 
+      {contractBeforePay && contractSection}
+
       {view.rates.length > 0 && (
         <Section id="pagamenti" number={number("pagamenti")} title={t.pay.title}>
           <ul className="grid gap-4">
@@ -499,6 +529,8 @@ export default async function AreaJobPage({ params, searchParams }: Props) {
           </dl>
         </Section>
       )}
+
+      {!contractBeforePay && contractSection}
 
       {deliveries.length > 0 && (
         <Section id="file" number={number("file")} title={t.files.title}>
@@ -778,6 +810,9 @@ function NextBox({
   if (next.kind === "quote") {
     text = t.quote.next;
     cta = { href: "#preventivo", label: t.quote.nextCta };
+  } else if (next.kind === "contract") {
+    text = t.contract.next;
+    cta = { href: "#contratto", label: t.contract.nextCta };
   } else if (
     next.kind === "none" &&
     view.snapshot.kind === "quote" &&

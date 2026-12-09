@@ -38,6 +38,18 @@ const SCHEMA = `
     id          text primary key,
     created_at  timestamptz not null default now()
   );
+  create table if not exists area_contract_codes (
+    id               bigserial primary key,
+    job_code         text not null,
+    contract_version text not null,
+    email            text not null,
+    code_hash        text not null,
+    expires_at       timestamptz not null,
+    used_at          timestamptz,
+    attempts         integer not null default 0,
+    created_at       timestamptz not null default now()
+  );
+  create index if not exists area_contract_codes_idx on area_contract_codes (job_code, email, id);
 `;
 
 const g = globalThis as unknown as { __areaDb?: Promise<Driver> };
@@ -161,6 +173,7 @@ export async function upsertJob(input: {
  * sua copia: online non deve restare niente.
  */
 export async function deleteJob(jobCode: string): Promise<void> {
+  await q(`delete from area_contract_codes where job_code = $1`, [jobCode]);
   await q(`delete from area_events where job_code = $1`, [jobCode]);
   await q(`delete from area_jobs where job_code = $1`, [jobCode]);
 }
@@ -249,4 +262,105 @@ export async function claimStripeEvent(id: string): Promise<boolean> {
 export async function ping(): Promise<boolean> {
   const rows = await q(`select 1 as ok`);
   return rows.length === 1;
+}
+
+// ─── Codici di verifica email per la firma del contratto (OTP) ────────────────
+
+export async function recentContractCodeCount(jobCode: string, minutes: number): Promise<number> {
+  const rows = await q(
+    `select count(*)::int as n from area_contract_codes
+     where job_code = $1 and created_at > now() - ($2::int * interval '1 minute')`,
+    [jobCode, minutes]
+  );
+  return Number(rows[0]?.n ?? 0);
+}
+
+export async function saveContractCode(input: {
+  jobCode: string;
+  contractVersion: string;
+  email: string;
+  codeHash: string;
+  ttlMinutes: number;
+}): Promise<void> {
+  await q(
+    `insert into area_contract_codes (job_code, contract_version, email, code_hash, expires_at)
+     values ($1, $2, $3, $4, now() + ($5::int * interval '1 minute'))`,
+    [input.jobCode, input.contractVersion, input.email.toLowerCase(), input.codeHash, input.ttlMinutes]
+  );
+}
+
+/** Controlla che esista un codice valido (non scaduto e non già usato) per questa email. */
+export async function checkContractCode(input: {
+  jobCode: string;
+  contractVersion: string;
+  email: string;
+  codeHash: string;
+}): Promise<string | null> {
+  const rows = await q(
+    `select id::text as id from area_contract_codes
+     where job_code = $1 and contract_version = $2 and email = $3 and code_hash = $4
+       and used_at is null and expires_at > now() and attempts < $5
+     order by id desc limit 1`,
+    [input.jobCode, input.contractVersion, input.email.toLowerCase(), input.codeHash, MAX_CODE_ATTEMPTS]
+  );
+  return rows[0]?.id ? String(rows[0].id) : null;
+}
+
+/** Tentativi sbagliati ammessi su un codice: poi non vale più e se ne chiede uno nuovo. */
+export const MAX_CODE_ATTEMPTS = 5;
+
+/**
+ * Codice sbagliato: conta un tentativo su tutti i codici ancora validi di
+ * quell'email. Senza questo limite un codice di 6 cifre si indovina provando.
+ */
+export async function failContractCodes(input: {
+  jobCode: string;
+  contractVersion: string;
+  email: string;
+}): Promise<void> {
+  await q(
+    `update area_contract_codes set attempts = attempts + 1
+     where job_code = $1 and contract_version = $2 and email = $3
+       and used_at is null and expires_at > now()`,
+    [input.jobCode, input.contractVersion, input.email.toLowerCase()]
+  );
+}
+
+/**
+ * Pulizia dei dati personali della firma, chiamata a ogni giro di FlowDesk.
+ *
+ * - Dall'evento `contract_signed` toglie la copia completa (residenza, codice
+ *   fiscale, email, tratto della firma, IP) quando sono passati i giorni in
+ *   cui il PDF si scarica dalla pagina. Solo se FlowDesk ha già registrato
+ *   quella firma (la sua impronta è nella copia del lavoro): finché non l'ha
+ *   letta, l'evento è l'unica copia e non si tocca.
+ * - Cancella i codici di verifica scaduti da più di un giorno.
+ *
+ * Restano: chi ha firmato, quando, la proposta scelta e l'impronta.
+ */
+export async function purgeSignedContractRecords(days: number): Promise<number> {
+  const rows = await q(
+    `update area_events e
+        set data = e.data - 'recordJson' - 'emails' - 'ip'
+       from area_jobs j
+      where j.job_code = e.job_code
+        and e.type = 'contract_signed'
+        and e.data->>'recordJson' is not null
+        and e.created_at < now() - ($1::int * interval '1 day')
+        and j.snapshot->'contract'->'signed'->>'recordHash' = e.data->>'recordHash'
+      returning e.id::text as id`,
+    [Math.max(0, Math.round(days))]
+  );
+  await q(`delete from area_contract_codes where expires_at < now() - interval '1 day'`);
+  return rows.length;
+}
+
+/** Segna come usati i codici appena verificati (e ripulisce quelli vecchi del lavoro). */
+export async function consumeContractCodes(jobCode: string, ids: string[]): Promise<void> {
+  if (ids.length === 0) return;
+  await q(
+    `update area_contract_codes set used_at = now()
+     where job_code = $1 and id = any(string_to_array($2::text, ',')::bigint[])`,
+    [jobCode, ids.join(",")]
+  );
 }

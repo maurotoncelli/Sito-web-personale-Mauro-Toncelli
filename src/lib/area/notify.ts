@@ -22,23 +22,36 @@ function transport() {
   };
 }
 
+export type MailAttachment = {
+  filename: string;
+  content: Buffer;
+  contentType?: string;
+};
+
 /**
- * Email al cliente: la conferma del preventivo accettato, con dentro tutto
- * quello che ha accettato (è il «supporto durevole» che la legge chiede per i
- * contratti a distanza). Mauro la riceve in copia nascosta. Se non parte,
- * chi chiama lo segna e FlowDesk avvisa Mauro di mandarla a mano.
+ * Email al cliente: la conferma del preventivo accettato o del contratto
+ * firmato, con dentro tutto quello che ha accettato (è il «supporto durevole»
+ * che la legge chiede per i contratti a distanza). Mauro la riceve in copia
+ * nascosta (salvo `bccOwner: false`, es. per i codici OTP). Se non parte, chi
+ * chiama lo segna e FlowDesk avvisa Mauro di mandarla a mano.
  */
-export async function sendClientMail(to: string, subject: string, lines: string[]): Promise<boolean> {
+export async function sendClientMail(
+  to: string | string[],
+  subject: string,
+  lines: string[],
+  options?: { attachments?: MailAttachment[]; bccOwner?: boolean }
+): Promise<boolean> {
   const t = transport();
   if (!t) return false;
   try {
     await t.mailer.sendMail({
       from: `"${site.name}" <${t.from}>`,
       to,
-      bcc: process.env.AREA_NOTIFY_EMAIL || site.email,
+      bcc: options?.bccOwner === false ? undefined : (process.env.AREA_NOTIFY_EMAIL || site.email),
       replyTo: site.email,
       subject,
       text: lines.join("\n"),
+      attachments: options?.attachments,
     });
     return true;
   } catch (err) {

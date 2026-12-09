@@ -1,3 +1,5 @@
+import * as contract from "@/lib/area/api/c-contract";
+import * as contractPdf from "@/lib/area/api/c-contract-pdf";
 import * as download from "@/lib/area/api/c-download";
 import * as note from "@/lib/area/api/c-note";
 import * as pay from "@/lib/area/api/c-pay";
@@ -39,6 +41,10 @@ function resolve(path: string[]): Route | null {
   if (area === "c" && path.length === 3) {
     const ctx = { params: Promise.resolve({ token: first }) };
     switch (second) {
+      case "contract":
+        return { POST: (req) => contract.POST(req, ctx) };
+      case "contract-pdf":
+        return { GET: (req) => contractPdf.GET(req, ctx) };
       case "download":
         return { POST: (req) => download.POST(req, ctx) };
       case "note":

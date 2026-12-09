@@ -179,6 +179,105 @@ export type AreaQuoteAccept = {
   } | null;
 };
 
+/** Una proposta selezionabile dentro il contratto (es. con video / senza video). */
+export type AreaContractChoice = {
+  id: string;
+  label: string;
+  description?: string;
+  price?: number;
+};
+
+/** Un pulsante/opzione di pubblicazione immagini o condizione facoltativa. */
+export type AreaContractOption = {
+  id: string;
+  label: string;
+  /** 'toggle' = pulsante sì/no; 'text' = spunta + campo testo facoltativo. */
+  kind: "toggle" | "text";
+  placeholder?: string;
+};
+
+export type AreaContractSignerRecord = {
+  role: string;
+  fullName: string;
+  email: string;
+  address: string;
+  taxCode: string;
+  otpVerified: boolean;
+  /** Tratto di firma disegnato a schermo (data URL PNG). */
+  signaturePng?: string;
+};
+
+export type AreaContractSigned = {
+  at: string;
+  version: string;
+  recordHash: string;
+  choiceId?: string;
+  choiceLabel?: string;
+  choicePrice?: number;
+  signers: AreaContractSignerRecord[];
+  portfolio: {
+    channels: string[];
+    conditions: Record<string, string | boolean>;
+  };
+  specificClausesApproved: boolean;
+  declarationAccepted: boolean;
+  ip?: string;
+  eventId?: string;
+  pending?: boolean;
+};
+
+/**
+ * Quello che la pagina mostra di un contratto firmato, e quello che FlowDesk
+ * rimanda online dopo averlo registrato: chi ha firmato, quando, che cosa ha
+ * scelto e l'impronta. Niente email, residenza, codice fiscale o tratto della
+ * firma: quelli servono solo a generare il PDF, per un tempo limitato.
+ */
+export type AreaContractSignedSummary = {
+  at: string;
+  version: string;
+  recordHash: string;
+  choiceLabel?: string;
+  choicePrice?: number;
+  signers: { role: string; fullName: string }[];
+  portfolio: { channels: string[] };
+  pending?: boolean;
+};
+
+/**
+ * Contratto compilabile e firmabile online direttamente nella pagina del cliente.
+ * Se presente e `open: true`, il cliente può leggere gli articoli, scegliere le
+ * opzioni (proposte e pubblicazione social), inserire i dati di 1 o 2 firmatari,
+ * verificare l'email con un codice OTP e firmare; prima e dopo può scaricare il PDF.
+ */
+export type AreaContract = {
+  open: boolean;
+  version: string;
+  title: string;
+  subtitle?: string;
+  /** Righe del fornitore/fotografo (es. nome, sede, P.IVA, contatti). */
+  providerLines: string[];
+  signersCount: 1 | 2;
+  signerRoles: string[];
+  signerHints?: { firstName?: string; email?: string }[];
+  choiceTitle?: string;
+  choices?: AreaContractChoice[];
+  /** Testo completo degli articoli in Markdown semplice. */
+  bodyMarkdown: string;
+  /** Elenco clausole da approvare specificamente (artt. 1341 e 1342 c.c.). */
+  specificClauses?: string;
+  portfolio?: {
+    enabled: boolean;
+    intro?: string;
+    channels: AreaContractOption[];
+    conditions: AreaContractOption[];
+  };
+  /** true = dopo la firma mostra subito il rimando alla sezione Pagamenti (#pagamenti). */
+  linkToPayment?: boolean;
+  paymentNote?: string;
+  /** Firma già registrata in FlowDesk (o null se ancora da firmare): solo il riepilogo. */
+  signed?: AreaContractSignedSummary | null;
+};
+
 export type AreaSnapshot = {
   v: 1;
   jobCode: string;
@@ -205,6 +304,7 @@ export type AreaSnapshot = {
     max: number;
     accept?: AreaQuoteAccept;
   } | null;
+  contract?: AreaContract | null;
   rates: AreaRate[];
   bank?: { beneficiary: string; iban: string; bic?: string; bankName?: string } | null;
   deliveries: AreaDelivery[];
@@ -236,7 +336,9 @@ export type AreaEventType =
   | "payment_refunded"
   | "quote_accepted"
   | "quote_confirmation_sent"
-  | "quote_change_requested";
+  | "quote_change_requested"
+  | "contract_signed"
+  | "contract_confirmation_sent";
 
 export type AreaEvent = {
   id: string;
@@ -254,4 +356,5 @@ export const STATE_EVENT_TYPES: AreaEventType[] = [
   "payment_succeeded",
   "payment_refunded",
   "quote_accepted",
+  "contract_signed",
 ];

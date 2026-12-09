@@ -1,10 +1,10 @@
 import type { PrivacyDoc } from "./it";
 
-/** Traduzione di `it.ts`, versione 2. In caso di dubbio vale l'italiano. */
+/** Traduzione di `it.ts`, versione 3. In caso di dubbio vale l'italiano. */
 export const de: PrivacyDoc = {
   linkLabel: "Datenschutzhinweise",
   title: "Datenschutzhinweise für den Kundenbereich",
-  version: "Version 2 · 1. Dezember 2026",
+  version: "Version 3 · 9. Dezember 2026",
   backLabel: "Kundenbereich",
   translationNote: "Dies ist eine Übersetzung. Im Zweifel gilt die italienische Fassung.",
   sections: [
@@ -41,6 +41,7 @@ export const de: PrivacyDoc = {
         "Die Auftragsdaten: Titel, Termine, Ort, Angebot, Bedingungen, Raten und Zahlungsstand, Neuigkeiten und nützliche Informationen.",
         "Die Dateien des Auftrags, sofern vorhanden: Fotos, Videos und Dokumente. Sie können Sie und andere Personen zeigen.",
         "Was Sie auf der Seite tun: Bestätigungen, Anmerkungen, Anfragen, Annahme eines Angebots, Meldung einer Überweisung. Zu diesen Aktionen speichere ich Datum und Uhrzeit, den Namen und gegebenenfalls die E-Mail-Adresse, die Sie eingeben, die Netzwerkadresse (IP) und den Browsertyp.",
+        "Wenn Sie den Vertrag auf der Seite unterschreiben: Vor- und Nachname, E-Mail-Adresse, Wohnanschrift und Steuernummer oder USt-IdNr. jeder unterzeichnenden Person, die am Bildschirm gezeichnete Unterschrift, die getroffenen Entscheidungen (Angebot und Zustimmungen zur Veröffentlichung von Bildern), Datum und Uhrzeit, die Netzwerkadresse (IP) und der Browsertyp. Zur Bestätigung der E-Mail-Adresse sende ich Ihnen einen Code, der 15 Minuten gilt: Auf der Website bleibt davon nur ein Prüfwert gespeichert, nicht der Code selbst.",
         "Downloads: Datum, Uhrzeit und heruntergeladene Datei.",
         "Besuche der Seite: Datum und Uhrzeit, Sprache und Gerätetyp (Telefon oder Computer). Nicht die IP-Adresse.",
       ],
@@ -53,7 +54,7 @@ export const de: PrivacyDoc = {
       text: [],
       list: [
         "Den Auftrag ausführen, Ihnen den Stand zeigen, die Dateien übergeben und die Zahlungen verwalten: der Vertrag zwischen uns oder die vorvertraglichen Schritte, wenn Sie ein Angebot prüfen (DSGVO, Art. 6 Abs. 1 Buchst. b).",
-        "Den Nachweis über Annahmen, Bestätigungen und Entscheidungen aufbewahren: mein berechtigtes Interesse, belegen zu können, was wir vereinbart haben (Buchst. f).",
+        "Den Nachweis über Annahmen, Unterschriften, Bestätigungen und Entscheidungen aufbewahren: mein berechtigtes Interesse, belegen zu können, was wir vereinbart haben (Buchst. f).",
         "Den Zugang zur Seite schützen und Missbrauch verhindern: berechtigtes Interesse (Buchst. f).",
         "Rechnungen und Buchhaltung: gesetzliche Pflicht (Buchst. c).",
       ],
@@ -69,7 +70,7 @@ export const de: PrivacyDoc = {
       list: [
         "Vercel Inc. (USA): hostet die Website. Die Seiten des Bereichs werden auf Servern in Frankfurt am Main verarbeitet.",
         "Neon (US-Unternehmen), über Vercel: speichert die Daten der Seite in einer Datenbank in Frankfurt am Main.",
-        "Der Anbieter meines E-Mail-Postfachs: versendet Benachrichtigungen und Bestätigungen per E-Mail.",
+        "Der Anbieter meines E-Mail-Postfachs: versendet Benachrichtigungen und Bestätigungen per E-Mail, einschließlich des Bestätigungscodes und der Kopie des unterschriebenen Vertrags.",
         "Cloudflare, Inc. (USA): speichert die Dateien zum Herunterladen (Dokumente, Fotos und Videos) auf Servern in der Europäischen Union.",
         "Stripe: wird die Kartenzahlungen abwickeln, sobald sie aktiv sind.",
       ],
@@ -84,6 +85,7 @@ export const de: PrivacyDoc = {
       list: [
         "Seite eines bestätigten Auftrags: für die Dauer des Auftrags und solange die Dateien heruntergeladen werden können, in der Regel 12 Monate ab Übergabe. Danach nehme ich sie von der Website, mit den Daten und Dateien, die sie enthält.",
         "Seite eines nicht bestätigten Angebots: solange das Angebot offen ist. Danach nehme ich sie von der Website.",
+        "Auf der Seite unterschriebener Vertrag: Wohnanschrift, Steuernummer, E-Mail-Adresse und Unterschrift bleiben 30 Tage ab der Unterzeichnung auf der Website, solange Sie das PDF herunterladen können. Danach lösche ich sie von der Website; dort bleiben nur die Namen der Unterzeichnenden, das Datum, die Entscheidungen und der Prüfwert des Dokuments. Der vollständige Vertrag bleibt in meiner Verwaltungssoftware, für die Dauer der Geschäftsbeziehung und 10 Jahre nach ihrem Ende.",
         "Verzeichnis der Annahmen, Bestätigungen und Entscheidungen: in meiner Verwaltungssoftware, für die Dauer der Geschäftsbeziehung und 10 Jahre nach ihrem Ende.",
         "Rechnungen und Buchhaltung: 10 Jahre, wie gesetzlich vorgeschrieben.",
       ],

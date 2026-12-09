@@ -1,10 +1,10 @@
 import type { PrivacyDoc } from "./it";
 
-/** Traduzione di `it.ts`, versione 2. In caso di dubbio vale l'italiano. */
+/** Traduzione di `it.ts`, versione 3. In caso di dubbio vale l'italiano. */
 export const fr: PrivacyDoc = {
   linkLabel: "Politique de confidentialité",
   title: "Politique de confidentialité de l'espace client",
-  version: "Version 2 · 1er décembre 2026",
+  version: "Version 3 · 9 décembre 2026",
   backLabel: "Espace client",
   translationNote: "Ceci est une traduction. En cas de doute, la version italienne fait foi.",
   sections: [
@@ -41,6 +41,7 @@ export const fr: PrivacyDoc = {
         "Les données du projet : titre, dates, lieu, devis, conditions, échéances et état des paiements, nouvelles et informations utiles.",
         "Les fichiers du projet, lorsqu'il y en a : photographies, vidéos et documents. Ils peuvent vous représenter, vous et d'autres personnes.",
         "Ce que vous faites sur la page : confirmations, remarques, demandes, acceptation d'un devis, signalement d'un virement. Pour ces actions, j'enregistre la date et l'heure, le nom et l'éventuelle adresse e-mail que vous saisissez, l'adresse réseau (IP) et le type de navigateur.",
+        "Si vous signez le contrat depuis la page : nom et prénom, adresse e-mail, adresse de résidence et numéro fiscal ou de TVA de chaque signataire, la signature tracée à l'écran, les choix effectués (formule et autorisations de publication d'images), la date et l'heure, l'adresse réseau (IP) et le type de navigateur. Pour vérifier l'adresse e-mail, je vous envoie un code valable 15 minutes : le site n'en conserve qu'une empreinte, pas le code lui-même.",
         "Les téléchargements : date, heure et fichier téléchargé.",
         "Les visites de la page : date et heure, langue et type d'appareil (téléphone ou ordinateur). Pas l'adresse IP.",
       ],
@@ -53,7 +54,7 @@ export const fr: PrivacyDoc = {
       text: [],
       list: [
         "Réaliser le projet, vous montrer où il en est, vous remettre les fichiers et gérer les paiements : le contrat entre nous, ou les démarches qui le précèdent si vous étudiez un devis (RGPD, art. 6, par. 1, point b).",
-        "Conserver la preuve des acceptations, confirmations et décisions : mon intérêt légitime à pouvoir démontrer ce que nous avons convenu (point f).",
+        "Conserver la preuve des acceptations, signatures, confirmations et décisions : mon intérêt légitime à pouvoir démontrer ce que nous avons convenu (point f).",
         "Protéger l'accès à la page et prévenir les abus : intérêt légitime (point f).",
         "Factures et comptabilité : obligation légale (point c).",
       ],
@@ -69,7 +70,7 @@ export const fr: PrivacyDoc = {
       list: [
         "Vercel Inc. (États-Unis) : héberge le site. Les pages de l'espace sont traitées sur des serveurs à Francfort, en Allemagne.",
         "Neon (société américaine), via Vercel : conserve les données de la page dans une base de données à Francfort, en Allemagne.",
-        "Le fournisseur de ma messagerie : envoie les avis et les confirmations par e-mail.",
+        "Le fournisseur de ma messagerie : envoie les avis et les confirmations par e-mail, y compris le code de vérification et la copie du contrat signé.",
         "Cloudflare, Inc. (États-Unis) : conserve les fichiers à télécharger (documents, photographies et vidéos) sur des serveurs situés dans l'Union européenne.",
         "Stripe : gérera les paiements par carte, lorsqu'ils seront activés.",
       ],
@@ -84,6 +85,7 @@ export const fr: PrivacyDoc = {
       list: [
         "Page d'un projet confirmé : pendant la durée du projet et tant que les fichiers restent téléchargeables, en règle générale 12 mois après la livraison. Ensuite je la retire du site, avec les données et les fichiers qu'elle contient.",
         "Page d'un devis non confirmé : tant que la proposition est ouverte. Ensuite je la retire du site.",
+        "Contrat signé depuis la page : l'adresse de résidence, le numéro fiscal, l'adresse e-mail et la signature restent sur le site pendant 30 jours à compter de la signature, le temps pendant lequel vous pouvez télécharger le PDF. Je les supprime ensuite du site, où ne restent que les noms des signataires, la date, les choix et l'empreinte du document. Le contrat complet reste dans mon logiciel de gestion, pendant la durée de notre relation et 10 ans après sa fin.",
         "Registre des acceptations, confirmations et décisions : dans mon logiciel de gestion, pendant la durée de notre relation et 10 ans après sa fin.",
         "Factures et comptabilité : 10 ans, comme la loi l'exige.",
       ],
