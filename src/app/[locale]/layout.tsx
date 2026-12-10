@@ -10,6 +10,7 @@ import { CookieBanner } from "@/components/CookieBanner";
 import { site, siteSameAs } from "@/data/site";
 import { getMessages, isLocale, isRtlLocale, locales } from "@/i18n";
 import { getAreaMessages } from "@/i18n/area";
+import { getWebMessages } from "@/i18n/web";
 import { areaEnabled } from "@/lib/area/db";
 import { localBusinessNode, pageAlternates } from "@/lib/seo";
 
@@ -159,7 +160,7 @@ export default async function LocaleLayout({
         <IrisLoader />
         <Header locale={locale} nav={m.nav} languageLabel={m.common.language} areaLabel={areaLabel} />
         <main className="flex-1">{children}</main>
-        <Footer locale={locale} nav={m.nav} areaLabel={areaLabel} claim={m.brand.claim} locations={m.brand.locations} droneLink={m.footer.droneLink} proofLink={m.footer.proofLink} cookiePrefsLabel={m.cookies.prefsLink} />
+        <Footer locale={locale} nav={m.nav} areaLabel={areaLabel} claim={m.brand.claim} locations={m.brand.locations} droneLink={m.footer.droneLink} webLink={getWebMessages(locale).footerLink} proofLink={m.footer.proofLink} cookiePrefsLabel={m.cookies.prefsLink} />
         <CookieBanner t={m.cookies} />
         <Analytics />
       </body>

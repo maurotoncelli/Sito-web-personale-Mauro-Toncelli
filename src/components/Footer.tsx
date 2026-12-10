@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { site } from "@/data/site";
+import { webPath } from "@/data/web";
 import type { Messages } from "@/i18n";
 import { SocialIcons } from "./SocialIcons";
 import { CookiePrefsLink } from "./CookiePrefsLink";
@@ -10,6 +11,7 @@ export function Footer({
   claim,
   locations,
   droneLink,
+  webLink,
   proofLink,
   cookiePrefsLabel,
   areaLabel,
@@ -19,6 +21,7 @@ export function Footer({
   claim: string;
   locations: string;
   droneLink: string;
+  webLink: string;
   proofLink: string;
   cookiePrefsLabel: string;
   areaLabel?: string | null;
@@ -63,6 +66,12 @@ export function Footer({
             className="text-[13px] font-medium tracking-[0.1em] uppercase text-muted transition-colors hover:text-foreground"
           >
             {droneLink}
+          </Link>
+          <Link
+            href={`/${locale}${webPath}`}
+            className="text-[13px] font-medium tracking-[0.1em] uppercase text-muted transition-colors hover:text-foreground"
+          >
+            {webLink}
           </Link>
           <Link
             href={`/${locale}/proof`}

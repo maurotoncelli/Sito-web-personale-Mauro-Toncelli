@@ -3,6 +3,7 @@ import { ContactForm } from "@/components/ContactForm";
 import { SocialIcons } from "@/components/SocialIcons";
 import { site } from "@/data/site";
 import { getMessages } from "@/i18n";
+import { getWebMessages } from "@/i18n/web";
 import { pageAlternates } from "@/lib/seo";
 
 export async function generateMetadata({
@@ -23,7 +24,10 @@ export default async function ContattiPage({
   const { locale } = await params;
   const m = getMessages(locale);
   const c = m.contact;
-  const serviceOptions = Object.values(m.services.items).map((s) => s.name);
+  const serviceOptions = [
+    ...Object.values(m.services.items).map((s) => s.name),
+    getWebMessages(locale).formOption,
+  ];
 
   return (
     <div className="mx-auto grid max-w-[1400px] gap-14 px-5 py-16 md:grid-cols-2 md:px-8">

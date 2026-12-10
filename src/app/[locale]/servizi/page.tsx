@@ -4,7 +4,9 @@ import Image from "next/image";
 import { services, type Service } from "@/data/services";
 import { mediaGroup } from "@/data/portfolio";
 import { CtaSection } from "@/components/CtaSection";
+import { webPath } from "@/data/web";
 import { getMessages, type Messages } from "@/i18n";
+import { getWebMessages } from "@/i18n/web";
 import { pageAlternates } from "@/lib/seo";
 
 export async function generateMetadata({
@@ -40,6 +42,7 @@ export default async function ServiziPage({
 }) {
   const { locale } = await params;
   const m = getMessages(locale);
+  const w = getWebMessages(locale);
 
   return (
     <>
@@ -89,6 +92,17 @@ export default async function ServiziPage({
               {m.services.droneTeaserTitle} →
             </h2>
             <p className="text-sm text-muted">{m.services.droneTeaserText}</p>
+          </Link>
+        </div>
+
+        {/* Siti web — stessa discrezione della sezione drone */}
+        <div className="mt-10 border-t border-border pt-10">
+          <Link href={`/${locale}${webPath}`} className="group flex flex-col gap-1">
+            <p className="eyebrow">{w.teaserEyebrow}</p>
+            <h2 className="text-lg normal-case tracking-normal transition-colors group-hover:text-muted">
+              {w.teaserTitle} →
+            </h2>
+            <p className="text-sm text-muted">{w.teaserText}</p>
           </Link>
         </div>
       </div>

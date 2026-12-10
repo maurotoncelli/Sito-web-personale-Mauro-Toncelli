@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { services, droneServiceSlugs } from "@/data/services";
 import { journalPosts } from "@/data/journal";
 import { site } from "@/data/site";
+import { webPath } from "@/data/web";
 import { defaultLocale, locales } from "@/i18n/config";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -10,6 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/portfolio",
     "/servizi",
     "/servizi/drone",
+    webPath,
     "/journal",
     "/about",
     "/contatti",
