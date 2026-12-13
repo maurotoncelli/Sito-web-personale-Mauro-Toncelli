@@ -9,6 +9,7 @@ import { NoteActions } from "@/components/area/NoteActions";
 import { QuoteAccept } from "@/components/area/QuoteAccept";
 import { ReadMore } from "@/components/area/ReadMore";
 import { RatePay } from "@/components/area/RatePay";
+import { WebPathSection } from "@/components/area/WebPathSection";
 import { WeddingShowcasePage } from "@/components/area/WeddingShowcasePage";
 import { buttonPrimary, buttonSecondary, type AreaAuth } from "@/components/area/api";
 import { getMessages, isLocale } from "@/i18n";
@@ -429,14 +430,20 @@ export default async function AreaJobPage({ params, searchParams }: Props) {
       {s.phase && s.phase.steps.length > 0 && (
         <nav aria-label={t.phase.title} className="mt-12 md:mt-16">
           <p className="eyebrow">{t.phase.title}</p>
-          <ol className="mt-4 grid gap-2 sm:grid-flow-col sm:auto-cols-fr">
+          <ol
+            className={
+              s.phase.steps.length > 6
+                ? "mt-4 grid gap-2 grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5"
+                : "mt-4 grid gap-2 sm:grid-flow-col sm:auto-cols-fr"
+            }
+          >
             {s.phase.steps.map((step, i) => {
               const done = i < s.phase!.current;
               const now = i === s.phase!.current;
               const steps = t.phase.steps as Record<string, string>;
               return (
                 <li
-                  key={step}
+                  key={`${step}-${i}`}
                   aria-current={now ? "step" : undefined}
                   className={`border-t-2 pt-3 text-[13px] font-medium tracking-[0.1em] uppercase ${
                     now ? "border-foreground" : done ? "border-foreground/40 text-muted" : "border-border text-muted/60"
@@ -449,6 +456,10 @@ export default async function AreaJobPage({ params, searchParams }: Props) {
             })}
           </ol>
         </nav>
+      )}
+
+      {s.webPath && (
+        <WebPathSection path={s.webPath} t={t} locale={locale} currency={s.currency} />
       )}
 
       {quoteFirst && quoteSection}

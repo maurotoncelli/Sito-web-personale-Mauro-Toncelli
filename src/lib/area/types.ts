@@ -315,6 +315,33 @@ export type AreaContract = {
   signed?: AreaContractSignedSummary | null;
 };
 
+/** Percorso progetto siti web (lista bianca da FlowDesk). */
+export type AreaWebPath = {
+  current: string;
+  currentIndex: number;
+  steps: { id: string; status: string; at?: string }[];
+  materials: { id: string; label: string; status: string; due?: string; at?: string }[];
+  features: { id: string; label: string; status: string; owner: string; at?: string }[];
+  revisions: {
+    included: number;
+    used: number;
+    extraFrom: number;
+    layoutApprovedAt?: string;
+    layoutUrl?: string;
+    textsApprovedAt?: string;
+  };
+  payments: {
+    signaturePct: number;
+    layoutPct: number;
+    deliveryPct: number;
+    layoutAltDays: number;
+    deliveryMaxDays: number;
+    clientDelayDoesNotMovePayment: boolean;
+  };
+  extras: { id: string; title: string; amount: number; status: string; at?: string }[];
+  banners: { materialsDelay: boolean; textsLocked: boolean };
+};
+
 export type AreaSnapshot = {
   v: 1;
   jobCode: string;
@@ -330,6 +357,8 @@ export type AreaSnapshot = {
   place: { address?: string; city?: string };
   /** Fasi del lavoro e indice di quella attuale. */
   phase?: { steps: string[]; current: number } | null;
+  /** Percorso siti web (checklist, revisioni, extra). Assente sui lavori foto/video. */
+  webPath?: AreaWebPath;
   currency: string;
   total?: number | null;
   quote?: {
