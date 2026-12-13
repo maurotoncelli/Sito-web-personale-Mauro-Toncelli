@@ -1,6 +1,8 @@
 import type { AreaWebPath } from "@/lib/area/types";
 import type { AreaMessages } from "@/i18n/area";
 import { fill, longDate, money } from "@/lib/area/format";
+import { WebPathActions } from "./WebPathActions";
+import type { AreaAuth } from "./api";
 
 /**
  * Percorso progetto siti web: materiali, funzionalità, revisioni, extra
@@ -11,11 +13,13 @@ export function WebPathSection({
   t,
   locale,
   currency,
+  auth,
 }: {
   path: AreaWebPath;
   t: AreaMessages;
   locale: string;
   currency: string;
+  auth: AreaAuth;
 }) {
   const w = t.webPath;
   const statusLabel = (status: string) =>
@@ -59,32 +63,63 @@ export function WebPathSection({
         )}
       </p>
 
-      {path.revisions.layoutApprovedAt && (
-        <p className="mt-2 text-sm">
-          {fill(w.layoutApproved, {
-            date: longDate(path.revisions.layoutApprovedAt, locale),
-          })}
-          {path.revisions.layoutUrl && (
-            <>
-              {" · "}
-              <a
-                href={path.revisions.layoutUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="underline underline-offset-4"
-              >
-                {w.openPreview}
-              </a>
-            </>
+      {(path.revisions.layoutUrl || path.revisions.layoutApprovedAt) && (
+        <div className="mt-4">
+          {path.revisions.layoutApprovedAt ? (
+            <p className="text-sm">
+              {fill(w.layoutApproved, {
+                date: longDate(path.revisions.layoutApprovedAt, locale),
+              })}
+              {path.revisions.layoutUrl && (
+                <>
+                  {" · "}
+                  <a
+                    href={path.revisions.layoutUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline underline-offset-4"
+                  >
+                    {w.openPreview}
+                  </a>
+                </>
+              )}
+            </p>
+          ) : (
+            path.revisions.layoutUrl && (
+              <p className="text-sm">
+                <a
+                  href={path.revisions.layoutUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline underline-offset-4"
+                >
+                  {w.openPreview}
+                </a>
+              </p>
+            )
           )}
-        </p>
+          <WebPathActions
+            auth={auth}
+            t={w}
+            canApproveLayout={!path.revisions.layoutApprovedAt && Boolean(path.revisions.layoutUrl)}
+          />
+        </div>
       )}
-      {path.revisions.textsApprovedAt && (
-        <p className="mt-1 text-sm">
-          {fill(w.textsApproved, {
-            date: longDate(path.revisions.textsApprovedAt, locale),
-          })}
-        </p>
+      {(path.revisions.textsApprovedAt
+        || path.revisions.layoutApprovedAt
+        || path.current === "texts"
+        || path.steps.some((s) => s.id === "texts" && (s.status === "doing" || s.status === "waiting_client"))) && (
+        <div className="mt-4">
+          {path.revisions.textsApprovedAt ? (
+            <p className="text-sm">
+              {fill(w.textsApproved, {
+                date: longDate(path.revisions.textsApprovedAt, locale),
+              })}
+            </p>
+          ) : (
+            <WebPathActions auth={auth} t={w} canApproveTexts />
+          )}
+        </div>
       )}
 
       {path.materials.length > 0 && (
@@ -136,14 +171,21 @@ export function WebPathSection({
           <h2 className="text-lg tracking-[0.05em]">{w.extrasTitle}</h2>
           <ul className="mt-4 divide-y divide-border border-y border-border">
             {path.extras.map((e) => (
-              <li
-                key={e.id}
-                className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 py-3"
-              >
-                <span className="min-w-0 font-medium">{e.title}</span>
-                <span className="shrink-0 text-sm text-muted">
-                  {cash(e.amount)} · {statusLabel(e.status)}
-                </span>
+              <li key={e.id} className="border-b border-border py-3 last:border-0">
+                <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+                  <span className="min-w-0 font-medium">{e.title}</span>
+                  <span className="shrink-0 text-sm text-muted">
+                    {cash(e.amount)} · {statusLabel(e.status)}
+                  </span>
+                </div>
+                {e.status === "proposed" && (
+                  <WebPathActions
+                    auth={auth}
+                    t={w}
+                    extraId={e.id}
+                    extraTitle={e.title}
+                  />
+                )}
               </li>
             ))}
           </ul>

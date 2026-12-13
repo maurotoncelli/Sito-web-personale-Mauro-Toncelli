@@ -7,6 +7,7 @@ import type {
   AreaRate,
   AreaSnapshot,
   AreaUnlockRule,
+  AreaWebPath,
 } from "./types";
 import { ratesFromRecord } from "./quote";
 
@@ -103,6 +104,8 @@ export type NextAction =
 
 export type AreaView = {
   snapshot: AreaSnapshot;
+  /** Percorso siti con eventuali conferme del cliente già applicate dagli eventi. */
+  webPath: AreaSnapshot["webPath"];
   rates: RateView[];
   notes: NoteView[];
   deliveries: DeliveryView[];
@@ -261,9 +264,11 @@ export function buildView(snapshot: AreaSnapshot, events: AreaEvent[], now = new
 
   const totalPaid = rates.filter((r) => r.state === "paid").reduce((s, r) => s + r.amount, 0);
   const totalDue = rates.filter((r) => r.state !== "paid").reduce((s, r) => s + r.amount, 0);
+  const webPath = webPathFromEvents(snapshot.webPath, events);
 
   return {
     snapshot,
+    webPath,
     rates,
     notes,
     deliveries,
@@ -278,6 +283,41 @@ export function buildView(snapshot: AreaSnapshot, events: AreaEvent[], now = new
           ? { kind: "contract" }
           : nextAction(rates, notes, deliveries),
   };
+}
+
+/** Applica subito le conferme del cliente sul percorso, prima del sync di FlowDesk. */
+function webPathFromEvents(path: AreaWebPath | undefined, events: AreaEvent[]): AreaWebPath | undefined {
+  if (!path) return undefined;
+  const next: AreaWebPath = {
+    ...path,
+    revisions: { ...path.revisions },
+    banners: { ...path.banners },
+    extras: path.extras.map((e) => ({ ...e })),
+    steps: path.steps.map((s) => ({ ...s })),
+  };
+  for (const e of events) {
+    const d = e.data as Record<string, string | number | undefined>;
+    const at = typeof d.at === "string" && /^\d{4}-\d{2}-\d{2}$/.test(d.at)
+      ? d.at
+      : e.createdAt.slice(0, 10);
+    if (e.type === "web_layout_approved" && !next.revisions.layoutApprovedAt) {
+      next.revisions.layoutApprovedAt = at;
+      next.steps = next.steps.map((s) => (s.id === "layout" ? { ...s, status: "done", at } : s));
+      if (next.current === "layout") next.current = "texts";
+    } else if (e.type === "web_texts_approved" && !next.revisions.textsApprovedAt) {
+      next.revisions.textsApprovedAt = at;
+      next.banners.textsLocked = true;
+      next.steps = next.steps.map((s) => (s.id === "texts" ? { ...s, status: "done", at } : s));
+      if (next.current === "texts") next.current = "features";
+    } else if (e.type === "web_extra_responded" && d.extraId) {
+      next.extras = next.extras.map((ex) =>
+        ex.id === d.extraId && ex.status === "proposed"
+          ? { ...ex, status: d.status === "rejected" ? "rejected" : "accepted", at }
+          : ex,
+      );
+    }
+  }
+  return next;
 }
 
 /** L'evento della firma: quello che FlowDesk ha registrato, o l'ultimo di questa versione. */

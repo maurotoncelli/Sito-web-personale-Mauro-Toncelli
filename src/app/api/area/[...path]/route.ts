@@ -7,6 +7,7 @@ import * as play from "@/lib/area/api/c-play";
 import * as quote from "@/lib/area/api/c-quote";
 import * as showcasePlay from "@/lib/area/api/s-play";
 import * as transfer from "@/lib/area/api/c-transfer";
+import * as webpath from "@/lib/area/api/c-webpath";
 import * as devBlob from "@/lib/area/api/dev-blob";
 import * as stripeWebhook from "@/lib/area/api/stripe-webhook";
 import * as syncEvents from "@/lib/area/api/sync-events";
@@ -57,6 +58,8 @@ function resolve(path: string[]): Route | null {
         return { POST: (req) => quote.POST(req, ctx) };
       case "transfer":
         return { POST: (req) => transfer.POST(req, ctx) };
+      case "webpath":
+        return { POST: (req) => webpath.POST(req, ctx) };
       default:
         return null;
     }

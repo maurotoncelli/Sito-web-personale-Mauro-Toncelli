@@ -80,6 +80,19 @@ export const es: AreaMessages = {
     textsLocked:
       "Los textos están aprobados. Cualquier cambio adicional pedido a Mauro se presupuestará aparte, desde {amount} por petición. Puedes seguir actualizando los contenidos tú mismo en el panel.",
     dueOn: "Antes del {date}",
+    approveLayout: "Apruebo el diseño",
+    approveTexts: "Apruebo los textos",
+    acceptExtra: "Acepto el cambio",
+    rejectExtra: "Rechazo",
+    approveLayoutHint: "Al confirmar, el diseño presentado se considera aprobado. La segunda cuota podrá entonces ser exigible según el contrato.",
+    approveTextsHint: "Al confirmar, los textos se consideran definitivos. Cualquier cambio adicional pedido a Mauro se presupuestará aparte, desde el importe indicado.",
+    acceptExtraHint: "Aceptas el coste adicional del cambio",
+    rejectExtraHint: "Rechazas el cambio",
+    yourName: "Nombre y apellidos",
+    confirmAction: "Confirmo",
+    cancelAction: "Cancelar",
+    nameError: "Escribe tu nombre y apellidos.",
+    actionError: "No he podido guardar la confirmación. Inténtalo de nuevo en un momento.",
   },
 
   pay: {

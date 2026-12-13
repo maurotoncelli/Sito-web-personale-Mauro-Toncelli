@@ -80,6 +80,19 @@ export const en: AreaMessages = {
     textsLocked:
       "The copy has been approved. Any further changes requested from Mauro will be quoted separately, from {amount} per request. You can still update content yourself in the back office.",
     dueOn: "Due {date}",
+    approveLayout: "I approve the layout",
+    approveTexts: "I approve the copy",
+    acceptExtra: "I accept the change",
+    rejectExtra: "Decline",
+    approveLayoutHint: "By confirming, the presented layout is considered approved. The second instalment may then become due under the contract.",
+    approveTextsHint: "By confirming, the copy is considered final. Further changes requested from Mauro will be quoted separately, from the amount shown.",
+    acceptExtraHint: "You accept the extra cost for the change",
+    rejectExtraHint: "You decline the change",
+    yourName: "Full name",
+    confirmAction: "Confirm",
+    cancelAction: "Cancel",
+    nameError: "Please enter your full name.",
+    actionError: "I could not save your confirmation. Please try again shortly.",
   },
 
   pay: {

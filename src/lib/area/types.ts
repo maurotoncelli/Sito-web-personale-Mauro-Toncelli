@@ -404,7 +404,10 @@ export type AreaEventType =
   | "quote_confirmation_sent"
   | "quote_change_requested"
   | "contract_signed"
-  | "contract_confirmation_sent";
+  | "contract_confirmation_sent"
+  | "web_layout_approved"
+  | "web_texts_approved"
+  | "web_extra_responded";
 
 export type AreaEvent = {
   id: string;
@@ -423,4 +426,7 @@ export const STATE_EVENT_TYPES: AreaEventType[] = [
   "payment_refunded",
   "quote_accepted",
   "contract_signed",
+  "web_layout_approved",
+  "web_texts_approved",
+  "web_extra_responded",
 ];

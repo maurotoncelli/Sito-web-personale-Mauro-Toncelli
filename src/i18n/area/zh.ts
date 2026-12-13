@@ -79,6 +79,19 @@ export const zh: AreaMessages = {
     textsLocked:
       "文案已确认。之后再请 Mauro 修改将另行报价，每次从 {amount} 起。你仍可通过后台自行更新内容。",
     dueOn: "截止日期 {date}",
+    approveLayout: "确认版式",
+    approveTexts: "确认文案",
+    acceptExtra: "接受修改",
+    rejectExtra: "拒绝",
+    approveLayoutHint: "确认后，所呈现的版式即视为已批准。根据合同，第二期款项随后可能到期应付。",
+    approveTextsHint: "确认后，文案即视为定稿。之后再请 Mauro 修改将另行报价，金额见页面所示。",
+    acceptExtraHint: "你接受该项修改的额外费用",
+    rejectExtraHint: "你拒绝该项修改",
+    yourName: "姓名",
+    confirmAction: "确认",
+    cancelAction: "取消",
+    nameError: "请填写姓名。",
+    actionError: "未能保存确认，请稍后再试。",
   },
 
   pay: {

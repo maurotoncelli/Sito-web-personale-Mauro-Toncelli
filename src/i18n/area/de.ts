@@ -80,6 +80,19 @@ export const de: AreaMessages = {
     textsLocked:
       "Die Texte sind freigegeben. Weitere von Mauro gewünschte Änderungen werden separat angeboten, ab {amount} pro Auftrag. Inhalte können Sie weiterhin selbst im Verwaltungsbereich aktualisieren.",
     dueOn: "Bis {date}",
+    approveLayout: "Layout freigeben",
+    approveTexts: "Texte freigeben",
+    acceptExtra: "Änderung annehmen",
+    rejectExtra: "Ablehnen",
+    approveLayoutHint: "Mit der Bestätigung gilt das vorgestellte Layout als freigegeben. Die zweite Rate kann dann laut Vertrag fällig werden.",
+    approveTextsHint: "Mit der Bestätigung gelten die Texte als endgültig. Weitere von Mauro gewünschte Änderungen werden separat angeboten, ab dem angegebenen Betrag.",
+    acceptExtraHint: "Sie akzeptieren die Mehrkosten für die Änderung",
+    rejectExtraHint: "Sie lehnen die Änderung ab",
+    yourName: "Vor- und Nachname",
+    confirmAction: "Bestätigen",
+    cancelAction: "Abbrechen",
+    nameError: "Bitte Vor- und Nachname eingeben.",
+    actionError: "Die Bestätigung konnte nicht gespeichert werden. Bitte versuchen Sie es später erneut.",
   },
 
   pay: {

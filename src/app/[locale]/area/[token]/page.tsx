@@ -458,8 +458,14 @@ export default async function AreaJobPage({ params, searchParams }: Props) {
         </nav>
       )}
 
-      {s.webPath && (
-        <WebPathSection path={s.webPath} t={t} locale={locale} currency={s.currency} />
+      {view.webPath && (
+        <WebPathSection
+          path={view.webPath}
+          t={t}
+          locale={locale}
+          currency={s.currency}
+          auth={auth}
+        />
       )}
 
       {quoteFirst && quoteSection}

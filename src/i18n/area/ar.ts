@@ -79,6 +79,19 @@ export const ar: AreaMessages = {
     textsLocked:
       "تم اعتماد النصوص. أي تعديلات إضافية تُطلب من Mauro ستُسعَّر بشكل منفصل، بدءًا من {amount} لكل طلب. يمكنك تحديث المحتوى بنفسك من لوحة الإدارة.",
     dueOn: "قبل {date}",
+    approveLayout: "أعتمد التصميم",
+    approveTexts: "أعتمد النصوص",
+    acceptExtra: "أوافق على التعديل",
+    rejectExtra: "أرفض",
+    approveLayoutHint: "بالتأكيد يُعتبر التصميم المعروض معتمدًا. قد يصبح القسط الثاني مستحقًا وفق العقد.",
+    approveTextsHint: "بالتأكيد تُعتبر النصوص نهائية. أي تعديلات لاحقة تُطلب من Mauro ستُسعَّر بشكل منفصل بدءًا من المبلغ الظاهر.",
+    acceptExtraHint: "توافق على التكلفة الإضافية للتعديل",
+    rejectExtraHint: "ترفض التعديل",
+    yourName: "الاسم الكامل",
+    confirmAction: "أؤكد",
+    cancelAction: "إلغاء",
+    nameError: "أدخل الاسم الكامل.",
+    actionError: "تعذّر حفظ التأكيد. أعد المحاولة بعد قليل.",
   },
 
   pay: {
