@@ -51,9 +51,18 @@ export const en: AreaMessages = {
   },
   webPath: {
     title: "Project path",
+    confirmed: "Confirmed",
+    portalOnly:
+      "Layout, copy and revisions are approved only from this Client Area on the website — not by email, chat or phone.",
     materialsTitle: "Materials you need to provide",
     featuresTitle: "Features",
     extrasTitle: "Extra changes",
+    roundsTitle: "Revisions",
+    roundN: "Revision {n}",
+    roundConfirmed: "Changes confirmed by {name} on {date}",
+    confirmRevision: "I confirm these changes",
+    confirmRevisionHint:
+      "By confirming you state that you have read the summary and accept these changes. Confirmation only counts from this page.",
     revisions: "Revisions {used} of {included}",
     revisionsLeft: "{n} left",
     revisionsNone: "No revisions left",
@@ -84,8 +93,10 @@ export const en: AreaMessages = {
     approveTexts: "I approve the copy",
     acceptExtra: "I accept the change",
     rejectExtra: "Decline",
-    approveLayoutHint: "By confirming, the presented layout is considered approved. The second instalment may then become due under the contract.",
-    approveTextsHint: "By confirming, the copy is considered final. Further changes requested from Mauro will be quoted separately, from the amount shown.",
+    approveLayoutHint:
+      "By confirming from this Client Area, the presented layout is considered approved. The second instalment may then become due under the contract.",
+    approveTextsHint:
+      "By confirming from this Client Area, the copy is considered final. Further changes requested from Mauro will be quoted separately, from the amount shown.",
     acceptExtraHint: "You accept the extra cost for the change",
     rejectExtraHint: "You decline the change",
     yourName: "Full name",

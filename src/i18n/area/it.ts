@@ -54,9 +54,18 @@ export const it = {
   },
   webPath: {
     title: "Percorso del progetto",
+    confirmed: "Confermato",
+    portalOnly:
+      "Layout, testi e revisioni si approvano solo da questa Area Clienti sul sito: non valgono conferme per email, chat o telefono.",
     materialsTitle: "Materiali a tuo carico",
     featuresTitle: "Funzionalità",
     extrasTitle: "Modifiche extra",
+    roundsTitle: "Revisioni",
+    roundN: "Revisione {n}",
+    roundConfirmed: "Modifiche confermate da {name} il {date}",
+    confirmRevision: "Confermo queste modifiche",
+    confirmRevisionHint:
+      "Confermando dichiari di aver letto il riepilogo e di accettare queste modifiche. La conferma vale solo da questa pagina.",
     revisions: "Revisioni {used} di {included}",
     revisionsLeft: "{n} rimaste",
     revisionsNone: "Revisioni esaurite",
@@ -87,8 +96,10 @@ export const it = {
     approveTexts: "Approvo i testi",
     acceptExtra: "Accetto la modifica",
     rejectExtra: "Rifiuto",
-    approveLayoutHint: "Confermando, il layout presentato si considera approvato. La seconda rata potrà diventare esigibile secondo il contratto.",
-    approveTextsHint: "Confermando, i testi si considerano definitivi. Ulteriori modifiche richieste a Mauro saranno a preventivo, a partire dall'importo indicato.",
+    approveLayoutHint:
+      "Confermando da questa Area Clienti, il layout presentato si considera approvato. La seconda rata potrà diventare esigibile secondo il contratto.",
+    approveTextsHint:
+      "Confermando da questa Area Clienti, i testi si considerano definitivi. Ulteriori modifiche richieste a Mauro saranno a preventivo, a partire dall'importo indicato.",
     acceptExtraHint: "Accetti il costo aggiuntivo per la modifica",
     rejectExtraHint: "Rifiuti la modifica",
     yourName: "Nome e cognome",

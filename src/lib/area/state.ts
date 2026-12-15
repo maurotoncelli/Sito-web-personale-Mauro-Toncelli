@@ -290,7 +290,10 @@ function webPathFromEvents(path: AreaWebPath | undefined, events: AreaEvent[]): 
   if (!path) return undefined;
   const next: AreaWebPath = {
     ...path,
-    revisions: { ...path.revisions },
+    revisions: {
+      ...path.revisions,
+      rounds: (path.revisions.rounds ?? []).map((r) => ({ ...r })),
+    },
     banners: { ...path.banners },
     extras: path.extras.map((e) => ({ ...e })),
     steps: path.steps.map((s) => ({ ...s })),
@@ -300,6 +303,7 @@ function webPathFromEvents(path: AreaWebPath | undefined, events: AreaEvent[]): 
     const at = typeof d.at === "string" && /^\d{4}-\d{2}-\d{2}$/.test(d.at)
       ? d.at
       : e.createdAt.slice(0, 10);
+    const who = typeof d.name === "string" ? d.name : "";
     if (e.type === "web_layout_approved" && !next.revisions.layoutApprovedAt) {
       next.revisions.layoutApprovedAt = at;
       next.steps = next.steps.map((s) => (s.id === "layout" ? { ...s, status: "done", at } : s));
@@ -314,6 +318,12 @@ function webPathFromEvents(path: AreaWebPath | undefined, events: AreaEvent[]): 
         ex.id === d.extraId && ex.status === "proposed"
           ? { ...ex, status: d.status === "rejected" ? "rejected" : "accepted", at }
           : ex,
+      );
+    } else if (e.type === "web_revision_confirmed" && d.roundId) {
+      next.revisions.rounds = (next.revisions.rounds ?? []).map((r) =>
+        r.id === d.roundId && r.status === "proposed"
+          ? { ...r, status: "confirmed", confirmedAt: at, confirmedBy: who || r.confirmedBy }
+          : r,
       );
     }
   }

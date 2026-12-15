@@ -6,13 +6,20 @@ import type { AreaEventType } from "@/lib/area/types";
 
 /**
  * Azioni del cliente sul percorso siti web: approva layout, approva testi,
- * accetta o rifiuta una modifica extra. Ogni azione diventa un evento che
- * FlowDesk applica al webPath e rimanda online.
+ * conferma una revisione, accetta o rifiuta una modifica extra. Ogni azione
+ * diventa un evento che FlowDesk applica al webPath e rimanda online.
+ * Le conferme passano solo da questa Area Clienti (niente bypass esterni).
  */
 
 type Ctx = { params: Promise<{ token: string }> };
 
-const ACTIONS = ["approve-layout", "approve-texts", "accept-extra", "reject-extra"] as const;
+const ACTIONS = [
+  "approve-layout",
+  "approve-texts",
+  "confirm-revision",
+  "accept-extra",
+  "reject-extra",
+] as const;
 type Action = (typeof ACTIONS)[number];
 
 export async function POST(req: Request, ctx: Ctx) {
@@ -35,6 +42,7 @@ export async function POST(req: Request, ctx: Ctx) {
     "web_layout_approved",
     "web_texts_approved",
     "web_extra_responded",
+    "web_revision_confirmed",
   ];
   if ((await recentEventCount(c.job.jobCode, types, 60)) >= 40) {
     return Response.json({ error: "too-many" }, { status: 429 });
@@ -48,7 +56,7 @@ export async function POST(req: Request, ctx: Ctx) {
     if (path.revisions.layoutApprovedAt) return Response.json({ ok: true, already: true });
     const event = await addEvent(s.jobCode, "web_layout_approved", { name, ip, at: day });
     await notifyOwner(`Layout approvato — ${s.title}`, [
-      `${name} ha approvato il layout del sito.`,
+      `${name} ha approvato il layout del sito dall'Area Clienti.`,
       "",
       `Lavoro: ${s.title} (${s.jobCode})`,
       path.revisions.layoutUrl ? `Anteprima: ${path.revisions.layoutUrl}` : "",
@@ -60,12 +68,36 @@ export async function POST(req: Request, ctx: Ctx) {
     if (path.revisions.textsApprovedAt) return Response.json({ ok: true, already: true });
     const event = await addEvent(s.jobCode, "web_texts_approved", { name, ip, at: day });
     await notifyOwner(`Testi approvati — ${s.title}`, [
-      `${name} ha approvato i testi definitivi del sito.`,
+      `${name} ha approvato i testi definitivi del sito dall'Area Clienti.`,
       "",
       `Lavoro: ${s.title} (${s.jobCode})`,
       `Da ora le modifiche richieste a te partono da ${path.revisions.extraFrom} ${s.currency}.`,
     ]);
     return Response.json({ ok: true, at: event.createdAt, name });
+  }
+
+  if (action === "confirm-revision") {
+    const roundId = cleanText(c.body.roundId, 40);
+    const round = (path.revisions.rounds ?? []).find((r) => r.id === roundId);
+    if (!round || round.status !== "proposed") {
+      return Response.json({ error: "bad-round" }, { status: 400 });
+    }
+    const event = await addEvent(s.jobCode, "web_revision_confirmed", {
+      roundId: round.id,
+      n: round.n,
+      name,
+      ip,
+      at: day,
+    });
+    await notifyOwner(`Revisione ${round.n} confermata — ${s.title}`, [
+      `${name} ha confermato le modifiche della revisione ${round.n} dall'Area Clienti.`,
+      "",
+      `Lavoro: ${s.title} (${s.jobCode})`,
+      "",
+      "Riepilogo:",
+      round.summary,
+    ]);
+    return Response.json({ ok: true, at: event.createdAt, name, roundId: round.id });
   }
 
   const extraId = cleanText(c.body.extraId, 40);
@@ -86,7 +118,7 @@ export async function POST(req: Request, ctx: Ctx) {
   await notifyOwner(
     status === "accepted" ? `Extra accettato — ${s.title}` : `Extra rifiutato — ${s.title}`,
     [
-      `${name} ha ${status === "accepted" ? "accettato" : "rifiutato"} la modifica extra.`,
+      `${name} ha ${status === "accepted" ? "accettato" : "rifiutato"} la modifica extra dall'Area Clienti.`,
       "",
       `Lavoro: ${s.title} (${s.jobCode})`,
       `Modifica: ${extra.title}`,

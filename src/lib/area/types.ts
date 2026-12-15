@@ -329,6 +329,16 @@ export type AreaWebPath = {
     layoutApprovedAt?: string;
     layoutUrl?: string;
     textsApprovedAt?: string;
+    /** Round di revisione con riepilogo modifiche (da confermare in Area Clienti). */
+    rounds?: {
+      id: string;
+      n: number;
+      summary: string;
+      status: string;
+      proposedAt?: string;
+      confirmedAt?: string;
+      confirmedBy?: string;
+    }[];
   };
   payments: {
     signaturePct: number;
@@ -407,7 +417,8 @@ export type AreaEventType =
   | "contract_confirmation_sent"
   | "web_layout_approved"
   | "web_texts_approved"
-  | "web_extra_responded";
+  | "web_extra_responded"
+  | "web_revision_confirmed";
 
 export type AreaEvent = {
   id: string;
@@ -429,4 +440,5 @@ export const STATE_EVENT_TYPES: AreaEventType[] = [
   "web_layout_approved",
   "web_texts_approved",
   "web_extra_responded",
+  "web_revision_confirmed",
 ];

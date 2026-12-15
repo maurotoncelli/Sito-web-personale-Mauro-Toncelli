@@ -7,16 +7,19 @@ import { areaPost, buttonPrimary, buttonSecondary, inputClass, type AreaAuth } f
 
 const NAME_KEY = "mt-area-name";
 
-type Mode = "" | "layout" | "texts" | "accept-extra" | "reject-extra";
+type Mode = "" | "layout" | "texts" | "revision" | "accept-extra" | "reject-extra";
 
 /**
- * Pulsanti del cliente sul percorso siti: approva layout/testi, risponde agli extra.
+ * Pulsanti del cliente sul percorso siti: approva layout/testi, conferma
+ * una revisione, risponde agli extra. Solo da questa Area Clienti.
  */
 export function WebPathActions({
   auth,
   t,
   canApproveLayout,
   canApproveTexts,
+  revisionRoundId,
+  revisionRoundN,
   extraId,
   extraTitle,
 }: {
@@ -24,6 +27,8 @@ export function WebPathActions({
   t: AreaMessages["webPath"];
   canApproveLayout?: boolean;
   canApproveTexts?: boolean;
+  revisionRoundId?: string;
+  revisionRoundN?: number;
   extraId?: string;
   extraTitle?: string;
 }) {
@@ -41,7 +46,7 @@ export function WebPathActions({
     } catch {}
   }, []);
 
-  if (!canApproveLayout && !canApproveTexts && !extraId) return null;
+  if (!canApproveLayout && !canApproveTexts && !revisionRoundId && !extraId) return null;
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
@@ -57,13 +62,16 @@ export function WebPathActions({
           ? "approve-layout"
           : mode === "texts"
             ? "approve-texts"
-            : mode === "accept-extra"
-              ? "accept-extra"
-              : "reject-extra";
+            : mode === "revision"
+              ? "confirm-revision"
+              : mode === "accept-extra"
+                ? "accept-extra"
+                : "reject-extra";
       await areaPost(auth, "webpath", {
         action,
         name: name.trim(),
         extraId: extraId || undefined,
+        roundId: revisionRoundId || undefined,
       });
       try {
         localStorage.setItem(NAME_KEY, name.trim());
@@ -90,6 +98,11 @@ export function WebPathActions({
             {t.approveTexts}
           </button>
         )}
+        {revisionRoundId && (
+          <button type="button" className={buttonPrimary} onClick={() => setMode("revision")}>
+            {t.confirmRevision}
+          </button>
+        )}
         {extraId && (
           <>
             <button type="button" className={buttonPrimary} onClick={() => setMode("accept-extra")}>
@@ -109,15 +122,20 @@ export function WebPathActions({
       ? t.approveLayoutHint
       : mode === "texts"
         ? t.approveTextsHint
-        : mode === "accept-extra"
-          ? t.acceptExtraHint
-          : t.rejectExtraHint;
+        : mode === "revision"
+          ? t.confirmRevisionHint
+          : mode === "accept-extra"
+            ? t.acceptExtraHint
+            : t.rejectExtraHint;
 
   return (
     <form onSubmit={submit} className="mt-4 flex max-w-xl flex-col gap-4 border border-border bg-surface p-5">
       <p className="text-sm text-muted">
         {hint}
         {extraTitle ? ` «${extraTitle}»` : ""}
+        {mode === "revision" && revisionRoundN != null
+          ? ` (${t.roundN.replace("{n}", String(revisionRoundN))})`
+          : ""}
       </p>
       <label className="flex flex-col gap-2">
         <span className="text-[13px] font-medium tracking-[0.1em] uppercase">{t.yourName}</span>

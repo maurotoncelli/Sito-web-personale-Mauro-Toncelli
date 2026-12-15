@@ -427,7 +427,8 @@ export default async function AreaJobPage({ params, searchParams }: Props) {
         <NextBox view={view} t={t} locale={locale} cash={cash} rateName={rateName} />
       </header>
 
-      {s.phase && s.phase.steps.length > 0 && (
+      {/* Con percorso siti web le tappe verdi stanno in WebPathSection. */}
+      {!view.webPath && s.phase && s.phase.steps.length > 0 && (
         <nav aria-label={t.phase.title} className="mt-12 md:mt-16">
           <p className="eyebrow">{t.phase.title}</p>
           <ol
@@ -446,7 +447,11 @@ export default async function AreaJobPage({ params, searchParams }: Props) {
                   key={`${step}-${i}`}
                   aria-current={now ? "step" : undefined}
                   className={`border-t-2 pt-3 text-[13px] font-medium tracking-[0.1em] uppercase ${
-                    now ? "border-foreground" : done ? "border-foreground/40 text-muted" : "border-border text-muted/60"
+                    now
+                      ? "border-foreground"
+                      : done
+                        ? "border-emerald-600 text-emerald-700 dark:text-emerald-400"
+                        : "border-border text-muted/60"
                   }`}
                 >
                   {done && <span aria-hidden="true">✓ </span>}
