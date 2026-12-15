@@ -53,7 +53,10 @@ export const fr: AreaMessages = {
     title: "Parcours du projet",
     confirmed: "Confirmé",
     portalOnly:
-      "La maquette, les textes et les révisions s'approuvent uniquement depuis cet Espace client sur le site — pas par e-mail, chat ou téléphone.",
+      "Utilisez uniquement cet Espace client de maurotoncelli.it pour envoyer vos demandes et valider la maquette, les textes, les révisions et les suppléments. Les e-mails, WhatsApp et les appels ne remplacent pas ces démarches.",
+    requestCta: "Envoyer une demande",
+    requestLabel: "Votre demande. Pour une révision, regroupez toutes les modifications dans un seul message.",
+    requestSent: "Dernière demande envoyée : {date}. L’envoi ne vaut ni validation de la révision ni accord sur des frais supplémentaires.",
     materialsTitle: "Éléments à votre charge",
     featuresTitle: "Fonctionnalités",
     extrasTitle: "Modifications supplémentaires",

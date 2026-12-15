@@ -52,7 +52,10 @@ export const zh: AreaMessages = {
     title: "项目进度",
     confirmed: "已确认",
     portalOnly:
-      "版式、文案和修订只能在本站的客户专区确认，邮件、聊天或电话无效。",
+      "请仅通过 maurotoncelli.it 的此客户专区提交请求并确认版式、文案、修订和额外服务。电子邮件、WhatsApp 或电话均不能替代这些操作。",
+    requestCta: "提交请求",
+    requestLabel: "你的请求。请将同一轮的所有修改意见汇总在一条消息中。",
+    requestSent: "上次提交请求：{date}。提交请求不代表批准修订或同意支付额外费用。",
     materialsTitle: "需由你提供的资料",
     featuresTitle: "功能清单",
     extrasTitle: "额外修改",

@@ -53,7 +53,10 @@ export const de: AreaMessages = {
     title: "Projektverlauf",
     confirmed: "Bestätigt",
     portalOnly:
-      "Layout, Texte und Korrekturen werden nur in diesem Kundenbereich auf der Website freigegeben — nicht per E-Mail, Chat oder Telefon.",
+      "Reichen Sie Anfragen ausschließlich hier im Kundenbereich von maurotoncelli.it ein und geben Sie hier Layout, Texte, Korrekturen und Zusatzleistungen frei. E-Mails, WhatsApp und Anrufe ersetzen diese Schritte nicht.",
+    requestCta: "Anfrage senden",
+    requestLabel: "Ihre Anfrage. Fassen Sie alle Änderungswünsche für eine Korrekturrunde in einer Nachricht zusammen.",
+    requestSent: "Letzte Anfrage gesendet: {date}. Damit geben Sie weder eine Korrektur noch zusätzliche Kosten frei.",
     materialsTitle: "Unterlagen von Ihnen",
     featuresTitle: "Funktionen",
     extrasTitle: "Zusätzliche Änderungen",

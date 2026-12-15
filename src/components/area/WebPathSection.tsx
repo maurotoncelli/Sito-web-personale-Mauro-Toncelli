@@ -1,6 +1,7 @@
 import type { AreaWebPath } from "@/lib/area/types";
 import type { AreaMessages } from "@/i18n/area";
-import { fill, longDate, money } from "@/lib/area/format";
+import { dateTime, fill, longDate, money } from "@/lib/area/format";
+import { NoteActions } from "./NoteActions";
 import { WebPathActions } from "./WebPathActions";
 import type { AreaAuth } from "./api";
 
@@ -36,6 +37,14 @@ export function WebPathSection({
       <p className="eyebrow">{w.title}</p>
 
       <p className="mt-3 max-w-3xl text-sm text-muted">{w.portalOnly}</p>
+      <NoteActions
+        auth={auth}
+        webRequest
+        t={{ ...t.notes, commentCta: w.requestCta, commentLabel: w.requestLabel }}
+      />
+      <p role="status" className="mt-2 text-sm text-muted empty:hidden">
+        {path.lastRequestAt && fill(w.requestSent, { date: dateTime(path.lastRequestAt, locale) })}
+      </p>
 
       {path.steps.length > 0 && (
         <ol
@@ -200,25 +209,25 @@ export function WebPathSection({
                       {fill(w.roundN, { n: String(r.n) })}
                     </h3>
                     <span
+                      role="status"
                       className={`text-sm ${
                         confirmed
                           ? "font-medium text-emerald-700 dark:text-emerald-400"
                           : "text-muted"
                       }`}
                     >
-                      {confirmed ? w.confirmed : statusLabel(r.status === "proposed" ? "waiting_client" : r.status)}
+                      {confirmed ? `✓ ${w.confirmed}` : statusLabel(r.status === "proposed" ? "waiting_client" : r.status)}
                     </span>
                   </div>
                   <p className="mt-3 max-w-3xl whitespace-pre-line text-sm">{r.summary}</p>
                   {confirmed ? (
                     <p className="mt-4 text-sm font-medium text-emerald-700 dark:text-emerald-400">
-                      ✓{" "}
                       {fill(w.roundConfirmed, {
                         name: r.confirmedBy || "",
                         date: longDate(r.confirmedAt, locale),
                       })}
                     </p>
-                  ) : (
+                  ) : r.status === "proposed" && (
                     <WebPathActions
                       auth={auth}
                       t={w}

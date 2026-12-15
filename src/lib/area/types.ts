@@ -319,6 +319,8 @@ export type AreaContract = {
 export type AreaWebPath = {
   current: string;
   currentIndex: number;
+  /** Ricevuta calcolata dagli eventi, distinta dall’approvazione di una revisione. */
+  lastRequestAt?: string;
   steps: { id: string; status: string; at?: string }[];
   materials: { id: string; label: string; status: string; due?: string; at?: string }[];
   features: { id: string; label: string; status: string; owner: string; at?: string }[];
@@ -418,6 +420,7 @@ export type AreaEventType =
   | "web_layout_approved"
   | "web_texts_approved"
   | "web_extra_responded"
+  | "web_request_submitted"
   | "web_revision_confirmed";
 
 export type AreaEvent = {
@@ -440,5 +443,6 @@ export const STATE_EVENT_TYPES: AreaEventType[] = [
   "web_layout_approved",
   "web_texts_approved",
   "web_extra_responded",
+  "web_request_submitted",
   "web_revision_confirmed",
 ];

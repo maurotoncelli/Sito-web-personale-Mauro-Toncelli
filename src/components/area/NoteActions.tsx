@@ -8,21 +8,22 @@ import { areaPost, buttonPrimary, buttonSecondary, inputClass, type AreaAuth } f
 const NAME_KEY = "mt-area-name";
 
 /**
- * Sotto un punto di «Brief e decisioni»: conferma (con nome e cognome) e
- * osservazioni. Il nome si ricorda sul dispositivo per non riscriverlo.
+ * Conferma o osservazione su un punto del brief, oppure richiesta sul sito
+ * anche quando non c'è un brief. Una richiesta non può confermare un punto.
  */
 export function NoteActions({
   auth,
   noteId,
   canConfirm,
+  webRequest,
   t,
 }: {
   auth: AreaAuth;
-  noteId: string;
-  /** true = il punto chiede una conferma e non è ancora stata data. */
-  canConfirm: boolean;
   t: AreaMessages["notes"];
-}) {
+} & (
+  | { webRequest: true; noteId?: never; canConfirm?: never }
+  | { webRequest?: false; noteId: string; canConfirm: boolean }
+)) {
   const router = useRouter();
   const [mode, setMode] = useState<"" | "ack" | "comment">("");
   const [name, setName] = useState("");
@@ -40,6 +41,7 @@ export function NoteActions({
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
+    if (busy) return;
     if (name.trim().length < 2) {
       setError(t.nameError);
       return;
@@ -47,7 +49,11 @@ export function NoteActions({
     setBusy(true);
     setError("");
     try {
-      await areaPost(auth, "note", { noteId, action: mode, name: name.trim(), text });
+      if (webRequest) {
+        await areaPost(auth, "webpath", { action: "request", name: name.trim(), text });
+      } else {
+        await areaPost(auth, "note", { noteId, action: mode, name: name.trim(), text });
+      }
       try {
         localStorage.setItem(NAME_KEY, name.trim());
       } catch {}
@@ -71,7 +77,7 @@ export function NoteActions({
         )}
         <button
           type="button"
-          className="text-[13px] font-medium tracking-[0.1em] uppercase underline underline-offset-4"
+          className={webRequest ? buttonSecondary : "text-[13px] font-medium tracking-[0.1em] uppercase underline underline-offset-4"}
           onClick={() => setMode("comment")}
         >
           {t.commentCta}
@@ -102,6 +108,7 @@ export function NoteActions({
             value={text}
             onChange={(e) => setText(e.target.value)}
             rows={4}
+            minLength={2}
             maxLength={2000}
             required
             className={inputClass}
@@ -114,7 +121,7 @@ export function NoteActions({
         </p>
       )}
       <div className="flex flex-wrap gap-3">
-        <button type="submit" className={buttonPrimary} disabled={busy}>
+        <button type="submit" className={buttonPrimary} disabled={busy || (mode === "comment" && text.trim().length < 2)}>
           {mode === "ack" ? t.confirmCta : t.commentSend}
         </button>
         <button type="button" className={buttonSecondary} disabled={busy} onClick={() => setMode("")}>

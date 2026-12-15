@@ -56,7 +56,10 @@ export const it = {
     title: "Percorso del progetto",
     confirmed: "Confermato",
     portalOnly:
-      "Layout, testi e revisioni si approvano solo da questa Area Clienti sul sito: non valgono conferme per email, chat o telefono.",
+      "Usa solo questa Area Clienti di maurotoncelli.it per inviare richieste e approvare layout, testi, revisioni ed extra. Email, WhatsApp e telefonate non sostituiscono questi passaggi.",
+    requestCta: "Invia una richiesta",
+    requestLabel: "La tua richiesta. Per una revisione, raccogli tutte le modifiche in un unico messaggio.",
+    requestSent: "Ultima richiesta inviata: {date}. L’invio non approva la revisione e non autorizza costi extra.",
     materialsTitle: "Materiali a tuo carico",
     featuresTitle: "Funzionalità",
     extrasTitle: "Modifiche extra",

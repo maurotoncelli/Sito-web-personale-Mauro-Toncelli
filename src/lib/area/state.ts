@@ -304,7 +304,9 @@ function webPathFromEvents(path: AreaWebPath | undefined, events: AreaEvent[]): 
       ? d.at
       : e.createdAt.slice(0, 10);
     const who = typeof d.name === "string" ? d.name : "";
-    if (e.type === "web_layout_approved" && !next.revisions.layoutApprovedAt) {
+    if (e.type === "web_request_submitted") {
+      next.lastRequestAt = e.createdAt;
+    } else if (e.type === "web_layout_approved" && !next.revisions.layoutApprovedAt) {
       next.revisions.layoutApprovedAt = at;
       next.steps = next.steps.map((s) => (s.id === "layout" ? { ...s, status: "done", at } : s));
       if (next.current === "layout") next.current = "texts";

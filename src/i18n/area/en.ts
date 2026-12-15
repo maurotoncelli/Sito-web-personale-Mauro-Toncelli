@@ -53,7 +53,10 @@ export const en: AreaMessages = {
     title: "Project path",
     confirmed: "Confirmed",
     portalOnly:
-      "Layout, copy and revisions are approved only from this Client Area on the website — not by email, chat or phone.",
+      "Use this Client Area on maurotoncelli.it to submit all requests and approve layouts, copy, revisions and extras. Email, WhatsApp and phone calls cannot replace these steps.",
+    requestCta: "Send a request",
+    requestLabel: "Your request. For a revision, list all changes in one message.",
+    requestSent: "Last request sent: {date}. Sending a request does not approve a revision or authorise extra charges.",
     materialsTitle: "Materials you need to provide",
     featuresTitle: "Features",
     extrasTitle: "Extra changes",

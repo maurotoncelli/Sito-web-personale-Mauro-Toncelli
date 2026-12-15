@@ -2,10 +2,11 @@ import { clientIp } from "@/lib/area/auth";
 import { cleanText, clientContext } from "@/lib/area/client-request";
 import { addEvent, recentEventCount } from "@/lib/area/db";
 import { notifyOwner } from "@/lib/area/notify";
+import { todayInRome } from "@/lib/area/state";
 import type { AreaEventType } from "@/lib/area/types";
 
 /**
- * Azioni del cliente sul percorso siti web: approva layout, approva testi,
+ * Azioni del cliente sul percorso siti web: invia richieste, approva layout e testi,
  * conferma una revisione, accetta o rifiuta una modifica extra. Ogni azione
  * diventa un evento che FlowDesk applica al webPath e rimanda online.
  * Le conferme passano solo da questa Area Clienti (niente bypass esterni).
@@ -14,6 +15,7 @@ import type { AreaEventType } from "@/lib/area/types";
 type Ctx = { params: Promise<{ token: string }> };
 
 const ACTIONS = [
+  "request",
   "approve-layout",
   "approve-texts",
   "confirm-revision",
@@ -27,7 +29,7 @@ export async function POST(req: Request, ctx: Ctx) {
   const c = await clientContext(req, token);
   if (c instanceof Response) return c;
 
-  const path = c.job.snapshot.webPath;
+  const path = c.view.webPath;
   if (!path) return Response.json({ error: "no-path" }, { status: 400 });
 
   const action = cleanText(c.body.action, 40) as Action;
@@ -35,6 +37,25 @@ export async function POST(req: Request, ctx: Ctx) {
 
   const name = cleanText(c.body.name, 80);
   if (name.length < 2) return Response.json({ error: "name-required" }, { status: 400 });
+
+  const s = c.job.snapshot;
+  if (action === "request") {
+    const text = cleanText(c.body.text, 2001);
+    if (text.length < 2 || text.length > 2000) {
+      return Response.json({ error: "bad-text" }, { status: 400 });
+    }
+    if (c.preview) return Response.json({ ok: true, preview: true });
+    if ((await recentEventCount(s.jobCode, ["web_request_submitted"], 60)) >= 6) {
+      return Response.json({ error: "too-many" }, { status: 429 });
+    }
+    const event = await addEvent(s.jobCode, "web_request_submitted", { name, text, ip: clientIp(req) });
+    await notifyOwner(`Richiesta sul sito — ${s.title}`, [
+      `${name} dall’Area Clienti, progetto ${s.jobCode}:`,
+      "",
+      text,
+    ]);
+    return Response.json({ ok: true, at: event.createdAt });
+  }
 
   if (c.preview) return Response.json({ ok: true, preview: true });
 
@@ -48,9 +69,8 @@ export async function POST(req: Request, ctx: Ctx) {
     return Response.json({ error: "too-many" }, { status: 429 });
   }
 
-  const s = c.job.snapshot;
   const ip = clientIp(req);
-  const day = new Date().toISOString().slice(0, 10);
+  const day = todayInRome();
 
   if (action === "approve-layout") {
     if (path.revisions.layoutApprovedAt) return Response.json({ ok: true, already: true });
@@ -79,6 +99,7 @@ export async function POST(req: Request, ctx: Ctx) {
   if (action === "confirm-revision") {
     const roundId = cleanText(c.body.roundId, 40);
     const round = (path.revisions.rounds ?? []).find((r) => r.id === roundId);
+    if (round?.status === "confirmed") return Response.json({ ok: true, already: true });
     if (!round || round.status !== "proposed") {
       return Response.json({ error: "bad-round" }, { status: 400 });
     }

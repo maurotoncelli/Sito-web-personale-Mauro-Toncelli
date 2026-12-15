@@ -53,7 +53,10 @@ export const es: AreaMessages = {
     title: "Recorrido del proyecto",
     confirmed: "Confirmado",
     portalOnly:
-      "El diseño, los textos y las revisiones se aprueban solo desde esta Área de clientes en el sitio web: no valen por correo, chat o teléfono.",
+      "Usa solo esta Área de clientes de maurotoncelli.it para enviar solicitudes y aprobar el diseño, los textos, las revisiones y los extras. El correo, WhatsApp y las llamadas no sustituyen estos pasos.",
+    requestCta: "Enviar una solicitud",
+    requestLabel: "Tu solicitud. Para una revisión, reúne todos los cambios en un solo mensaje.",
+    requestSent: "Última solicitud enviada: {date}. El envío no aprueba la revisión ni autoriza costes adicionales.",
     materialsTitle: "Materiales a tu cargo",
     featuresTitle: "Funcionalidades",
     extrasTitle: "Cambios extra",
