@@ -3,23 +3,30 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import type { AreaMessages } from "@/i18n/area/it";
+import type { WebRequestKind } from "@/lib/area/types";
 import { areaPost, buttonPrimary, buttonSecondary, inputClass, type AreaAuth } from "./api";
 
 const NAME_KEY = "mt-area-name";
 
 /**
  * Conferma o osservazione su un punto del brief, oppure richiesta sul sito
- * anche quando non c'è un brief. Una richiesta non può confermare un punto.
+ * (inclusa / aggiuntiva / problema / generale). Una richiesta non conferma un punto.
  */
 export function NoteActions({
   auth,
   noteId,
   canConfirm,
   webRequest,
+  requestKind = "general",
+  requestCta,
+  requestHint,
   t,
 }: {
   auth: AreaAuth;
   t: AreaMessages["notes"];
+  requestKind?: WebRequestKind;
+  requestCta?: string;
+  requestHint?: string;
 } & (
   | { webRequest: true; noteId?: never; canConfirm?: never }
   | { webRequest?: false; noteId: string; canConfirm: boolean }
@@ -50,7 +57,12 @@ export function NoteActions({
     setError("");
     try {
       if (webRequest) {
-        await areaPost(auth, "webpath", { action: "request", name: name.trim(), text });
+        await areaPost(auth, "webpath", {
+          action: "request",
+          name: name.trim(),
+          text,
+          requestKind,
+        });
       } else {
         await areaPost(auth, "note", { noteId, action: mode, name: name.trim(), text });
       }
@@ -80,7 +92,7 @@ export function NoteActions({
           className={webRequest ? buttonSecondary : "text-[13px] font-medium tracking-[0.1em] uppercase underline underline-offset-4"}
           onClick={() => setMode("comment")}
         >
-          {t.commentCta}
+          {requestCta || t.commentCta}
         </button>
       </div>
     );
@@ -89,6 +101,7 @@ export function NoteActions({
   return (
     <form onSubmit={submit} className="mt-5 flex max-w-xl flex-col gap-4 border border-border bg-surface p-5">
       {mode === "ack" && <p className="text-sm text-muted">{t.confirmHint}</p>}
+      {mode === "comment" && requestHint && <p className="text-sm text-muted">{requestHint}</p>}
       <label className="flex flex-col gap-2">
         <span className="text-[13px] font-medium tracking-[0.1em] uppercase">{t.yourName}</span>
         <input

@@ -22,6 +22,9 @@ export function WebPathActions({
   revisionRoundN,
   extraId,
   extraTitle,
+  extraAmount,
+  extraIsRevision,
+  formatAmount,
 }: {
   auth: AreaAuth;
   t: AreaMessages["webPath"];
@@ -31,6 +34,9 @@ export function WebPathActions({
   revisionRoundN?: number;
   extraId?: string;
   extraTitle?: string;
+  extraAmount?: number;
+  extraIsRevision?: boolean;
+  formatAmount?: (n: number) => string;
 }) {
   const router = useRouter();
   const [mode, setMode] = useState<Mode>("");
@@ -106,7 +112,9 @@ export function WebPathActions({
         {extraId && (
           <>
             <button type="button" className={buttonPrimary} onClick={() => setMode("accept-extra")}>
-              {t.acceptExtra}
+              {extraIsRevision && extraAmount != null && formatAmount
+                ? t.acceptRevisionExtra.replace("{amount}", formatAmount(extraAmount))
+                : t.acceptExtra}
             </button>
             <button type="button" className={buttonSecondary} onClick={() => setMode("reject-extra")}>
               {t.rejectExtra}

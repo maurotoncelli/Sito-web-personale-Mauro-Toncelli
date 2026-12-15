@@ -15,6 +15,7 @@ test("Richieste web senza note o preventivo: ricevuta e conferma sono distinte",
   // Il processo di test non deve mai collegarsi al DB o alla posta del sito.
   delete process.env.AREA_DATABASE_URL;
   delete process.env.SMTP_HOST;
+  (globalThis as { __areaDb?: unknown }).__areaDb = undefined;
   const dir = mkdtempSync(join(tmpdir(), "area-web-"));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   process.env.AREA_DEV_DATA_DIR = dir;
@@ -61,7 +62,7 @@ test("Richieste web senza note o preventivo: ricevuta e conferma sono distinte",
   assert.equal(events[0].type, "web_request_submitted");
   assert.equal(events[0].data.text, request.text);
   const view = buildView(snapshot, events);
-  assert.deepEqual(view.webPath, { ...snapshot.webPath, lastRequestAt: (await sent.json()).at });
+  assert.deepEqual(view.webPath, { ...snapshot.webPath, lastRequestAt: (await sent.json()).at, lastRequestKind: 'general' });
   assert.ok(!JSON.stringify(view).includes(request.text));
 
   const confirm = { action: "confirm-revision", name: "Ada", roundId: "r1" };
@@ -73,6 +74,31 @@ test("Richieste web senza note o preventivo: ricevuta e conferma sono distinte",
   assert.equal(round?.status, "confirmed");
   assert.equal(round?.confirmedBy, "Ada");
   assert.equal(round?.confirmedAt, todayInRome());
-  for (let i = 0; i < 5; i++) assert.equal((await post(request)).status, 200);
+  // Tipi di richiesta e preventivo revisione aggiuntiva (stesso DB in-memory della prova)
+  assert.equal((await post({ action: "request", name: "Ada", text: "titolo più chiaro", requestKind: "included" })).status, 200);
+  assert.equal((await post({ action: "request", name: "Ada", text: "pulsante non funziona", requestKind: "issue" })).status, 200);
+  const typed = await eventsForJob(jobCode);
+  assert.equal(typed.at(-1)?.data.requestKind, "issue");
+  assert.equal(buildView(snapshot, typed).webPath?.lastRequestKind, "issue");
+  assert.equal(buildView(snapshot, typed).webPath?.revisions.used, 0);
+
+  snapshot.webPath!.revisions.used = 1;
+  await publish();
+  assert.equal((await post({ action: "request", name: "Ada", text: "cambio layout", requestKind: "included" })).status, 400);
+  assert.equal((await post({ action: "request", name: "Ada", text: "cambio layout", requestKind: "extra" })).status, 200);
+
+  snapshot.webPath!.extras = [{ id: "e2", kind: "revision", title: "Revisione colori", amount: 150, status: "proposed" }];
+  await publish();
+  assert.equal((await post({ action: "accept-extra", name: "Ada", extraId: "e2" })).status, 200);
+  const afterExtra = await eventsForJob(jobCode);
+  const responded = afterExtra.find((e) => e.type === "web_extra_responded" && e.data.extraId === "e2");
+  assert.equal(responded?.data.amount, 150);
+  assert.equal(responded?.data.title, "Revisione colori");
+  assert.equal(buildView(snapshot, afterExtra).webPath?.extras.find((e) => e.id === "e2")?.status, "accepted");
+
+  // Già 1 + included + issue + extra = 4 richieste; ne restano 2 entro il limite di 6/min.
+  assert.equal((await post(request)).status, 200);
+  assert.equal((await post(request)).status, 200);
   assert.equal((await post(request)).status, 429);
 });
+

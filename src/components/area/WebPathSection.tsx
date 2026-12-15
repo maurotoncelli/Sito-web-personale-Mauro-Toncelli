@@ -37,11 +37,51 @@ export function WebPathSection({
       <p className="eyebrow">{w.title}</p>
 
       <p className="mt-3 max-w-3xl text-sm text-muted">{w.portalOnly}</p>
-      <NoteActions
-        auth={auth}
-        webRequest
-        t={{ ...t.notes, commentCta: w.requestCta, commentLabel: w.requestLabel }}
-      />
+      {(() => {
+        const canIncluded = left > 0 && !path.revisions.textsApprovedAt;
+        const showExtra = !canIncluded || Boolean(path.revisions.textsApprovedAt);
+        const extraCta = fill(w.requestExtraCta, { amount: cash(path.revisions.extraFrom) });
+        return (
+          <div className="mt-2 space-y-1">
+            {canIncluded && (
+              <NoteActions
+                auth={auth}
+                webRequest
+                requestKind="included"
+                requestCta={w.requestIncludedCta}
+                requestHint={w.requestIncludedHint}
+                t={{ ...t.notes, commentCta: w.requestIncludedCta, commentLabel: w.requestLabel }}
+              />
+            )}
+            {showExtra && (
+              <NoteActions
+                auth={auth}
+                webRequest
+                requestKind="extra"
+                requestCta={extraCta}
+                requestHint={w.requestExtraHint}
+                t={{ ...t.notes, commentCta: extraCta, commentLabel: w.requestLabel }}
+              />
+            )}
+            <NoteActions
+              auth={auth}
+              webRequest
+              requestKind="issue"
+              requestCta={w.requestIssueCta}
+              requestHint={w.requestIssueHint}
+              t={{ ...t.notes, commentCta: w.requestIssueCta, commentLabel: w.requestLabel }}
+            />
+            <NoteActions
+              auth={auth}
+              webRequest
+              requestKind="general"
+              requestCta={w.requestCta}
+              requestHint={w.requestGeneralHint}
+              t={{ ...t.notes, commentCta: w.requestCta, commentLabel: w.requestLabel }}
+            />
+          </div>
+        );
+      })()}
       <p role="status" className="mt-2 text-sm text-muted empty:hidden">
         {path.lastRequestAt && fill(w.requestSent, { date: dateTime(path.lastRequestAt, locale) })}
       </p>
@@ -311,7 +351,10 @@ export function WebPathSection({
               return (
                 <li key={e.id} className="border-b border-border py-3 last:border-0">
                   <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-                    <span className="min-w-0 font-medium">{e.title}</span>
+                    <span className="min-w-0 font-medium">
+                      {e.kind === "revision" ? `${w.revisionExtraBadge} · ` : ""}
+                      {e.title}
+                    </span>
                     <span
                       className={`shrink-0 text-sm ${
                         ok ? "font-medium text-emerald-700 dark:text-emerald-400" : "text-muted"
@@ -326,6 +369,9 @@ export function WebPathSection({
                       t={w}
                       extraId={e.id}
                       extraTitle={e.title}
+                      extraAmount={e.amount}
+                      extraIsRevision={e.kind === "revision"}
+                      formatAmount={cash}
                     />
                   )}
                 </li>

@@ -3,13 +3,12 @@ import { cleanText, clientContext } from "@/lib/area/client-request";
 import { addEvent, recentEventCount } from "@/lib/area/db";
 import { notifyOwner } from "@/lib/area/notify";
 import { todayInRome } from "@/lib/area/state";
-import type { AreaEventType } from "@/lib/area/types";
+import type { AreaEventType, WebRequestKind } from "@/lib/area/types";
 
 /**
- * Azioni del cliente sul percorso siti web: invia richieste, approva layout e testi,
- * conferma una revisione, accetta o rifiuta una modifica extra. Ogni azione
+ * Azioni del cliente sul percorso siti web: richieste tipizzate, approvazioni
+ * layout/testi, conferma revisione, accettazione/rifiuto extra. Ogni azione
  * diventa un evento che FlowDesk applica al webPath e rimanda online.
- * Le conferme passano solo da questa Area Clienti (niente bypass esterni).
  */
 
 type Ctx = { params: Promise<{ token: string }> };
@@ -23,6 +22,17 @@ const ACTIONS = [
   "reject-extra",
 ] as const;
 type Action = (typeof ACTIONS)[number];
+
+const REQUEST_KINDS: WebRequestKind[] = ["included", "extra", "issue", "general"];
+
+function requestKindOf(raw: unknown): WebRequestKind | null {
+  const k = cleanText(raw, 20) as WebRequestKind;
+  return REQUEST_KINDS.includes(k) ? k : null;
+}
+
+function canSubmitIncluded(path: { revisions: { included: number; used: number; textsApprovedAt?: string } }): boolean {
+  return path.revisions.included - path.revisions.used > 0 && !path.revisions.textsApprovedAt;
+}
 
 export async function POST(req: Request, ctx: Ctx) {
   const { token } = await ctx.params;
@@ -44,17 +54,34 @@ export async function POST(req: Request, ctx: Ctx) {
     if (text.length < 2 || text.length > 2000) {
       return Response.json({ error: "bad-text" }, { status: 400 });
     }
-    if (c.preview) return Response.json({ ok: true, preview: true });
+    const requestKind = requestKindOf(c.body.requestKind) || "general";
+    if (requestKind === "included" && !canSubmitIncluded(path)) {
+      return Response.json({ error: "no-included" }, { status: 400 });
+    }
+    if (c.preview) return Response.json({ ok: true, preview: true, requestKind });
     if ((await recentEventCount(s.jobCode, ["web_request_submitted"], 60)) >= 6) {
       return Response.json({ error: "too-many" }, { status: 429 });
     }
-    const event = await addEvent(s.jobCode, "web_request_submitted", { name, text, ip: clientIp(req) });
-    await notifyOwner(`Richiesta sul sito — ${s.title}`, [
-      `${name} dall’Area Clienti, progetto ${s.jobCode}:`,
+    const event = await addEvent(s.jobCode, "web_request_submitted", {
+      name,
+      text,
+      requestKind,
+      ip: clientIp(req),
+    });
+    const subject =
+      requestKind === "included"
+        ? `Revisione inclusa — ${s.title}`
+        : requestKind === "extra"
+          ? `Revisione aggiuntiva — ${s.title}`
+          : requestKind === "issue"
+            ? `Problema segnalato — ${s.title}`
+            : `Richiesta sul sito — ${s.title}`;
+    await notifyOwner(subject, [
+      `${name} dall’Area Clienti, progetto ${s.jobCode} (${requestKind}):`,
       "",
       text,
     ]);
-    return Response.json({ ok: true, at: event.createdAt });
+    return Response.json({ ok: true, at: event.createdAt, requestKind });
   }
 
   if (c.preview) return Response.json({ ok: true, preview: true });
@@ -137,9 +164,17 @@ export async function POST(req: Request, ctx: Ctx) {
     at: day,
   });
   await notifyOwner(
-    status === "accepted" ? `Extra accettato — ${s.title}` : `Extra rifiutato — ${s.title}`,
+    status === "accepted"
+      ? extra.kind === "revision"
+        ? `Revisione aggiuntiva accettata — ${s.title}`
+        : `Extra accettato — ${s.title}`
+      : extra.kind === "revision"
+        ? `Revisione aggiuntiva rifiutata — ${s.title}`
+        : `Extra rifiutato — ${s.title}`,
     [
-      `${name} ha ${status === "accepted" ? "accettato" : "rifiutato"} la modifica extra dall'Area Clienti.`,
+      `${name} ha ${status === "accepted" ? "accettato" : "rifiutato"} ${
+        extra.kind === "revision" ? "la revisione aggiuntiva" : "la modifica extra"
+      } dall'Area Clienti.`,
       "",
       `Lavoro: ${s.title} (${s.jobCode})`,
       `Modifica: ${extra.title}`,

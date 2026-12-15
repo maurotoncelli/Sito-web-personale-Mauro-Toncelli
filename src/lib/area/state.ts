@@ -306,6 +306,12 @@ function webPathFromEvents(path: AreaWebPath | undefined, events: AreaEvent[]): 
     const who = typeof d.name === "string" ? d.name : "";
     if (e.type === "web_request_submitted") {
       next.lastRequestAt = e.createdAt;
+      const kind = e.data?.requestKind;
+      if (kind === "included" || kind === "extra" || kind === "issue" || kind === "general") {
+        next.lastRequestKind = kind;
+      } else {
+        next.lastRequestKind = "general";
+      }
     } else if (e.type === "web_layout_approved" && !next.revisions.layoutApprovedAt) {
       next.revisions.layoutApprovedAt = at;
       next.steps = next.steps.map((s) => (s.id === "layout" ? { ...s, status: "done", at } : s));

@@ -315,12 +315,15 @@ export type AreaContract = {
   signed?: AreaContractSignedSummary | null;
 };
 
+export type WebRequestKind = "included" | "extra" | "issue" | "general";
+
 /** Percorso progetto siti web (lista bianca da FlowDesk). */
 export type AreaWebPath = {
   current: string;
   currentIndex: number;
   /** Ricevuta calcolata dagli eventi, distinta dall’approvazione di una revisione. */
   lastRequestAt?: string;
+  lastRequestKind?: WebRequestKind;
   steps: { id: string; status: string; at?: string }[];
   materials: { id: string; label: string; status: string; due?: string; at?: string }[];
   features: { id: string; label: string; status: string; owner: string; at?: string }[];
@@ -350,7 +353,7 @@ export type AreaWebPath = {
     deliveryMaxDays: number;
     clientDelayDoesNotMovePayment: boolean;
   };
-  extras: { id: string; title: string; amount: number; status: string; at?: string }[];
+  extras: { id: string; kind?: "revision"; title: string; amount: number; status: string; at?: string }[];
   banners: { materialsDelay: boolean; textsLocked: boolean };
 };
 
