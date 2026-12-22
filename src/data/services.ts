@@ -37,7 +37,7 @@ export const services: Service[] = [
   },
   {
     slug: "architettura-interni",
-    cover: "/images/portfolio/real-estate/Villa-ID-8-00015.jpg",
+    cover: "/images/portfolio/real-estate/Ext-15-enhanced-sito-web.jpg",
     galleryKeys: [
       "portfolio/immobili-in-evidenza",
       "portfolio/architettura",
