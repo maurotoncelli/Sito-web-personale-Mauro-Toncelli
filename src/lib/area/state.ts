@@ -121,7 +121,7 @@ export function todayInRome(now = new Date()): string {
   return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Rome" }).format(now);
 }
 
-function daysBetween(fromDay: string, toDay: string): number {
+export function daysBetween(fromDay: string, toDay: string): number {
   const a = Date.parse(`${fromDay}T00:00:00Z`);
   const b = Date.parse(`${toDay}T00:00:00Z`);
   return Math.round((b - a) / 86400000);

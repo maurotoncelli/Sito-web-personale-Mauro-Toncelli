@@ -1,0 +1,11 @@
+gruppo: immobili-in-evidenza
+foto:
+  - immagine: /images/portfolio/interior/DSC3719-copia.jpg
+    ordineServizio: 1
+    titolo: ""
+  - immagine: /images/portfolio/interior/2025.10.13-WashingtonBuilding-Prova-070-copia.jpg
+    ordineServizio: 2
+    titolo: ""
+  - immagine: /images/portfolio/hospitality/Bernardini-LightroomClassic-export-24-CHOICE.jpg
+    ordineServizio: 3
+    titolo: ""

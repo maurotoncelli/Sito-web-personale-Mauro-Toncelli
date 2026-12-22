@@ -8,7 +8,7 @@ export type Service = {
   slug: string;
   /** immagine di anteprima nella pagina indice (default: prima della gallery) */
   cover?: string;
-  /** chiavi di media.json per la gallery mista; vuoto = niente gallery (blueprint §5) */
+  /** gruppi del portfolio da cui attinge la selezione editoriale */
   galleryKeys: string[];
   /** slug delle categorie portfolio collegate (solo se c'è lavoro vero) */
   portfolioSlugs: string[];
@@ -37,7 +37,9 @@ export const services: Service[] = [
   },
   {
     slug: "architettura-interni",
+    cover: "/images/portfolio/real-estate/Villa-ID-8-00015.jpg",
     galleryKeys: [
+      "portfolio/immobili-in-evidenza",
       "portfolio/architettura",
       "portfolio/interior",
       "portfolio/real-estate",
@@ -74,8 +76,6 @@ export const services: Service[] = [
     cover: "/images/portfolio/maternita/DSC0045-copia-1.jpg",
     galleryKeys: ["portfolio/maternita"],
     portfolioSlugs: ["maternita"],
-    // Prezzi base in EUR (Toscana); il listino CHF per la Svizzera vive nei
-    // messages per lingua (tierPrices), così FR/DE mostrano i franchi per primi.
     pricing: {
       type: "tiers",
       tiers: [

@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { services, serviceBySlug } from "@/data/services";
-import { mediaGroup } from "@/data/portfolio";
-import { videosForCategories } from "@/data/videos";
+import { servicePhotos } from "@/data/portfolio";
 import { toGalleryItems } from "@/data/gallery-items";
 import { Gallery } from "@/components/Gallery";
 import { CtaSection } from "@/components/CtaSection";
@@ -67,14 +66,7 @@ export default async function EcommerceLandingPage({
   const L = m.services.ecommerceLanding;
   const d = m.services.detail;
 
-  // Gallery: interleave e-commerce + prodotto (nuovi scatti in testa), anteprima
-  // compatta; il resto si vede nel portfolio filtrato.
-  const groups = service.galleryKeys.map((k) => mediaGroup(k));
-  const maxLen = Math.max(0, ...groups.map((g) => g.length));
-  const photos = Array.from({ length: maxLen }, (_, i) =>
-    groups.flatMap((g) => (g[i] ? [g[i]] : []))
-  ).flat();
-  const gallery = toGalleryItems(photos, videosForCategories(service.portfolioSlugs)).slice(0, 18);
+  const gallery = toGalleryItems(servicePhotos(service.galleryKeys));
 
   const related = services.filter((s) => s.slug !== SLUG).slice(0, 3);
   const contactHref = `/${locale}/contatti`;
@@ -227,18 +219,16 @@ export default async function EcommerceLandingPage({
 
       {/* Gallery */}
       {gallery.length > 0 && (
-        <section id="lavori" className="mx-auto max-w-[1400px] px-5 py-20 md:px-8">
-          <h2 className="eyebrow">{L.galleryTitle}</h2>
-          <div className="mt-6">
-            <Gallery items={gallery} label={text.name} common={m.common} preview />
-          </div>
-          <Link
-            href={`/${locale}/portfolio?categoria=${service.portfolioSlugs[0]}`}
-            className="mt-6 inline-block border-b border-foreground/40 pb-0.5 text-[13px] font-medium tracking-[0.2em] uppercase hover:border-foreground"
-          >
-            {m.common.seeAllPortfolio}
-          </Link>
-        </section>
+        <Gallery
+          items={gallery}
+          label={text.name}
+          common={m.common}
+          carousel={{
+            heading: L.galleryTitle,
+            href: `/${locale}/portfolio?categoria=${service.portfolioSlugs[0]}`,
+            linkLabel: m.common.seeAllPortfolio,
+          }}
+        />
       )}
 
       {/* CTA intermedia (banner) */}

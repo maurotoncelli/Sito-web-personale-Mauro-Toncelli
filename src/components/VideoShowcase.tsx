@@ -10,33 +10,48 @@ import { trackEvent } from "./Analytics";
  * nello schermo (clip ~4s, <400KB), click → lightbox con video completo e
  * audio. Con prefers-reduced-motion si torna al poster statico.
  */
-function AutoPreview({ video, className }: { video: VideoItem; className: string }) {
+export function AutoPreview({ video, className, hero = false }: { video: VideoItem; className: string; hero?: boolean }) {
   const ref = useRef<HTMLVideoElement>(null);
 
   // Play solo quando visibile (risparmia batteria/banda su liste lunghe)
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) el.play().catch(() => {});
-        else el.pause();
-      },
-      { threshold: 0.35 }
-    );
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+    let visible = false;
+    const update = () => {
+      if (!visible || reduced.matches || document.hidden) {
+        el.pause();
+        return;
+      }
+      if (!el.hasAttribute("src")) el.src = video.preview;
+      if (!el.ended) el.play().catch(() => {});
+    };
+    const io = new IntersectionObserver(([entry]) => {
+      visible = entry.intersectionRatio >= 0.35;
+      update();
+    }, { threshold: 0.35 });
     io.observe(el);
-    return () => io.disconnect();
-  }, []);
+    reduced.addEventListener("change", update);
+    document.addEventListener("visibilitychange", update);
+    return () => {
+      io.disconnect();
+      el.pause();
+      reduced.removeEventListener("change", update);
+      document.removeEventListener("visibilitychange", update);
+    };
+  }, [video.preview]);
 
   return (
     <video
       ref={ref}
-      src={video.preview}
-      poster={video.poster}
+      poster={hero ? undefined : video.poster}
       muted
-      loop
+      loop={!hero}
       playsInline
-      preload="metadata"
+      preload="none"
+      onPlaying={hero ? (e) => { e.currentTarget.style.opacity = "1"; } : undefined}
+      onEnded={hero ? (e) => { e.currentTarget.style.opacity = "0"; } : undefined}
       className={className}
       aria-hidden
     />
@@ -46,32 +61,25 @@ export function VideoShowcase({
   videos,
   playLabel,
   closeLabel,
+  service = false,
 }: {
   videos: VideoItem[];
   playLabel: string;
   closeLabel: string;
+  service?: boolean;
 }) {
   const [open, setOpen] = useState<VideoItem | null>(null);
-  const [reduced, setReduced] = useState(false);
-
-  useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    setReduced(mq.matches);
-    const onChange = () => setReduced(mq.matches);
-    mq.addEventListener("change", onChange);
-    return () => mq.removeEventListener("change", onChange);
-  }, []);
+  const dialog = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
     if (!open) return;
-    function onKey(e: KeyboardEvent) {
-      if (e.key === "Escape") setOpen(null);
-    }
-    window.addEventListener("keydown", onKey);
+    const modal = dialog.current!;
+    modal.showModal();
+    const overflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     return () => {
-      window.removeEventListener("keydown", onKey);
-      document.body.style.overflow = "";
+      modal.close();
+      document.body.style.overflow = overflow;
     };
   }, [open]);
 
@@ -86,16 +94,16 @@ export function VideoShowcase({
         setOpen(video);
         trackEvent("video_play", { video: `${video.client} — ${video.title}` });
       }}
-      className="group block w-full text-left"
+      className="group block w-full cursor-pointer text-start"
       aria-label={`${playLabel}: ${video.client} — ${video.title}`}
     >
       <div className={`relative overflow-hidden ${video.vertical ? "aspect-[9/16]" : "aspect-video"}`}>
-        {reduced ? (
+        {service ? (
           <Image
             src={video.poster}
             alt={`${video.client} — ${video.title}`}
             fill
-            sizes="(max-width: 768px) 100vw, 33vw"
+            sizes={video.vertical ? "(max-width: 768px) 50vw, 35vw" : "(max-width: 768px) 100vw, 60vw"}
             className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
           />
         ) : (
@@ -118,17 +126,30 @@ export function VideoShowcase({
 
   return (
     <>
-      <div className="grid gap-6 sm:grid-cols-2">{horizontal.map(card)}</div>
-      {vertical.length > 0 && (
-        <div className="mt-6 grid grid-cols-2 gap-6 md:grid-cols-4">{vertical.map(card)}</div>
+      {service && horizontal.length > 0 && vertical.length > 0 ? (
+        <div className={`grid items-start gap-5 md:gap-8 ${
+          horizontal.length > 1 ? "md:grid-cols-[1fr_0.7fr]" : "md:grid-cols-[1.5fr_1fr]"
+        }`}>
+          <div className="grid gap-6">{horizontal.map(card)}</div>
+          <div className={vertical.length === 1 ? "mx-auto w-2/3 md:w-full" : "grid grid-cols-2 gap-4"}>
+            {vertical.map(card)}
+          </div>
+        </div>
+      ) : (
+        <>
+          <div className="grid gap-6 sm:grid-cols-2">{horizontal.map(card)}</div>
+          {vertical.length > 0 && (
+            <div className="mt-6 grid grid-cols-2 gap-6 md:grid-cols-4">{vertical.map(card)}</div>
+          )}
+        </>
       )}
 
       {open && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/95 p-4"
-          role="dialog"
-          aria-modal="true"
+        <dialog
+          ref={dialog}
+          className="fixed inset-0 h-dvh max-h-none w-full max-w-none items-center justify-center bg-black/95 p-4 open:flex backdrop:bg-transparent"
           aria-label={`${open.client} — ${open.title}`}
+          onCancel={() => setOpen(null)}
           onClick={() => setOpen(null)}
         >
           <video
@@ -144,11 +165,11 @@ export function VideoShowcase({
             type="button"
             onClick={() => setOpen(null)}
             aria-label={closeLabel}
-            className="absolute top-5 right-5 text-3xl text-white/70 hover:text-white"
+            className="absolute top-3 right-3 size-12 rounded-full bg-black/35 text-3xl text-white/85 hover:text-white"
           >
             ×
           </button>
-        </div>
+        </dialog>
       )}
     </>
   );

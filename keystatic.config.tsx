@@ -114,6 +114,12 @@ export default config({
               description:
                 "Visibile sotto la foto nel lightbox. Es. #sardegna  @modella  @assistant",
             }),
+            ordineServizio: fields.integer({
+              label: "Posizione nella galleria del servizio",
+              description:
+                "1, 2, 3… tra tutte le categorie del servizio. Lascia vuoto per non inserirla. Non cambia l’ordine del portfolio.",
+              validation: { min: 1 },
+            }),
           }),
           {
             label: "Foto (trascina per riordinare, la prima è la copertina)",

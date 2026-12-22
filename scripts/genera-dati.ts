@@ -48,6 +48,7 @@ async function generaMedia() {
         height,
         ...(f.titolo ? { title: f.titolo } : {}),
         ...(f.didascalia ? { caption: f.didascalia } : {}),
+        ...(f.ordineServizio ? { serviceOrder: f.ordineServizio } : {}),
       };
     });
   }

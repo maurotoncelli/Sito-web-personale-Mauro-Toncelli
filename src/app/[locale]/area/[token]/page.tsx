@@ -11,10 +11,14 @@ import { ReadMore } from "@/components/area/ReadMore";
 import { RatePay } from "@/components/area/RatePay";
 import { WebPathSection } from "@/components/area/WebPathSection";
 import { WeddingShowcasePage } from "@/components/area/WeddingShowcasePage";
+import { WeddingCover, WeddingStory, WeddingText } from "@/components/area/WeddingStory";
+import { WeddingMoodboard } from "@/components/area/WeddingMoodboard";
+import weddingStyles from "@/components/area/wedding.module.css";
 import { buttonPrimary, buttonSecondary, type AreaAuth } from "@/components/area/api";
 import { getMessages, isLocale } from "@/i18n";
 import { getAreaMessages, type AreaMessages } from "@/i18n/area";
 import { getAreaPrivacy } from "@/i18n/area/privacy";
+import { weddingCopy } from "@/i18n/area/wedding";
 import { getShowcaseMessages } from "@/i18n/showcase";
 import { isPreview, jobFromToken } from "@/lib/area/auth";
 import { addEvent, eventsForJob, recentEventCount } from "@/lib/area/db";
@@ -23,6 +27,7 @@ import { isShowcaseToken } from "@/lib/area/showcase";
 import { buildView, contractPdfDays, type DeliveryView, type RateState, type RateView } from "@/lib/area/state";
 import { fileUrl } from "@/lib/area/storage";
 import { stripeEnabled } from "@/lib/area/stripe";
+import { weddingView } from "@/lib/area/wedding";
 
 /**
  * Pagina personale di un lavoro. Si apre solo con il codice segreto del link.
@@ -136,6 +141,8 @@ export default async function AreaJobPage({ params, searchParams }: Props) {
   const common = getMessages(locale).common;
   const view = buildView(job.snapshot, await eventsForJob(job.jobCode));
   const s = view.snapshot;
+  const wedding = weddingView(view);
+  const moodboard = wedding && wedding.days >= 0 && s.contact.email;
   const auth: AreaAuth = { token, locale, preview: preview ? previewSignature : undefined };
   const cardEnabled = stripeEnabled() && !preview;
   const cash = (amount: number) => money(amount, s.currency, locale);
@@ -145,7 +152,7 @@ export default async function AreaJobPage({ params, searchParams }: Props) {
   const deliveries = await Promise.all(view.deliveries.map((d) => prepareDelivery(d)));
 
   const accepted = view.quote.accepted;
-  const hasQuote = Boolean(s.quote && s.quote.items.length > 0);
+  const hasQuote = Boolean(s.quote && s.quote.items.length > 0 && !wedding?.confirmed.length);
   const hasContract = Boolean(s.contract && view.contract.status !== "none");
   const contractBeforePay = hasContract && view.contract.status === "open";
   // Contratto firmato dalla pagina con le sue rate: è già un lavoro, anche se
@@ -157,6 +164,9 @@ export default async function AreaJobPage({ params, searchParams }: Props) {
     view.quote.status === "expired" ||
     (s.kind === "quote" && !accepted && !signedPending && hasQuote);
   const sections = [
+    wedding?.info.plan.length && "programma",
+    wedding && "servizio",
+    moodboard && "idee",
     quoteFirst && hasQuote && "preventivo",
     contractBeforePay && "contratto",
     view.rates.length > 0 && "pagamenti",
@@ -166,20 +176,21 @@ export default async function AreaJobPage({ params, searchParams }: Props) {
     !quoteFirst && hasQuote && "preventivo",
     s.documents.length > 0 && "documenti",
     s.updates.length > 0 && "aggiornamenti",
-    s.info && "info",
+    !wedding && s.info && "info",
     "contatti",
   ].filter(Boolean) as string[];
   const number = (id: string) => sections.indexOf(id) + 1;
 
   const when = [
     longDate(s.dates.start, locale),
-    [s.dates.startTime, s.dates.endTime].filter(Boolean).join("–"),
+    [s.dates.startTime, s.dates.endTime].filter(Boolean).join("–") +
+      (wedding?.provisional && s.dates.startTime ? ` (${weddingCopy[locale].provisional})` : ""),
   ]
     .filter(Boolean)
     .join(" · ");
   const where = [s.place.address, s.place.city].filter(Boolean).join(", ");
   const facts = [
-    { label: t.facts.client, value: s.client.name },
+    { label: t.facts.client, value: wedding?.names.includes("&") ? wedding.names : s.client.name },
     { label: t.facts.when, value: when },
     { label: t.facts.where, value: where },
     { label: t.facts.delivery, value: longDate(s.dates.delivery, locale) },
@@ -187,7 +198,7 @@ export default async function AreaJobPage({ params, searchParams }: Props) {
     {
       label: t.facts.total,
       // Appena accettato vale il totale accettato, anche se FlowDesk non l'ha ancora registrato.
-      value: quoteFirst
+      value: quoteFirst || wedding
         ? ""
         : view.quote.accepted?.pending
           ? cash(view.quote.accepted.total)
@@ -387,8 +398,13 @@ export default async function AreaJobPage({ params, searchParams }: Props) {
   );
 
   return (
-    <div className="mx-auto max-w-[1400px] px-5 py-16 md:px-8 md:py-24">
-      {preview && (
+    <>
+    {wedding && preview && (
+      <p className="bg-surface px-5 py-2 text-center text-sm">{t.previewBanner}</p>
+    )}
+    {wedding && <WeddingCover wedding={wedding} s={s} locale={locale} t={t} sections={sections} />}
+    <div className={wedding ? weddingStyles.story : "mx-auto max-w-[1400px] px-5 py-16 md:px-8 md:py-24"}>
+      {!wedding && preview && (
         <p className="mb-8 border border-amber-600/40 bg-amber-500/10 px-4 py-3 text-sm">
           {t.previewBanner}
         </p>
@@ -399,20 +415,20 @@ export default async function AreaJobPage({ params, searchParams }: Props) {
         </p>
       )}
 
-      <header className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:gap-16">
+      <header className={wedding && view.next.kind === "none" ? "" : "grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:gap-16"}>
         <div>
-          <p className="eyebrow">
+          {!wedding && <p className="eyebrow">
             {t.eyebrow}
             {s.kind === "quote" && ` · ${accepted ? t.quote.acceptedTitle : t.quoteTag}`}
-          </p>
-          <h1 className="mt-2 text-3xl md:text-5xl">{s.title}</h1>
-          <p className="mt-4 text-sm text-muted">
+          </p>}
+          {!wedding && <h1 className="mt-2 text-3xl md:text-5xl">{s.title}</h1>}
+          {!wedding && <p className="mt-4 text-sm text-muted">
             {t.code}{" "}
             <span className="font-medium text-foreground" dir="ltr">
               {s.jobCode}
             </span>
-          </p>
-          <dl className="mt-8 grid max-w-2xl gap-x-10 gap-y-5 sm:grid-cols-2">
+          </p>}
+          <dl className={wedding && view.next.kind === "none" ? "grid gap-x-10 gap-y-5 sm:grid-cols-2 lg:grid-flow-col lg:auto-cols-fr" : "mt-8 grid max-w-2xl gap-x-10 gap-y-5 sm:grid-cols-2"}>
             {facts.map((f) => (
               <div key={f.label}>
                 <dt className="text-[11px] font-medium tracking-[0.15em] uppercase text-muted">
@@ -424,7 +440,7 @@ export default async function AreaJobPage({ params, searchParams }: Props) {
           </dl>
         </div>
 
-        <NextBox view={view} t={t} locale={locale} cash={cash} rateName={rateName} />
+        {(!wedding || view.next.kind !== "none") && <NextBox view={view} t={t} locale={locale} cash={cash} rateName={rateName} />}
       </header>
 
       {/* Con percorso siti web le tappe verdi stanno in WebPathSection. */}
@@ -471,6 +487,13 @@ export default async function AreaJobPage({ params, searchParams }: Props) {
           currency={s.currency}
           auth={auth}
         />
+      )}
+
+      {wedding && <WeddingStory wedding={wedding} s={s} locale={locale} t={t} />}
+      {moodboard && (
+        <Section id="idee" number={number("idee")} title={weddingCopy[locale].ideas}>
+          <WeddingMoodboard locale={locale} email={moodboard} subject={s.title} imageLabel={common.openImage} />
+        </Section>
       )}
 
       {quoteFirst && quoteSection}
@@ -555,6 +578,14 @@ export default async function AreaJobPage({ params, searchParams }: Props) {
               <dd className="text-xl font-bold">{cash(view.totalDue)}</dd>
             </div>
           </dl>
+          {wedding && wedding.difference > 0 && (
+            <p className="mt-4 text-muted">{fill(weddingCopy[locale].difference, { amount: cash(wedding.difference) })}</p>
+          )}
+          {wedding && wedding.info.payment.length > 0 && (
+            <div className="mt-6">
+              <WeddingText chapters={wedding.info.payment.map((c) => ({ ...c, title: "" }))} />
+            </div>
+          )}
         </Section>
       )}
 
@@ -775,13 +806,14 @@ export default async function AreaJobPage({ params, searchParams }: Props) {
         </Section>
       )}
 
-      {s.info && (
+      {!wedding && s.info && (
         <Section id="info" number={number("info")} title={t.info.title}>
           <p className="max-w-3xl whitespace-pre-line">{s.info}</p>
         </Section>
       )}
 
       <Section id="contatti" number={number("contatti")} title={t.contact.title}>
+        {wedding && <p className="mb-3 text-sm text-muted">{t.code} <bdi>{s.jobCode}</bdi></p>}
         <p className="max-w-3xl text-muted">{t.contact.intro}</p>
         <p className="mt-4 text-lg font-medium">{s.contact.name}</p>
         <div className="mt-5 flex flex-wrap items-center gap-x-8 gap-y-4">
@@ -814,6 +846,7 @@ export default async function AreaJobPage({ params, searchParams }: Props) {
         </p>
       </Section>
     </div>
+    </>
   );
 }
 

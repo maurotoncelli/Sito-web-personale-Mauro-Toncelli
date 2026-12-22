@@ -1,20 +1,28 @@
 gruppo: corporate
 foto:
   - immagine: /images/portfolio/corporate/Coppia-in-cucina-copia-low-res-srgb.jpg
+    ordineServizio: 8
     titolo: ""
   - immagine: /images/portfolio/corporate/Corporate-photography0-copia.jpg
+    ordineServizio: 5
     titolo: ""
   - immagine: /images/portfolio/corporate/Corporate-photography1-copia.jpg
+    ordineServizio: 3
     titolo: ""
   - immagine: /images/portfolio/corporate/Corporate-photography10-copia.jpg
     titolo: ""
   - immagine: /images/portfolio/corporate/Corporate-photography12-copia.jpg
+    ordineServizio: 7
     titolo: ""
   - immagine: /images/portfolio/corporate/Corporate-photography3-copia.jpg
+    ordineServizio: 2
     titolo: ""
   - immagine: /images/portfolio/corporate/Corporate-photography4-copia.jpg
+    ordineServizio: 6
     titolo: ""
   - immagine: /images/portfolio/corporate/Corporate-photography6-copia.jpg
+    ordineServizio: 4
     titolo: ""
   - immagine: /images/portfolio/corporate/Corporate-photography9-copia.jpg
+    ordineServizio: 1
     titolo: ""

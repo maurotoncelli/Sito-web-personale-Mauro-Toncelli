@@ -3,10 +3,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { services, serviceBySlug } from "@/data/services";
-import { mediaGroup } from "@/data/portfolio";
+import { mediaGroup, servicePhotos } from "@/data/portfolio";
 import { videosForCategories } from "@/data/videos";
 import { toGalleryItems } from "@/data/gallery-items";
 import { Gallery } from "@/components/Gallery";
+import { AutoPreview, VideoShowcase } from "@/components/VideoShowcase";
 import { CtaSection } from "@/components/CtaSection";
 import { site } from "@/data/site";
 import { getMessages } from "@/i18n";
@@ -48,26 +49,17 @@ export default async function ServicePage({
   const text = m.services.items[slug as keyof typeof m.services.items];
   const d = m.services.detail;
 
-  // Interleave dei gruppi (round-robin): con più galleryKeys l'anteprima
-  // mostra un mix di tutti i gruppi, non solo il primo.
-  const groups = service.galleryKeys.map((k) => mediaGroup(k));
-  const maxLen = Math.max(0, ...groups.map((g) => g.length));
-  const photos = Array.from({ length: maxLen }, (_, i) =>
-    groups.flatMap((g) => (g[i] ? [g[i]] : []))
-  ).flat();
-  // Gallery mista foto+video (blueprint §5) — anteprima compatta (max 12
-  // elementi, griglia uniforme) per non spezzare la lettura della pagina:
-  // il resto si vede nel portfolio filtrato.
-  const gallery = toGalleryItems(photos, videosForCategories(service.portfolioSlugs)).slice(0, 12);
-  // Hero: la cover esplicita (se definita) vince sulla prima foto della gallery
-  const hero = service.cover ? { src: service.cover } : photos[0];
+  const photos = servicePhotos(service.galleryKeys);
+  const films = videosForCategories(service.portfolioSlugs);
+  const filmTitle = "filmTitle" in text && films.length ? text.filmTitle : null;
+  const preview = filmTitle ? films.find((film) => !film.vertical) : null;
+  // Nel portfolio i film aprono la griglia; qui la prima slide è sempre una foto.
+  const gallery = toGalleryItems(photos).concat(filmTitle ? [] : toGalleryItems([], films));
+  const hero = service.cover ?? mediaGroup(service.galleryKeys[0])[0]?.src ?? preview?.poster;
   const related = services.filter((s) => s.slug !== service.slug).slice(0, 3);
 
   const tierIncludes =
     "tiers" in text ? (text as { tiers: Record<string, string[]> }).tiers : undefined;
-  // Listino localizzato per mercato (es. maternità: EUR/CHF con ordine per lingua)
-  const tierPrices =
-    "tierPrices" in text ? (text as { tierPrices: Record<string, string> }).tierPrices : undefined;
   const faq = "faq" in text ? (text as { faq: { q: string; a: string }[] }).faq : undefined;
 
   const jsonLd = serviceJsonLd({
@@ -75,7 +67,7 @@ export default async function ServicePage({
     description: text.description,
     url: `${site.url}/${locale}/servizi/${slug}`,
     serviceType: text.name,
-    areaServed: ["Europa", "Italia", "Svizzera", "Toscana"],
+    areaServed: service.pricing.type === "tiers" ? ["Italia", "Toscana"] : ["Europa", "Italia", "Svizzera", "Toscana"],
     pricing: service.pricing,
     fromPrefix: m.services.fromPrefix,
     onQuoteLabel: m.common.onQuote,
@@ -106,14 +98,21 @@ export default async function ServicePage({
         {hero && (
           <div className="relative h-[50vh] min-h-[320px] w-full overflow-hidden bg-black">
             <Image
-              src={hero.src}
+              src={hero}
               alt={text.name}
               fill
               priority
               sizes="100vw"
-              className="object-cover opacity-80"
+              className="object-cover"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
+            {preview && (
+              <AutoPreview
+                video={preview}
+                hero
+                className="absolute inset-0 size-full object-cover opacity-0 transition-opacity duration-700 motion-reduce:hidden"
+              />
+            )}
+            <div className="absolute inset-0 bg-gradient-to-t from-black/85 to-black/15" />
           </div>
         )}
         <div
@@ -126,8 +125,26 @@ export default async function ServicePage({
           <p className={`eyebrow ${hero ? "!text-white/70" : ""}`}>{m.services.eyebrow}</p>
           <h1 className="mt-1 text-3xl md:text-5xl">{text.name}</h1>
           <p className={`mt-2 text-lg ${hero ? "text-white/85" : "text-muted"}`}>{text.claim}</p>
+          {filmTitle && (
+            <a href="#film" className="mt-5 inline-flex items-center gap-3 border-b border-white/60 pb-1 text-sm tracking-widest uppercase hover:border-white">
+              {filmTitle} <span aria-hidden>↓</span>
+            </a>
+          )}
         </div>
       </section>
+
+      {gallery.length > 0 && (
+        <Gallery
+          items={gallery}
+          label={text.name}
+          common={m.common}
+          carousel={{
+            heading: d.fromPortfolio,
+            href: `/${locale}/portfolio?categoria=${service.portfolioSlugs[0]}`,
+            linkLabel: m.common.seeAllPortfolio,
+          }}
+        />
+      )}
 
       <div className="mx-auto max-w-[1400px] px-5 py-14 md:px-8">
         {/* Descrizione + deliverable */}
@@ -149,28 +166,29 @@ export default async function ServicePage({
           </div>
         </div>
 
+        {filmTitle && (
+          <section id="film" className="mt-14 scroll-mt-24 border-t border-border pt-12">
+            <h2 className="mb-8 text-3xl md:text-5xl">{filmTitle}</h2>
+            <VideoShowcase videos={films} playLabel={m.common.playVideo} closeLabel={m.common.close} service />
+          </section>
+        )}
+
         {/* Prezzi */}
         <div className="mt-16">
           <h2 className="eyebrow">{d.investment}</h2>
           {service.pricing.type === "tiers" ? (
-            <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {service.pricing.tiers.map((tier) => {
-                // "€300 · CHF 400" → prezzo del mercato principale grande,
-                // l'altro mercato piccolo e grigio (meno confusione)
-                const [mainPrice, altPrice] = (tierPrices?.[tier.id] ?? tier.price).split(" · ");
-                return (
+            <div className={`mt-6 grid gap-4 sm:grid-cols-2 ${service.pricing.tiers.length === 3 ? "lg:grid-cols-3" : "lg:grid-cols-4"}`}>
+              {service.pricing.tiers.map((tier) => (
                 <div key={tier.id} className="border border-border p-6">
                   <h3 className="text-sm tracking-[0.15em]">{tier.name}</h3>
-                  <p className="mt-2 text-2xl font-light">{mainPrice}</p>
-                  {altPrice && <p className="mt-0.5 text-sm text-muted">{altPrice}</p>}
+                  <p className="mt-2 text-2xl font-light">{tier.price}</p>
                   <ul className="mt-4 space-y-2 text-sm text-muted">
                     {(tierIncludes?.[tier.id] ?? []).map((inc) => (
                       <li key={inc}>{inc}</li>
                     ))}
                   </ul>
                 </div>
-                );
-              })}
+              ))}
             </div>
           ) : (
             <p className="mt-4 text-2xl font-light">
@@ -188,24 +206,6 @@ export default async function ServicePage({
             {service.pricing.type === "tiers" ? m.common.vatIncluded : m.common.plusVat}
           </p>
         </div>
-
-        {/* Gallery mista — solo se c'è lavoro vero (blueprint §5) */}
-        {gallery.length > 0 && (
-          <div className="mt-16">
-            <h2 className="eyebrow">{d.fromPortfolio}</h2>
-            <div className="mt-6">
-              <Gallery items={gallery} label={text.name} common={m.common} preview />
-            </div>
-            {service.portfolioSlugs.length > 0 && (
-              <Link
-                href={`/${locale}/portfolio?categoria=${service.portfolioSlugs[0]}`}
-                className="mt-6 inline-block border-b border-foreground/40 pb-0.5 text-[13px] font-medium tracking-[0.2em] uppercase hover:border-foreground"
-              >
-                {m.common.seeAllPortfolio}
-              </Link>
-            )}
-          </div>
-        )}
 
         {/* Come lavoro */}
         <div className="mt-16">

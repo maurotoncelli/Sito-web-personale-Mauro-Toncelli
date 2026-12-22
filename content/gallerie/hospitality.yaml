@@ -6,13 +6,10 @@ foto:
     titolo: ""
   - immagine: /images/portfolio/hospitality/Bernardini-LightroomClassic-export-140-yes.jpg
     titolo: ""
-  - immagine: /images/portfolio/hospitality/Bernardini-LightroomClassic-export-16.jpg
-    titolo: ""
   - immagine: /images/portfolio/hospitality/Bernardini-LightroomClassic-export-169-yes-diritta-copia.jpg
     titolo: ""
   - immagine: /images/portfolio/hospitality/Bernardini-LightroomClassic-export-172-yes-copia.jpg
-    titolo: ""
-  - immagine: /images/portfolio/hospitality/Bernardini-LightroomClassic-export-24-CHOICE.jpg
+    ordineServizio: 14
     titolo: ""
   - immagine: /images/portfolio/hospitality/Bernardini-LightroomClassic-export-38-CHOICE.jpg
     titolo: ""
@@ -29,6 +26,7 @@ foto:
   - immagine: /images/portfolio/hospitality/Bernardini-LightroomClassic-export-86.jpg
     titolo: ""
   - immagine: /images/portfolio/hospitality/Villa-Peccioli-DT-17.jpg
+    ordineServizio: 8
     titolo: ""
   - immagine: /images/portfolio/hospitality/Villa-Peccioli-DT-23-jpg-s.jpg
     titolo: ""

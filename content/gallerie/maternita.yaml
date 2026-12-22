@@ -3,22 +3,30 @@ foto:
   - immagine: /images/portfolio/maternita/DSC0045-copia-1.jpg
     titolo: ""
   - immagine: /images/portfolio/maternita/DSC0221-copia-scaled.jpg
+    ordineServizio: 3
     titolo: ""
   - immagine: /images/portfolio/maternita/DSC0606Senza-Barre-copia.jpg
     titolo: ""
   - immagine: /images/portfolio/maternita/DSC0641Senza-Barre-copia.jpg
+    ordineServizio: 2
     titolo: ""
   - immagine: /images/portfolio/maternita/1221-copia.jpg
+    ordineServizio: 6
     titolo: ""
   - immagine: /images/portfolio/maternita/1498-copia.jpg
+    ordineServizio: 4
     titolo: ""
   - immagine: /images/portfolio/maternita/1518-copia.jpg
+    ordineServizio: 5
     titolo: ""
   - immagine: /images/portfolio/maternita/1535-copia.jpg
     titolo: ""
   - immagine: /images/portfolio/maternita/1566-copia.jpg
+    ordineServizio: 7
     titolo: ""
   - immagine: /images/portfolio/maternita/1749-copia.jpg
+    ordineServizio: 1
     titolo: ""
   - immagine: /images/portfolio/maternita/1793-copia.jpg
+    ordineServizio: 8
     titolo: ""

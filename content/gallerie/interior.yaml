@@ -39,20 +39,18 @@ foto:
   - immagine: /images/portfolio/interior/DSC5157.jpg
     titolo: ""
   - immagine: /images/portfolio/interior/DSC3602-HDR-copia.jpg
+    ordineServizio: 5
     titolo: ""
   - immagine: /images/portfolio/interior/DSC3687-copia.jpg
     titolo: ""
   - immagine: /images/portfolio/interior/DSC3718-Recuperato-copia.jpg
-    titolo: ""
-  - immagine: /images/portfolio/interior/DSC3719-copia.jpg
     titolo: ""
   - immagine: /images/portfolio/interior/DSC3730-copia.jpg
     titolo: ""
   - immagine: /images/portfolio/interior/2025.10.13-WashingtonBuilding-Prova-059-copia.jpg
     titolo: ""
   - immagine: /images/portfolio/interior/2025.10.13-WashingtonBuilding-Prova-064-copia.jpg
-    titolo: ""
-  - immagine: /images/portfolio/interior/2025.10.13-WashingtonBuilding-Prova-070-copia.jpg
+    ordineServizio: 10
     titolo: ""
   - immagine: /images/portfolio/interior/2025.10.13-WashingtonBuilding-Prova-102-copia.jpg
     titolo: ""

@@ -9,6 +9,7 @@ foto:
   - immagine: /images/portfolio/e-commerce/ecommerce-blazer-stampa-geometrica-retro.jpg
     titolo: "Blazer stampa geometrica, retro - Akris"
   - immagine: /images/portfolio/e-commerce/ecommerce-blazer-dettaglio-manica.jpg
+    ordineServizio: 2
     titolo: "Blazer, dettaglio manica - Akris"
   - immagine: /images/portfolio/e-commerce/ecommerce-abito-velluto-floreale.jpg
     titolo: "Abito in velluto floreale - Akris"
@@ -19,6 +20,7 @@ foto:
   - immagine: /images/portfolio/e-commerce/ecommerce-pantaloni-stampa-geometrica.jpg
     titolo: "Pantaloni stampa geometrica - Akris"
   - immagine: /images/portfolio/e-commerce/ecommerce-borsa-akris-intreccio.jpg
+    ordineServizio: 3
     titolo: "Borsa Ai in intreccio - Akris"
   - immagine: /images/portfolio/e-commerce/ecommerce-cintura-pelle.jpg
     titolo: "Cintura in pelle - Akris"
@@ -27,6 +29,7 @@ foto:
   - immagine: /images/portfolio/e-commerce/ecommerce-sneakers-argento.jpg
     titolo: "Sneakers Chain Reaction - Versace"
   - immagine: /images/portfolio/e-commerce/815834-2048x.jpg-copia-copia-scaled-e1729706764474.jpg
+    ordineServizio: 1
     titolo: ""
   - immagine: /images/portfolio/e-commerce/Ecommerce-Accessories10.jpg
     titolo: ""
@@ -39,10 +42,12 @@ foto:
   - immagine: /images/portfolio/e-commerce/Ecommerce-Accessories25.jpg
     titolo: ""
   - immagine: /images/portfolio/e-commerce/Ecommerce-Shoes20b.jpg
+    ordineServizio: 5
     titolo: ""
   - immagine: /images/portfolio/e-commerce/Ecommerce-Shoes27c.jpg
     titolo: ""
   - immagine: /images/portfolio/e-commerce/Ecommerce-Shoes3b.jpg
+    ordineServizio: 6
     titolo: ""
   - immagine: /images/portfolio/e-commerce/Ecommerce-Shoes4d.jpg
     titolo: ""
@@ -65,6 +70,7 @@ foto:
   - immagine: /images/portfolio/e-commerce/796778-2048x.jpg-copia.jpg
     titolo: ""
   - immagine: /images/portfolio/e-commerce/799171-2048x.jpg-copia.jpg
+    ordineServizio: 4
     titolo: ""
   - immagine: /images/portfolio/e-commerce/799172-2048x.jpg-copia.jpg
     titolo: ""
@@ -103,6 +109,7 @@ foto:
   - immagine: /images/portfolio/e-commerce/839491-13959e5a-7e76-4b23-97c3-6b718a77253e-2048x.jpg-copia.jpg
     titolo: ""
   - immagine: /images/portfolio/e-commerce/GeppettoChiaro-Front-copia.jpg
+    ordineServizio: 11
     titolo: ""
   - immagine: /images/portfolio/e-commerce/GeppettoChiaro11-copia.jpg
     titolo: ""
@@ -111,6 +118,7 @@ foto:
   - immagine: /images/portfolio/e-commerce/GeppettoChiaro3-copia.jpg
     titolo: ""
   - immagine: /images/portfolio/e-commerce/GeppettoChiaro6-copia.jpg
+    ordineServizio: 12
     titolo: ""
   - immagine: /images/portfolio/e-commerce/GeppettoScuro1-copia.jpg
     titolo: ""

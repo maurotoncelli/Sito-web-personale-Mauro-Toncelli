@@ -37,6 +37,7 @@ foto:
   - immagine: /images/portfolio/real-estate/DJI-0194-copia.jpg
     titolo: ""
   - immagine: /images/portfolio/real-estate/APP-ID-03-00005.jpg
+    ordineServizio: 11
     titolo: ""
   - immagine: /images/portfolio/real-estate/APP-ID-05-00003-copia.jpg
     titolo: ""
@@ -49,28 +50,33 @@ foto:
   - immagine: /images/portfolio/real-estate/APP-ID-09-00002.jpg
     titolo: ""
   - immagine: /images/portfolio/real-estate/APP-ID-09-00003.jpg
+    ordineServizio: 12
     titolo: ""
   - immagine: /images/portfolio/real-estate/APP-ID-09-00004.jpg
     titolo: ""
   - immagine: /images/portfolio/real-estate/Villa-ID-02-00000.jpg
     titolo: ""
   - immagine: /images/portfolio/real-estate/Villa-ID-02-00001.jpg
+    ordineServizio: 7
     titolo: ""
   - immagine: /images/portfolio/real-estate/Villa-ID-02-00003.jpg
     titolo: ""
   - immagine: /images/portfolio/real-estate/Villa-ID-02-00006.jpg
+    ordineServizio: 15
     titolo: ""
   - immagine: /images/portfolio/real-estate/Villa-ID-6-00002.jpg
     titolo: ""
   - immagine: /images/portfolio/real-estate/Villa-ID-6-00003.jpg
     titolo: ""
   - immagine: /images/portfolio/real-estate/Villa-ID-6-00004.jpg
+    ordineServizio: 13
     titolo: ""
   - immagine: /images/portfolio/real-estate/Villa-ID-6-00006.jpg
     titolo: ""
   - immagine: /images/portfolio/real-estate/Villa-ID-6-00007.jpg
     titolo: ""
   - immagine: /images/portfolio/real-estate/Villa-ID-6-00009.jpg
+    ordineServizio: 6
     titolo: ""
   - immagine: /images/portfolio/real-estate/Villa-ID-6-00010.jpg
     titolo: ""

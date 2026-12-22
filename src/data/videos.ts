@@ -8,6 +8,8 @@ export type VideoItem = {
   poster: string;
   /** clip breve muta per l'autoplay in griglia */
   preview: string;
+  /** In apertura del servizio evita sigle e cartelli che si sovrappongono al titolo. */
+  servicePreview?: { preview: string; poster: string };
   title: string;
   client: string;
   /** true = 9:16 verticale */
@@ -39,6 +41,10 @@ export const videos: VideoItem[] = [
     src: "/videos/oniverse-kickoff.mp4",
     preview: "/videos/previews/oniverse-kickoff.mp4",
     poster: "/videos/oniverse-kickoff-poster.jpg",
+    servicePreview: {
+      preview: "/videos/previews/kickoff-eventi.mp4",
+      poster: "/videos/kickoff-eventi-poster.jpg",
+    },
     title: "Kickoff meeting",
     client: "Oniverse",
     vertical: false,
@@ -98,5 +104,6 @@ export function videosForCategory(slug: string) {
 }
 
 export function videosForCategories(slugs: string[]) {
-  return videos.filter((v) => slugs.includes(v.categoria));
+  return videos.filter((v) => slugs.includes(v.categoria))
+    .map((v) => v.servicePreview ? { ...v, ...v.servicePreview } : v);
 }

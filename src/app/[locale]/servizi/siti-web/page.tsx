@@ -1,11 +1,8 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { site } from "@/data/site";
 import {
   webCareIds,
   webCarePrices,
-  webExampleIds,
-  webExamples,
   webOfferIds,
   webOfferPrices,
   webPath,
@@ -86,45 +83,14 @@ export default async function SitiWebPage({
         </div>
 
         <h2 className="eyebrow mt-16">{w.includesTitle}</h2>
-        <ul className="mt-4 max-w-3xl space-y-3">
-          {w.includes.map((line) => (
-            <li key={line} className="flex gap-3 border-b border-border pb-3">
-              <span aria-hidden className="text-muted">—</span>
-              {line}
+        <ul className="mt-6 grid gap-x-10 gap-y-8 md:grid-cols-2">
+          {w.includes.map((item) => (
+            <li key={item.title} className="border-t border-border pt-4">
+              <h3 className="text-base tracking-[0.05em]">{item.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted">{item.text}</p>
             </li>
           ))}
         </ul>
-
-        <h2 className="eyebrow mt-16">{w.examplesTitle}</h2>
-        <div className="mt-4 grid gap-8 md:grid-cols-3">
-          {webExampleIds.map((id) => {
-            const example = webExamples[id];
-            return (
-              <a
-                key={id}
-                href={example.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group block"
-              >
-                <div className="relative aspect-[16/10] overflow-hidden border border-border bg-surface">
-                  <Image
-                    src={example.image}
-                    alt={`${example.name} — ${example.domain}`}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 33vw"
-                    className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
-                  />
-                </div>
-                <h3 className="mt-4 text-lg tracking-[0.05em]">{example.name}</h3>
-                <p className="mt-1 text-sm text-muted">{w.examples[id]}</p>
-                <p className="mt-3 text-xs font-medium tracking-[0.2em] text-muted uppercase group-hover:text-foreground">
-                  <span dir="ltr">{example.domain}</span> · {w.visit} →
-                </p>
-              </a>
-            );
-          })}
-        </div>
 
         <h2 className="eyebrow mt-16">{w.careTitle}</h2>
         <p className="mt-4 max-w-2xl text-muted">{w.careIntro}</p>

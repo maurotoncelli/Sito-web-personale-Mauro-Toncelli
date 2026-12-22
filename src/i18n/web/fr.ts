@@ -40,21 +40,35 @@ export const fr: WebMessages = {
 
   includesTitle: "Dans chaque site",
   includes: [
-    "Design sur mesure, rapide et agréable sur téléphone",
-    "Un panneau simple pour mettre à jour vous-même textes et images",
-    "Plusieurs langues, référencement naturel (SEO) et statistiques de visites",
-    "Bandeau cookies conforme et textes légaux",
-    "Paiement en trois fois : 40 % à la signature, 30 % à la validation du design, 30 % à la livraison",
+    {
+      title: "Rapidité",
+      text: "Le site s'ouvre tout de suite, même sur téléphone. Qui arrive voit vos images, pas une page encore en chargement.",
+    },
+    {
+      title: "Gestion",
+      text: "Vous changez textes et photos vous-même, depuis le panneau. Pour une nouvelle ligne, pas besoin de m'appeler.",
+    },
+    {
+      title: "Langues",
+      text: "Chaque langue a ses propres textes, pas une traduction posée par-dessus. De droite à gauche aussi, quand il le faut.",
+    },
+    {
+      title: "SEO",
+      text: "Google trouve qui vous êtes, ce que vous faites et où vous travaillez. Titres, descriptions et plan du site sont déjà en place.",
+    },
+    {
+      title: "GEO",
+      text: "Les recherches avec intelligence artificielle lisent le site et peuvent vous citer : activité, lieu et services, en phrases claires.",
+    },
+    {
+      title: "Images et textes",
+      text: "Je fais moi-même les photographies, la vidéo et les textes, dans le même travail. Ce ne sont pas des images de banque.",
+    },
+    {
+      title: "En règle",
+      text: "Le bandeau cookies et les textes légaux sont déjà sur le site, dans la langue de qui l'ouvre.",
+    },
   ],
-
-  examplesTitle: "Sites en ligne",
-  examples: {
-    aion: "E-commerce d'huile d'olive extra vierge : boutique en ligne, bouteilles photographiées en studio et film de l'oliveraie.",
-    novi: "Site d'un chirurgien orthopédiste, en deux langues, avec des photographies prises au bloc opératoire.",
-    novaterra:
-      "Site d'une entreprise de terrassement, en deux langues, avec portrait, engins au travail et prises de vue par drone.",
-  },
-  visit: "Ouvrir le site",
 
   careTitle: "Après la mise en ligne",
   careIntro:

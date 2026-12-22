@@ -1,6 +1,7 @@
 gruppo: prodotto
 foto:
   - immagine: /images/portfolio/prodotto/Bocelli1831-2024Bottles-Blackbackground1.jpg
+    ordineServizio: 7
     titolo: ""
   - immagine: /images/portfolio/prodotto/Bocelli1831-2024Bottles-Blackbackground2.jpg
     titolo: ""
@@ -13,6 +14,7 @@ foto:
   - immagine: /images/portfolio/prodotto/Bocelli1831-2024Bottles-Blackbackground7.jpg
     titolo: ""
   - immagine: /images/portfolio/prodotto/Bocelli1831-2024Bottles-Blackbackground8.jpg
+    ordineServizio: 8
     titolo: ""
   - immagine: /images/portfolio/prodotto/Bocelli1831-2024Bottles-Blackbackground9.jpg
     titolo: ""
@@ -23,12 +25,14 @@ foto:
   - immagine: /images/portfolio/prodotto/DSC7600.jpg
     titolo: ""
   - immagine: /images/portfolio/prodotto/DSC7601-copia.jpg
+    ordineServizio: 9
     titolo: ""
   - immagine: /images/portfolio/prodotto/DSC7610-copia.jpg
     titolo: ""
   - immagine: /images/portfolio/prodotto/DSC7618-copia.jpg
     titolo: ""
   - immagine: /images/portfolio/prodotto/DSC8032-copia.jpg
+    ordineServizio: 10
     titolo: ""
   - immagine: /images/portfolio/prodotto/Light-painting00001.jpg
     titolo: ""

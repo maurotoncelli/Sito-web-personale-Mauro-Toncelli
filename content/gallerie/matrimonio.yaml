@@ -1,6 +1,7 @@
 gruppo: matrimonio
 foto:
   - immagine: /images/portfolio/matrimonio/M.C.-Weddings-Castelfalfi-Maurotoncelli0.jpg
+    ordineServizio: 3
     titolo: ""
   - immagine: /images/portfolio/matrimonio/M.C.-Weddings-Castelfalfi-Maurotoncelli1.jpg
     titolo: ""
@@ -9,6 +10,7 @@ foto:
   - immagine: /images/portfolio/matrimonio/M.C.-Weddings-Castelfalfi-Maurotoncelli11.jpg
     titolo: ""
   - immagine: /images/portfolio/matrimonio/M.C.-Weddings-Castelfalfi-Maurotoncelli12.jpg
+    ordineServizio: 10
     titolo: ""
   - immagine: /images/portfolio/matrimonio/M.C.-Weddings-Castelfalfi-Maurotoncelli14.jpg
     titolo: ""
@@ -27,6 +29,7 @@ foto:
   - immagine: /images/portfolio/matrimonio/M.C.-Weddings-Castelfalfi-Maurotoncelli21.jpg
     titolo: ""
   - immagine: /images/portfolio/matrimonio/M.C.-Weddings-Castelfalfi-Maurotoncelli23.jpg
+    ordineServizio: 9
     titolo: ""
   - immagine: /images/portfolio/matrimonio/M.C.-Weddings-Castelfalfi-Maurotoncelli25.jpg
     titolo: ""
@@ -35,6 +38,7 @@ foto:
   - immagine: /images/portfolio/matrimonio/M.C.-Weddings-Castelfalfi-Maurotoncelli27.jpg
     titolo: ""
   - immagine: /images/portfolio/matrimonio/M.C.-Weddings-Castelfalfi-Maurotoncelli28.jpg
+    ordineServizio: 8
     titolo: ""
   - immagine: /images/portfolio/matrimonio/M.C.-Weddings-Castelfalfi-Maurotoncelli29.jpg
     titolo: ""
@@ -47,14 +51,17 @@ foto:
   - immagine: /images/portfolio/matrimonio/M.C.-Weddings-Castelfalfi-Maurotoncelli32.jpg
     titolo: ""
   - immagine: /images/portfolio/matrimonio/M.C.-Weddings-Castelfalfi-Maurotoncelli33.jpg
+    ordineServizio: 6
     titolo: ""
   - immagine: /images/portfolio/matrimonio/M.C.-Weddings-Castelfalfi-Maurotoncelli34.jpg
     titolo: ""
   - immagine: /images/portfolio/matrimonio/M.C.-Weddings-Castelfalfi-Maurotoncelli35.jpg
     titolo: ""
   - immagine: /images/portfolio/matrimonio/M.C.-Weddings-Castelfalfi-Maurotoncelli36.jpg
+    ordineServizio: 7
     titolo: ""
   - immagine: /images/portfolio/matrimonio/M.C.-Weddings-Castelfalfi-Maurotoncelli37.jpg
+    ordineServizio: 5
     titolo: ""
   - immagine: /images/portfolio/matrimonio/M.C.-Weddings-Castelfalfi-Maurotoncelli38.jpg
     titolo: ""
@@ -75,6 +82,7 @@ foto:
   - immagine: /images/portfolio/matrimonio/M.C.-Weddings-Castelfalfi-Maurotoncelli45.jpg
     titolo: ""
   - immagine: /images/portfolio/matrimonio/M.C.-Weddings-Castelfalfi-Maurotoncelli46.jpg
+    ordineServizio: 11
     titolo: ""
   - immagine: /images/portfolio/matrimonio/M.C.-Weddings-Castelfalfi-Maurotoncelli47.jpg
     titolo: ""
@@ -89,12 +97,14 @@ foto:
   - immagine: /images/portfolio/matrimonio/M.C.-Weddings-Castelfalfi-Maurotoncelli51.jpg
     titolo: ""
   - immagine: /images/portfolio/matrimonio/M.C.-Weddings-Castelfalfi-Maurotoncelli52.jpg
+    ordineServizio: 12
     titolo: ""
   - immagine: /images/portfolio/matrimonio/M.C.-Weddings-Castelfalfi-Maurotoncelli53.jpg
     titolo: ""
   - immagine: /images/portfolio/matrimonio/M.C.-Weddings-Castelfalfi-Maurotoncelli54.jpg
     titolo: ""
   - immagine: /images/portfolio/matrimonio/M.C.-Weddings-Castelfalfi-Maurotoncelli55.jpg
+    ordineServizio: 1
     titolo: ""
   - immagine: /images/portfolio/matrimonio/M.C.-Weddings-Castelfalfi-Maurotoncelli56.jpg
     titolo: ""
@@ -111,8 +121,10 @@ foto:
   - immagine: /images/portfolio/matrimonio/M.C.-Weddings-Castelfalfi-Maurotoncelli62.jpg
     titolo: ""
   - immagine: /images/portfolio/matrimonio/M.C.-Weddings-Castelfalfi-Maurotoncelli7.jpg
+    ordineServizio: 2
     titolo: ""
   - immagine: /images/portfolio/matrimonio/M.C.-Weddings-Castelfalfi-Maurotoncelli8.jpg
+    ordineServizio: 4
     titolo: ""
   - immagine: /images/portfolio/matrimonio/M.C.-Weddings-Castelfalfi-Maurotoncelli9.jpg
     titolo: ""

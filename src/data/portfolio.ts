@@ -5,6 +5,8 @@ export type MediaItem = {
   width: number;
   height: number;
   title?: string;
+  /** Selezione editoriale della pagina servizio, indipendente dall'ordine del portfolio. */
+  serviceOrder?: number;
   /** Didascalia visibile nel lightbox (es. #sardegna  @modella). */
   caption?: string;
 };
@@ -13,6 +15,12 @@ const groups = media as Record<string, MediaItem[]>;
 
 export function mediaGroup(key: string): MediaItem[] {
   return groups[key] ?? [];
+}
+
+export function servicePhotos(keys: string[]) {
+  return keys.flatMap(mediaGroup)
+    .filter((photo) => photo.serviceOrder != null)
+    .sort((a, b) => a.serviceOrder! - b.serviceOrder!);
 }
 
 export type PortfolioCategory = {
@@ -43,9 +51,15 @@ export const portfolioCategories: PortfolioCategory[] = [
   {
     slug: "architettura-interni",
     primary: true,
-    mediaKeys: ["portfolio/architettura", "portfolio/interior", "portfolio/hospitality"],
+    // Mantieni la copertina verticale in home indipendente dall'ordine della galleria.
+    cover: "/images/portfolio/architettura/Cantina-ID-01-00005.jpg",
+    mediaKeys: ["portfolio/immobili-in-evidenza", "portfolio/architettura", "portfolio/interior", "portfolio/hospitality"],
   },
-  { slug: "real-estate", primary: true, mediaKeys: ["portfolio/real-estate"] },
+  {
+    slug: "real-estate",
+    primary: true,
+    mediaKeys: ["portfolio/immobili-in-evidenza", "portfolio/real-estate"],
+  },
   { slug: "prodotto", primary: true, mediaKeys: ["portfolio/prodotto"] },
   { slug: "negozi", primary: false, mediaKeys: ["portfolio/negozi"] },
   { slug: "corporate", primary: false, mediaKeys: ["portfolio/corporate"] },

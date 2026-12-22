@@ -28,28 +28,3 @@ export const webCarePrices: Record<WebCareId, { price: string; per: "year" | "mo
   base: { price: "€350", per: "year" },
   blog: { price: "€190", per: "month" },
 };
-
-export const webExampleIds = ["aion", "novi", "novaterra"] as const;
-export type WebExampleId = (typeof webExampleIds)[number];
-
-/** Siti già online, scelti da Mauro. L'immagine è la prima schermata del sito. */
-export const webExamples: Record<WebExampleId, { name: string; url: string; domain: string; image: string }> = {
-  aion: {
-    name: "Aion & Verulae",
-    url: "https://aion-verulae.it",
-    domain: "aion-verulae.it",
-    image: "/images/siti-web/aion-verulae.jpg",
-  },
-  novi: {
-    name: "Dott. Michele Novi",
-    url: "https://www.michelenovi.it",
-    domain: "michelenovi.it",
-    image: "/images/siti-web/michele-novi.jpg",
-  },
-  novaterra: {
-    name: "Novaterra",
-    url: "https://novaterra.work",
-    domain: "novaterra.work",
-    image: "/images/siti-web/novaterra.jpg",
-  },
-};

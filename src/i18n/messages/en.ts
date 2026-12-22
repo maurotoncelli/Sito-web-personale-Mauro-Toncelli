@@ -208,6 +208,7 @@ export const en: Messages = {
         ],
       },
       "corporate-brand": {
+        filmTitle: "Brand films & commercials",
         name: "Corporate & Brand",
         claim: "The professional image of your company.",
         description:
@@ -243,7 +244,7 @@ export const en: Messages = {
           signature: ["10 hours, photographer + dedicated videomaker", "350+ retouched images", "3-5 min highlight video + social teaser", "Drone footage included", "Private online gallery"],
           grand: ["Full day, team of 4", "500+ retouched images", "15 min film + reels and social content", "Unlimited drone footage", "Private online gallery"],
         },
-        pricingNote: "Prices apply to weddings in Italy. For Switzerland: on quote.",
+        pricingNote: "Prices apply to weddings in Italy.",
         faq: [
           { q: "How can we book?", a: "Contact me by email or phone for a no-obligation consultation. A 50% deposit confirms the date, with the balance due by the wedding day. Booking well in advance guarantees availability." },
           { q: "Do you work alone or with a team?", a: "It depends on the package: for Intimate and Essential I work alone; Signature includes a dedicated videomaker; Grand includes a team of 4 for full photo and video coverage." },
@@ -260,21 +261,16 @@ export const en: Messages = {
         name: "Maternity / Pregnancy",
         claim: "The wait, told through a fashion lens.",
         description:
-          "Elegant, natural pregnancy portraits with the attention to detail of a fashion photographer. In Tuscany at my Peccioli studio or on location (same price); in Switzerland, between Neuchâtel and Romandie, outdoors or at home. Gently guided poses, carefully crafted light and a fine-art retouched selection.",
+          "Elegant, natural pregnancy portraits with the attention to detail of a fashion photographer. In Tuscany you can choose between my studio in Peccioli and an outdoor shoot at the same price. Gently guided poses, carefully crafted light and a fine-art retouched selection.",
         deliverables: [
           "Outfit consultation and preparation guide",
-          "Shoot at the Peccioli studio or on location — same price",
+          "Shoot at the Peccioli studio or outdoors — same price",
           "Partner and children part of the story (from Signature)",
           "Fine-art selection with in-depth retouching",
           "Private online gallery with download",
         ],
         pricingNote:
-          "EUR prices apply to Tuscany, Peccioli studio included and travel included within 40 km. In Switzerland (based in Neuchâtel) CHF prices apply to outdoor or at-home sessions; studio rental with a fixed supplement: from CHF 120 (Essential), CHF 180 (Signature), CHF 250 (Editorial). Extra photos beyond the package: €15 / CHF 20 each.",
-        tierPrices: {
-          essential: "€300 · CHF 400",
-          signature: "€490 · CHF 650",
-          editorial: "€790 · CHF 1,100",
-        },
+          "Prices apply to sessions in Tuscany, at the Peccioli studio or outdoors. Travel up to 40 km is included. Extra photos: €15 each.",
         tiers: {
           essential: [
             "1.5h shoot — studio or outdoors",
@@ -309,14 +305,15 @@ export const en: Messages = {
         },
         faq: [
           { q: "When is the best time for a maternity shoot?", a: "Between week 28 and 34: the bump is beautifully visible and you still move comfortably. If your situation is different we'll adapt — the date can be booked early and adjusted." },
-          { q: "Where does the shoot take place?", a: "In Tuscany: at my studio in Peccioli or on location (countryside, village, seaside) at the same price, with travel included within 40 km. In Switzerland I work outdoors or at your home between Neuchâtel and Romandie; if you prefer a studio, I rent one with a fixed supplement shown in the price list." },
+          { q: "Where does the shoot take place?", a: "In Tuscany, either at my studio in Peccioli or outdoors in the countryside, in a village or by the sea. The price is the same and includes travel up to 40 km." },
           { q: "What should I wear? Do I need to plan the outfits?", a: "I'll guide you: outfit consultation is included in every package. Flowing dresses that follow your silhouette and neutral tones work best. With Signature we build a moodboard together; with Editorial I take care of styling and dedicated maternity gowns." },
           { q: "Can my partner and children join?", a: "Of course. With Essential a few couple shots are always included; from Signature up, the family becomes part of the story with dedicated moments." },
-          { q: "How many photos do I receive and when?", a: "30+ photos with Essential, 60+ with Signature and 80+ with Editorial, all retouched and color graded, with a fine-art retouched selection. Delivery in 2-3 weeks via private online gallery. Extra photos beyond the package are €15 / CHF 20 each." },
+          { q: "How many photos do I receive and when?", a: "30+ photos with Essential, 60+ with Signature and 80+ with Editorial, all retouched and color graded, with a fine-art retouched selection. Delivery in 2-3 weeks via private online gallery. Extra photos beyond the package are €15 each." },
           { q: "Do you also offer newborn sessions?", a: "No: I specialise in telling the story of the wait, in an editorial style. For newborn photography — which requires dedicated skills and settings — I can recommend trusted colleagues." },
         ],
       },
       eventi: {
+        filmTitle: "Aftermovies & event highlights",
         name: "Events",
         claim: "Every important moment, documented.",
         description:

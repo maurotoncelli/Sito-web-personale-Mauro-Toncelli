@@ -40,21 +40,35 @@ export const es: WebMessages = {
 
   includesTitle: "En cada sitio",
   includes: [
-    "Diseño a medida, rápido y cómodo desde el móvil",
-    "Un panel sencillo para actualizar tú mismo textos e imágenes",
-    "Varios idiomas, posicionamiento en buscadores (SEO) y estadísticas de visitas",
-    "Aviso de cookies conforme a la normativa y textos legales",
-    "Pago en tres plazos: 40 % a la firma, 30 % al aprobar el diseño, 30 % a la entrega",
+    {
+      title: "Velocidad",
+      text: "El sitio se abre enseguida, también desde el móvil. Quien llega ve tus imágenes, no una página que aún carga.",
+    },
+    {
+      title: "Gestión",
+      text: "Textos y fotos los cambias tú, desde el panel. Para una línea nueva no hace falta llamarme.",
+    },
+    {
+      title: "Idiomas",
+      text: "Cada idioma tiene sus propios textos, no una traducción puesta encima. También de derecha a izquierda, cuando hace falta.",
+    },
+    {
+      title: "SEO",
+      text: "Google encuentra quién eres, qué haces y dónde trabajas. Títulos, descripciones y mapa del sitio ya están puestos.",
+    },
+    {
+      title: "GEO",
+      text: "Las búsquedas con inteligencia artificial leen el sitio y pueden citarte: actividad, lugar y servicios, en frases claras.",
+    },
+    {
+      title: "Imágenes y textos",
+      text: "Las fotografías, el vídeo y los textos los hago yo, en el mismo trabajo. No son imágenes de archivo.",
+    },
+    {
+      title: "En regla",
+      text: "El aviso de cookies y los textos legales ya están en el sitio, en el idioma de quien lo abre.",
+    },
   ],
-
-  examplesTitle: "Sitios en línea",
-  examples: {
-    aion: "E-commerce de aceite de oliva virgen extra: tienda online, botellas fotografiadas en estudio y vídeo del olivar.",
-    novi: "Sitio de un cirujano ortopédico, en dos idiomas, con fotografías tomadas en el quirófano.",
-    novaterra:
-      "Sitio de una empresa de movimiento de tierras, en dos idiomas, con retrato, máquinas trabajando y tomas con dron.",
-  },
-  visit: "Abrir el sitio",
 
   careTitle: "Después de la puesta en línea",
   careIntro:

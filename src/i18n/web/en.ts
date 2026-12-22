@@ -40,21 +40,35 @@ export const en: WebMessages = {
 
   includesTitle: "In every website",
   includes: [
-    "Bespoke design, fast and easy to use on a phone",
-    "A simple panel to update text and images yourself",
-    "Multiple languages, search engine optimisation (SEO) and visitor statistics",
-    "Compliant cookie notice and legal texts",
-    "Payment in three instalments: 40% on signing, 30% on design approval, 30% on delivery",
+    {
+      title: "Speed",
+      text: "The site opens straight away, even on a phone. People see your pictures, not a page that is still loading.",
+    },
+    {
+      title: "Your panel",
+      text: "You change texts and photos yourself, from the panel. A new line does not need a call.",
+    },
+    {
+      title: "Languages",
+      text: "Each language has its own texts, not a translation laid on top. Right to left too, when it is needed.",
+    },
+    {
+      title: "SEO",
+      text: "Google finds who you are, what you do and where you work. Titles, descriptions and the site map are already in place.",
+    },
+    {
+      title: "GEO",
+      text: "AI search can read the site and quote you: activity, place and services, in plain sentences.",
+    },
+    {
+      title: "Pictures and words",
+      text: "I make the photographs, the video and the texts, in the same job. They are not stock images.",
+    },
+    {
+      title: "In order",
+      text: "Cookie notice and legal texts are already on the site, in the language of the person reading it.",
+    },
   ],
-
-  examplesTitle: "Websites online",
-  examples: {
-    aion: "Extra virgin olive oil e-commerce: online shop, bottles photographed in the studio and a film of the olive grove.",
-    novi: "Website of an orthopaedic surgeon, in two languages, with photographs taken in the operating theatre.",
-    novaterra:
-      "Website of an earthmoving company, in two languages, with a portrait, machines at work and drone footage.",
-  },
-  visit: "Open the website",
 
   careTitle: "After launch",
   careIntro:

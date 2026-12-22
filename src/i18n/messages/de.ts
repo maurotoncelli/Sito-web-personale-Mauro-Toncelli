@@ -208,6 +208,7 @@ export const de: Messages = {
         ],
       },
       "corporate-brand": {
+        filmTitle: "Markenfilme und Werbespots",
         name: "Corporate & Brand",
         claim: "Das professionelle Bild Ihres Unternehmens.",
         description:
@@ -243,7 +244,7 @@ export const de: Messages = {
           signature: ["10 Stunden, Fotograf + eigener Videograf", "350+ retuschierte Bilder", "Highlight-Video 3-5 Min + Social-Teaser", "Drohnenaufnahmen inklusive", "Private Online-Galerie"],
           grand: ["Ganzer Tag, 4er-Team", "500+ retuschierte Bilder", "15-Min-Film + Reels und Social Content", "Unbegrenzte Drohnenaufnahmen", "Private Online-Galerie"],
         },
-        pricingNote: "Preise gelten für Hochzeiten in Italien. Für die Schweiz: auf Anfrage.",
+        pricingNote: "Die Preise gelten für Hochzeiten in Italien.",
         faq: [
           { q: "Wie können wir buchen?", a: "Kontaktieren Sie mich per E-Mail oder Telefon für ein unverbindliches Gespräch. Eine Anzahlung von 50% sichert den Termin, der Restbetrag ist bis zum Hochzeitstag fällig. Frühes Buchen garantiert die Verfügbarkeit." },
           { q: "Arbeiten Sie allein oder im Team?", a: "Das hängt vom Paket ab: Bei Intimate und Essential arbeite ich allein; Signature umfasst einen eigenen Videografen; Grand ein 4er-Team für die komplette Foto- und Videobegleitung." },
@@ -260,21 +261,16 @@ export const de: Messages = {
         name: "Babybauch / Maternity",
         claim: "Die Zeit der Erwartung, erzählt mit dem Blick der Mode.",
         description:
-          "Elegante, natürliche Schwangerschaftsporträts mit der Detailgenauigkeit eines Modefotografen. In der Schweiz, zwischen Neuenburg und der Romandie, outdoor oder bei Ihnen zu Hause; in der Toskana im Studio in Peccioli oder on location (gleicher Preis). Sanft geführte Posen, sorgfältig gesetztes Licht und eine Auswahl mit Fine-Art-Retusche.",
+          "Elegante, natürliche Schwangerschaftsporträts mit der Detailgenauigkeit eines Modefotografen. In der Toskana fotografiere ich Sie zum gleichen Preis in meinem Studio in Peccioli oder im Freien. Sanft geführte Posen, sorgfältig gesetztes Licht und eine Auswahl mit Fine-Art-Retusche.",
         deliverables: [
           "Outfit-Beratung und Guide zur Vorbereitung",
-          "Shooting outdoor, zu Hause oder im Studio",
+          "Shooting im Studio in Peccioli oder im Freien — gleicher Preis",
           "Partner und Kinder Teil der Geschichte (ab Signature)",
           "Fine-Art-Auswahl mit aufwendiger Retusche",
           "Private Online-Galerie mit Download",
         ],
         pricingNote:
-          "CHF-Preise gelten für die Schweiz (Basis Neuenburg) für Shootings outdoor oder zu Hause; Mietstudio mit fixem Zuschlag: ab CHF 120 (Essential), CHF 180 (Signature), CHF 250 (Editorial). EUR-Preise gelten für die Toskana, Studio in Peccioli und Anfahrt bis 40 km inklusive. Zusätzliche Fotos über das Paket hinaus: CHF 20 / €15 pro Bild.",
-        tierPrices: {
-          essential: "CHF 400 · €300",
-          signature: "CHF 650 · €490",
-          editorial: "CHF 1'100 · €790",
-        },
+          "Die Preise gelten für Shootings in der Toskana, im Studio in Peccioli oder im Freien. Die Anfahrt bis 40 km ist inklusive. Zusätzliche Fotos: €15 pro Bild.",
         tiers: {
           essential: [
             "1,5 Std. Shooting — Studio oder outdoor",
@@ -309,14 +305,15 @@ export const de: Messages = {
         },
         faq: [
           { q: "Wann ist der beste Zeitpunkt für ein Babybauch-Shooting?", a: "Zwischen der 28. und 34. Woche: Der Bauch ist schön sichtbar und Sie bewegen sich noch bequem. Bei anderen Bedürfnissen passen wir uns an — der Termin kann früh reserviert und verschoben werden." },
-          { q: "Wo findet das Shooting statt?", a: "In der Schweiz arbeite ich outdoor oder bei Ihnen zu Hause, zwischen Neuenburg und der Romandie; wenn Sie ein Studio bevorzugen, miete ich eines mit fixem Zuschlag gemäss Preisliste. In der Toskana: in meinem Studio in Peccioli oder on location, zum gleichen Preis, Anfahrt bis 40 km inklusive." },
+          { q: "Wo findet das Shooting statt?", a: "In der Toskana, in meinem Studio in Peccioli oder im Freien, zum Beispiel auf dem Land, in einem Dorf oder am Meer. Der Preis ist derselbe und beinhaltet die Anfahrt bis 40 km." },
           { q: "Was ziehe ich an? Muss ich die Outfits selbst planen?", a: "Ich begleite Sie: Die Outfit-Beratung ist in jedem Paket enthalten. Fliessende Kleider, die der Silhouette folgen, und neutrale Töne wirken am besten. Bei Signature erstellen wir gemeinsam ein Moodboard; bei Editorial übernehme ich Styling und dedizierte Maternity-Kleider." },
           { q: "Können Partner und Kinder dabei sein?", a: "Natürlich. Bei Essential sind einige Paarfotos immer dabei; ab Signature wird die Familie mit eigenen Momenten Teil der Geschichte." },
-          { q: "Wie viele Fotos erhalte ich und wann?", a: "30+ Fotos mit Essential, 60+ mit Signature und 80+ mit Editorial, alle retuschiert und color graded, mit einer Fine-Art-Auswahl. Lieferung in 2-3 Wochen über die private Online-Galerie. Zusätzliche Fotos: CHF 20 / €15 pro Bild." },
+          { q: "Wie viele Fotos erhalte ich und wann?", a: "30+ Fotos mit Essential, 60+ mit Signature und 80+ mit Editorial, alle retuschiert und color graded, mit einer Fine-Art-Auswahl. Lieferung in 2-3 Wochen über die private Online-Galerie. Zusätzliche Fotos: €15 pro Bild." },
           { q: "Bieten Sie auch Newborn-Shootings an?", a: "Nein: Ich bin auf die Erzählung der Erwartung im Editorial-Stil spezialisiert. Für Newborn-Fotografie — die eigene Kompetenzen und Umgebungen erfordert — empfehle ich gerne vertrauenswürdige Kolleginnen und Kollegen." },
         ],
       },
       eventi: {
+        filmTitle: "Aftermovies und Event-Highlights",
         name: "Events",
         claim: "Jeder wichtige Moment, dokumentiert.",
         description:

@@ -207,6 +207,7 @@ export const it = {
         ],
       },
       "corporate-brand": {
+        filmTitle: "Brand film e spot",
         name: "Corporate & Brand",
         claim: "L'immagine professionale della tua azienda.",
         description:
@@ -236,7 +237,7 @@ export const it = {
           "Selezione, post-produzione e gallery privata online",
           "Album e stampe fine-art su richiesta",
         ],
-        pricingNote: "Prezzi validi per matrimoni in Italia. Per la Svizzera: su preventivo.",
+        pricingNote: "Prezzi validi per matrimoni in Italia.",
         tiers: {
           intimate: ["3 ore di copertura", "Solo foto — 120+ immagini ritoccate", "Gallery privata online"],
           essential: ["6 ore di copertura", "Solo foto — 200+ immagini ritoccate", "Gallery privata online"],
@@ -259,7 +260,7 @@ export const it = {
         name: "Gravidanza / Maternity",
         claim: "L'attesa, raccontata con lo sguardo della moda.",
         description:
-          "Ritratti di gravidanza eleganti e naturali, con la cura del dettaglio di chi lavora nella moda. In Toscana nello studio di Peccioli o in esterna (stesso prezzo); in Svizzera, tra Neuchâtel e la Romandia, in esterna o a domicilio. Pose guidate senza rigidità, luce curata e una selezione di foto con ritocco fine art.",
+          "Ritratti di gravidanza eleganti e naturali, con la cura del dettaglio di chi lavora nella moda. In Toscana puoi scegliere tra il mio studio a Peccioli e un servizio in esterna, allo stesso prezzo. Pose guidate senza rigidità, luce curata e una selezione di foto con ritocco fine art.",
         deliverables: [
           "Consulenza outfit e guida alla preparazione",
           "Shooting in studio a Peccioli o in esterna — stesso prezzo",
@@ -268,12 +269,7 @@ export const it = {
           "Gallery privata online con download",
         ],
         pricingNote:
-          "Prezzi in EUR validi per la Toscana, studio di Peccioli incluso e trasferta inclusa entro 40 km. In Svizzera (base Neuchâtel) valgono i prezzi in CHF per shooting in esterna o a domicilio; studio a noleggio con supplemento fisso: da CHF 120 (Essential), CHF 180 (Signature), CHF 250 (Editorial). Foto extra oltre il pacchetto: €15 / CHF 20 l'una.",
-        tierPrices: {
-          essential: "€300 · CHF 400",
-          signature: "€490 · CHF 650",
-          editorial: "€790 · CHF 1.100",
-        },
+          "Prezzi validi in Toscana, in studio a Peccioli o in esterna. Trasferta inclusa entro 40 km. Foto extra: €15 l'una.",
         tiers: {
           essential: [
             "1h30 di shooting — studio o esterna",
@@ -308,14 +304,15 @@ export const it = {
         },
         faq: [
           { q: "Qual è il momento migliore per lo shooting di gravidanza?", a: "Tra la 28ª e la 34ª settimana: il pancione è ben visibile e ti muovi ancora con comodità. Se hai esigenze diverse ci organizziamo — la data si può fissare in anticipo e adattare." },
-          { q: "Dove si svolge lo shooting?", a: "In Toscana: nel mio studio a Peccioli o in esterna (campagna, borgo, mare), allo stesso prezzo, con trasferta inclusa entro 40 km. In Svizzera lavoro in esterna o a domicilio tra Neuchâtel e la Romandia; se preferisci lo studio, lo noleggio con un supplemento fisso indicato nel listino." },
+          { q: "Dove si svolge lo shooting?", a: "In Toscana: nel mio studio a Peccioli o in esterna (campagna, borgo, mare), allo stesso prezzo, con trasferta inclusa entro 40 km." },
           { q: "Cosa mi metto? Devo pensare io agli outfit?", a: "Ti guido io: la consulenza outfit è inclusa in tutti i pacchetti. Funzionano bene abiti fluidi che seguono la silhouette e tinte neutre. Nel pacchetto Signature prepariamo un moodboard insieme; nell'Editorial curo styling e abiti maternity dedicati." },
           { q: "Possono partecipare il partner e i figli?", a: "Certo. Nell'Essential qualche scatto di coppia ci sta sempre; da Signature in su la famiglia diventa parte del racconto, con momenti dedicati." },
-          { q: "Quante foto ricevo e in quanto tempo?", a: "30+ foto con l'Essential, 60+ con il Signature e 80+ con l'Editorial, tutte ritoccate e color graded, con una selezione a ritocco fine art approfondito. Consegna in 2-3 settimane nella gallery privata online. Le foto extra oltre il pacchetto costano €15 / CHF 20 l'una." },
+          { q: "Quante foto ricevo e in quanto tempo?", a: "30+ foto con l'Essential, 60+ con il Signature e 80+ con l'Editorial, tutte ritoccate e color graded, con una selezione a ritocco fine art approfondito. Consegna in 2-3 settimane nella gallery privata online. Le foto extra oltre il pacchetto costano €15 l'una." },
           { q: "Fai anche servizi newborn?", a: "No: sono specializzato nel racconto dell'attesa in stile editoriale. Per il newborn — che richiede competenze e ambienti dedicati — posso consigliarti colleghi di fiducia." },
         ],
       },
       eventi: {
+        filmTitle: "Aftermovie e highlights",
         name: "Eventi",
         claim: "Ogni momento importante, documentato.",
         description:

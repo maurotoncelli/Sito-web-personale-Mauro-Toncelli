@@ -208,6 +208,7 @@ export const fr: Messages = {
         ],
       },
       "corporate-brand": {
+        filmTitle: "Films de marque et spots",
         name: "Corporate & Brand",
         claim: "L'image professionnelle de votre entreprise.",
         description:
@@ -243,7 +244,7 @@ export const fr: Messages = {
           signature: ["10 heures, photographe + vidéaste dédié", "350+ images retouchées", "Vidéo highlights 3-5 min + teaser social", "Prises de vue drone incluses", "Galerie privée en ligne"],
           grand: ["Journée entière, équipe de 4", "500+ images retouchées", "Film 15 min + reels et contenus sociaux", "Drone illimité", "Galerie privée en ligne"],
         },
-        pricingNote: "Prix valables pour les mariages en Italie. Pour la Suisse : sur devis.",
+        pricingNote: "Prix valables pour les mariages en Italie.",
         faq: [
           { q: "Comment réserver ?", a: "Contactez-moi par email ou téléphone pour une consultation sans engagement. Un acompte de 50% confirme la date, le solde étant dû le jour du mariage. Réserver longtemps à l'avance garantit la disponibilité." },
           { q: "Travaillez-vous seul ou en équipe ?", a: "Cela dépend de la formule : pour Intimate et Essential je travaille seul ; Signature inclut un vidéaste dédié ; Grand prévoit une équipe de 4 pour une couverture photo et vidéo complète." },
@@ -260,21 +261,16 @@ export const fr: Messages = {
         name: "Grossesse / Maternité",
         claim: "L'attente, racontée avec le regard de la mode.",
         description:
-          "Des portraits de grossesse élégants et naturels, avec le souci du détail d'un photographe de mode. En Suisse, entre Neuchâtel et la Romandie, en extérieur ou à domicile ; en Toscane, dans mon studio de Peccioli ou en extérieur (même prix). Des poses guidées en douceur, une lumière soignée et une sélection retouchée fine art.",
+          "Des portraits de grossesse élégants et naturels, avec le souci du détail d'un photographe de mode. En Toscane, vous avez le choix entre mon studio de Peccioli et une séance en extérieur, au même prix. Des poses guidées en douceur, une lumière soignée et une sélection retouchée fine art.",
         deliverables: [
           "Conseil tenues et guide de préparation",
-          "Séance en extérieur, à domicile ou en studio",
+          "Séance au studio de Peccioli ou en extérieur — même prix",
           "Partenaire et enfants font partie du récit (dès Signature)",
           "Sélection fine art avec retouche approfondie",
           "Galerie privée en ligne avec téléchargement",
         ],
         pricingNote:
-          "Les prix en CHF s'appliquent à la Suisse (base Neuchâtel) pour les séances en extérieur ou à domicile ; studio en location avec supplément fixe : dès CHF 120 (Essential), CHF 180 (Signature), CHF 250 (Editorial). Les prix en EUR s'appliquent à la Toscane, studio de Peccioli et déplacement inclus jusqu'à 40 km. Photos supplémentaires au-delà du forfait : CHF 20 / 15 € l'unité.",
-        tierPrices: {
-          essential: "CHF 400 · 300 €",
-          signature: "CHF 650 · 490 €",
-          editorial: "CHF 1'100 · 790 €",
-        },
+          "Tarifs valables en Toscane, au studio de Peccioli ou en extérieur. Déplacement inclus jusqu'à 40 km. Photos supplémentaires : 15 € l'unité.",
         tiers: {
           essential: [
             "1h30 de séance — studio ou extérieur",
@@ -309,14 +305,15 @@ export const fr: Messages = {
         },
         faq: [
           { q: "Quel est le meilleur moment pour une séance grossesse ?", a: "Entre la 28e et la 34e semaine : le ventre est bien visible et vous bougez encore confortablement. Si votre situation est différente, nous nous adaptons — la date peut être réservée tôt et ajustée." },
-          { q: "Où se déroule la séance ?", a: "En Suisse, je travaille en extérieur ou à votre domicile, entre Neuchâtel et la Romandie ; si vous préférez un studio, je le loue avec un supplément fixe indiqué dans les tarifs. En Toscane : dans mon studio de Peccioli ou en extérieur, au même prix, déplacement inclus jusqu'à 40 km." },
+          { q: "Où se déroule la séance ?", a: "En Toscane, dans mon studio de Peccioli ou en extérieur, à la campagne, dans un village ou au bord de la mer. Le tarif est le même et comprend le déplacement jusqu'à 40 km." },
           { q: "Que dois-je porter ? Dois-je prévoir les tenues ?", a: "Je vous guide : le conseil tenues est inclus dans chaque forfait. Les robes fluides qui épousent la silhouette et les tons neutres fonctionnent le mieux. Avec Signature, nous créons un moodboard ensemble ; avec Editorial, je m'occupe du stylisme et de robes de grossesse dédiées." },
           { q: "Mon partenaire et mes enfants peuvent-ils participer ?", a: "Bien sûr. Avec Essential, quelques photos de couple sont toujours prévues ; dès Signature, la famille fait partie du récit avec des moments dédiés." },
-          { q: "Combien de photos vais-je recevoir et quand ?", a: "30+ photos avec Essential, 60+ avec Signature et 80+ avec Editorial, toutes retouchées et étalonnées, avec une sélection retouchée fine art. Livraison en 2-3 semaines via la galerie privée en ligne. Photos supplémentaires : CHF 20 / 15 € l'unité." },
+          { q: "Combien de photos vais-je recevoir et quand ?", a: "30+ photos avec Essential, 60+ avec Signature et 80+ avec Editorial, toutes retouchées et étalonnées, avec une sélection retouchée fine art. Livraison en 2-3 semaines via la galerie privée en ligne. Photos supplémentaires : 15 € l'unité." },
           { q: "Proposez-vous aussi des séances nouveau-né ?", a: "Non : je suis spécialisé dans le récit de l'attente, dans un style éditorial. Pour le nouveau-né — qui demande des compétences et des environnements dédiés — je peux vous recommander des collègues de confiance." },
         ],
       },
       eventi: {
+        filmTitle: "Aftermovies et temps forts",
         name: "Événements",
         claim: "Chaque moment important, documenté.",
         description:

@@ -40,21 +40,35 @@ export const de: WebMessages = {
 
   includesTitle: "In jeder Website",
   includes: [
-    "Individuelles Design, schnell und bequem auf dem Smartphone",
-    "Ein einfaches Panel, um Texte und Bilder selbst zu aktualisieren",
-    "Mehrere Sprachen, Suchmaschinenoptimierung (SEO) und Besucherstatistiken",
-    "Rechtskonformer Cookie-Hinweis und Rechtstexte",
-    "Zahlung in drei Raten: 40 % bei Unterzeichnung, 30 % bei Freigabe des Designs, 30 % bei Übergabe",
+    {
+      title: "Tempo",
+      text: "Die Website öffnet sofort, auch auf dem Smartphone. Wer kommt, sieht Ihre Bilder, nicht eine Seite, die noch lädt.",
+    },
+    {
+      title: "Verwaltung",
+      text: "Texte und Fotos ändern Sie selbst, im Panel. Für eine neue Zeile müssen Sie mich nicht anrufen.",
+    },
+    {
+      title: "Sprachen",
+      text: "Jede Sprache hat ihre eigenen Texte, keine Übersetzung darübergelegt. Auch von rechts nach links, wenn es nötig ist.",
+    },
+    {
+      title: "SEO",
+      text: "Google findet, wer Sie sind, was Sie tun und wo Sie arbeiten. Titel, Beschreibungen und die Sitemap sind schon gesetzt.",
+    },
+    {
+      title: "GEO",
+      text: "Suchen mit künstlicher Intelligenz lesen die Website und können Sie zitieren: Tätigkeit, Ort und Leistungen, in klaren Sätzen.",
+    },
+    {
+      title: "Bilder und Texte",
+      text: "Fotos, Video und Texte mache ich selbst, im selben Auftrag. Es sind keine Archivbilder.",
+    },
+    {
+      title: "Rechtskonform",
+      text: "Cookie-Hinweis und Rechtstexte stehen schon auf der Website, in der Sprache der Person, die sie öffnet.",
+    },
   ],
-
-  examplesTitle: "Websites online",
-  examples: {
-    aion: "E-Commerce für natives Olivenöl extra: Onlineshop, im Studio fotografierte Flaschen und ein Film über den Olivenhain.",
-    novi: "Website eines orthopädischen Chirurgen, zweisprachig, mit Fotografien aus dem Operationssaal.",
-    novaterra:
-      "Website eines Erdbauunternehmens, zweisprachig, mit Porträt, Maschinen im Einsatz und Drohnenaufnahmen.",
-  },
-  visit: "Website öffnen",
 
   careTitle: "Nach der Veröffentlichung",
   careIntro:

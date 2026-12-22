@@ -43,21 +43,35 @@ export const it = {
 
   includesTitle: "In ogni sito",
   includes: [
-    "Grafica su misura, veloce e comoda da telefono",
-    "Pannello semplice per aggiornare da soli testi e immagini",
-    "Più lingue, cura per Google (SEO) e statistiche delle visite",
-    "Cookie a norma e testi legali",
-    "Pagamento in tre rate: 40% alla firma, 30% alla grafica approvata, 30% alla consegna",
+    {
+      title: "Velocità",
+      text: "Il sito si apre subito, anche dal telefono. Chi arriva vede le tue immagini, non una pagina che sta ancora caricando.",
+    },
+    {
+      title: "Gestionale",
+      text: "Testi e foto li cambi tu, dal pannello. Per una riga nuova non serve chiamarmi.",
+    },
+    {
+      title: "Lingue",
+      text: "Ogni lingua ha i suoi testi, non una traduzione appoggiata sopra. Anche da destra a sinistra, quando serve.",
+    },
+    {
+      title: "SEO",
+      text: "Google trova chi sei, cosa fai e dove lavori. Titoli, descrizioni e mappa del sito sono già a posto.",
+    },
+    {
+      title: "GEO",
+      text: "Le ricerche con intelligenza artificiale leggono il sito e possono citarti: attività, luogo e servizi, in frasi chiare.",
+    },
+    {
+      title: "Immagini e testi",
+      text: "Fotografie, video e testi li faccio io, nello stesso lavoro. Non sono immagini di repertorio.",
+    },
+    {
+      title: "A norma",
+      text: "Cookie e testi legali sono già nel sito, nella lingua di chi lo apre.",
+    },
   ],
-
-  examplesTitle: "Siti online",
-  examples: {
-    aion: "E-commerce di olio extravergine: negozio online, bottiglie fotografate in studio e video dell'oliveto.",
-    novi: "Sito di un chirurgo ortopedico, in due lingue, con fotografie scattate in sala operatoria.",
-    novaterra:
-      "Sito di un'impresa di movimento terra, in due lingue, con ritratto, mezzi al lavoro e riprese dal drone.",
-  },
-  visit: "Apri il sito",
 
   careTitle: "Dopo la messa online",
   careIntro:
