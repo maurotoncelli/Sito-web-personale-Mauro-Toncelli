@@ -2,6 +2,8 @@
  * Dati strutturali dei servizi (blueprint §7). I testi localizzati
  * (nome, claim, descrizione, deliverable) vivono in src/i18n/messages/.
  */
+import { edition } from "./editorial";
+
 export type TierId = "intimate" | "essential" | "signature" | "grand" | "editorial";
 
 export type Service = {
@@ -18,7 +20,7 @@ export type Service = {
     | { type: "tiers"; tiers: { id: TierId; name: string; price: string }[] };
 };
 
-export const services: Service[] = [
+export const serviceDefaults: Service[] = [
   {
     slug: "moda",
     // ragazza in total white davanti alle rocce bianche (scelta esplicita)
@@ -92,6 +94,15 @@ export const services: Service[] = [
     pricing: { type: "quote" },
   },
 ];
+
+export const services = serviceDefaults.map((service) => {
+  const cover = edition.images[`cover.${service.slug}`] ?? service.cover;
+  if (service.pricing.type !== "tiers") return { ...service, cover };
+  const tiers = service.pricing.tiers.map((tier) => ({
+    ...tier, price: edition.copy[`price.${service.slug}.${tier.id}`] ?? tier.price,
+  }));
+  return { ...service, cover, pricing: { ...service.pricing, tiers } };
+});
 
 export const droneServiceSlugs = ["ispezioni", "sal-cantiere", "rilievi", "perizie"] as const;
 export type DroneSlug = (typeof droneServiceSlugs)[number];

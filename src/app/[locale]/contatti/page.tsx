@@ -4,7 +4,7 @@ import { SocialIcons } from "@/components/SocialIcons";
 import { site } from "@/data/site";
 import { getMessages } from "@/i18n";
 import { getWebMessages } from "@/i18n/web";
-import { pageAlternates } from "@/lib/seo";
+import { editorialMeta, pageAlternates } from "@/lib/seo";
 
 export async function generateMetadata({
   params,
@@ -13,7 +13,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const m = getMessages(locale);
-  return { title: m.contact.title, description: m.contact.metaDescription, alternates: pageAlternates(locale, "/contatti") };
+  return { title: m.contact.title, description: m.contact.metaDescription, ...editorialMeta(locale, "/contatti"), alternates: pageAlternates(locale, "/contatti") };
 }
 
 export default async function ContattiPage({

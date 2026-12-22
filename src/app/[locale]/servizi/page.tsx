@@ -7,7 +7,8 @@ import { CtaSection } from "@/components/CtaSection";
 import { webPath } from "@/data/web";
 import { getMessages, type Messages } from "@/i18n";
 import { getWebMessages } from "@/i18n/web";
-import { pageAlternates } from "@/lib/seo";
+import { editorialMeta, pageAlternates } from "@/lib/seo";
+import { photoAlt } from "@/data/editorial";
 
 export async function generateMetadata({
   params,
@@ -16,7 +17,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const m = getMessages(locale);
-  return { title: m.services.title, description: m.services.metaDescription, alternates: pageAlternates(locale, "/servizi") };
+  return { title: m.services.title, description: m.services.metaDescription, ...editorialMeta(locale, "/servizi"), alternates: pageAlternates(locale, "/servizi") };
 }
 
 function priceLabel(s: Service, m: Messages) {
@@ -50,8 +51,9 @@ export default async function ServiziPage({
                 <div className="relative aspect-[4/3] overflow-hidden bg-surface">
                   {cover ? (
                     <Image
+                      data-studio-image={`cover.${s.slug}`}
                       src={cover}
-                      alt={text.name}
+                      alt={photoAlt(cover, locale, text.name)}
                       fill
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                       className="object-cover transition-transform duration-700 group-hover:scale-105"
@@ -64,8 +66,8 @@ export default async function ServiziPage({
                     </div>
                   )}
                 </div>
-                <h2 className="mt-4 text-lg tracking-[0.05em]">{text.name}</h2>
-                <p className="mt-1 text-sm text-muted">{text.claim}</p>
+                <h2 data-studio-text={`services.items.${s.slug}.name`} className="mt-4 text-lg tracking-[0.05em]">{text.name}</h2>
+                <p data-studio-text={`services.items.${s.slug}.claim`} className="mt-1 text-sm text-muted">{text.claim}</p>
                 <p className="mt-2 text-xs font-medium tracking-[0.2em] text-muted uppercase">
                   {priceLabel(s, m)}
                 </p>

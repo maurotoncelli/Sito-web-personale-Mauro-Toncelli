@@ -2,6 +2,13 @@ import type { Service } from "@/data/services";
 import type { VideoItem } from "@/data/videos";
 import { site, siteSameAs } from "@/data/site";
 import { defaultLocale, locales } from "@/i18n/config";
+import { edition } from "@/data/editorial";
+
+export function editorialMeta(locale: string, path: string) {
+  const title = edition.copy[`${locale}.seo.${path}.title`];
+  const description = edition.copy[`${locale}.seo.${path}.description`];
+  return { ...(title && { title }), ...(description && { description }) };
+}
 
 /**
  * Canonical + hreflang per una pagina (path senza prefisso lingua, es. "/servizi/moda").

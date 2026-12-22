@@ -5,7 +5,7 @@ import { droneServiceSlugs, type DroneSlug } from "@/data/services";
 import { site } from "@/data/site";
 import { CtaSection } from "@/components/CtaSection";
 import { getMessages } from "@/i18n";
-import { pageAlternates, metaDescription, serviceJsonLd } from "@/lib/seo";
+import { editorialMeta, pageAlternates, metaDescription, serviceJsonLd } from "@/lib/seo";
 
 export function generateStaticParams() {
   return droneServiceSlugs.map((sub) => ({ sub }));
@@ -23,6 +23,7 @@ export async function generateMetadata({
   return {
     title: item.seoTitle,
     description: metaDescription(item.description),
+    ...editorialMeta(locale, `/servizi/drone/${sub}`),
     alternates: pageAlternates(locale, `/servizi/drone/${sub}`),
   };
 }

@@ -7,7 +7,10 @@ import { Footer } from "@/components/Footer";
 import { IrisLoader } from "@/components/IrisLoader";
 import { Analytics } from "@/components/Analytics";
 import { CookieBanner } from "@/components/CookieBanner";
+import { StudioReady } from "@/components/StudioReady";
 import { site, siteSameAs } from "@/data/site";
+import { appearance, edition } from "@/data/editorial";
+import { availabilityNotice } from "@/i18n/availability";
 import { getMessages, isLocale, isRtlLocale, locales } from "@/i18n";
 import { getAreaMessages } from "@/i18n/area";
 import { getWebMessages } from "@/i18n/web";
@@ -151,6 +154,7 @@ export default async function LocaleLayout({
             li accoderebbe al runtime Next, che su Safari arriva dopo il paint. */}
         <script dangerouslySetInnerHTML={{ __html: themeInit }} />
         <script dangerouslySetInnerHTML={{ __html: irisInit }} />
+        {Object.keys(edition.style).length > 0 && <style id="site-appearance">{appearance(edition.style)}</style>}
       </head>
       <body className="min-h-full flex flex-col">
         <script
@@ -159,10 +163,16 @@ export default async function LocaleLayout({
         />
         <IrisLoader />
         <Header locale={locale} nav={m.nav} languageLabel={m.common.language} areaLabel={areaLabel} />
+        {edition.availability?.mode === "holiday" && (
+          <div role="status" className="bg-foreground px-5 py-3 text-center text-sm text-background">
+            {availabilityNotice(edition.availability, locale)}
+          </div>
+        )}
         <main className="flex-1">{children}</main>
         <Footer locale={locale} nav={m.nav} areaLabel={areaLabel} claim={m.brand.claim} locations={m.brand.locations} droneLink={m.footer.droneLink} webLink={getWebMessages(locale).footerLink} proofLink={m.footer.proofLink} cookiePrefsLabel={m.cookies.prefsLink} />
         <CookieBanner t={m.cookies} />
         <Analytics />
+        {process.env.NODE_ENV === "development" && <StudioReady />}
       </body>
     </html>
   );

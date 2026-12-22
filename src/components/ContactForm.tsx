@@ -36,6 +36,7 @@ export function ContactForm({
         body: JSON.stringify({ nome, email, servizio, messaggio, sito: honeypot }),
       });
       if (res.ok) {
+        if (process.env.NODE_ENV === "development" && !honeypot) trackEvent("contact_sent");
         setStato("sent");
         return;
       }

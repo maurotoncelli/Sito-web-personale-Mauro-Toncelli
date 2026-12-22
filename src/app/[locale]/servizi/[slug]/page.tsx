@@ -11,7 +11,8 @@ import { AutoPreview, VideoShowcase } from "@/components/VideoShowcase";
 import { CtaSection } from "@/components/CtaSection";
 import { site } from "@/data/site";
 import { getMessages } from "@/i18n";
-import { pageAlternates, metaDescription, serviceJsonLd } from "@/lib/seo";
+import { editorialMeta, pageAlternates, metaDescription, serviceJsonLd } from "@/lib/seo";
+import { photoAlt } from "@/data/editorial";
 
 export function generateStaticParams() {
   // e-commerce-prodotto ha una landing dedicata (route statica omonima che
@@ -33,6 +34,7 @@ export async function generateMetadata({
   return {
     title: text.name,
     description: metaDescription(text.description),
+    ...editorialMeta(locale, `/servizi/${slug}`),
     alternates: pageAlternates(locale, `/servizi/${slug}`),
   };
 }
@@ -98,8 +100,9 @@ export default async function ServicePage({
         {hero && (
           <div className="relative h-[50vh] min-h-[320px] w-full overflow-hidden bg-black">
             <Image
+              data-studio-image={`cover.${slug}`}
               src={hero}
-              alt={text.name}
+              alt={photoAlt(hero, locale, text.name)}
               fill
               priority
               sizes="100vw"
@@ -123,8 +126,8 @@ export default async function ServicePage({
           }
         >
           <p className={`eyebrow ${hero ? "!text-white/70" : ""}`}>{m.services.eyebrow}</p>
-          <h1 className="mt-1 text-3xl md:text-5xl">{text.name}</h1>
-          <p className={`mt-2 text-lg ${hero ? "text-white/85" : "text-muted"}`}>{text.claim}</p>
+          <h1 data-studio-text={`services.items.${slug}.name`} className="mt-1 text-3xl md:text-5xl">{text.name}</h1>
+          <p data-studio-text={`services.items.${slug}.claim`} className={`mt-2 text-lg ${hero ? "text-white/85" : "text-muted"}`}>{text.claim}</p>
           {filmTitle && (
             <a href="#film" className="mt-5 inline-flex items-center gap-3 border-b border-white/60 pb-1 text-sm tracking-widest uppercase hover:border-white">
               {filmTitle} <span aria-hidden>↓</span>
@@ -135,6 +138,7 @@ export default async function ServicePage({
 
       {gallery.length > 0 && (
         <Gallery
+          album={`service.${slug}`}
           items={gallery}
           label={text.name}
           common={m.common}
@@ -151,7 +155,7 @@ export default async function ServicePage({
         <div className="grid gap-10 md:grid-cols-2">
           <div>
             <h2 className="eyebrow">{d.theService}</h2>
-            <p className="mt-4 text-lg leading-relaxed">{text.description}</p>
+            <p data-studio-text={`services.items.${slug}.description`} className="mt-4 text-lg leading-relaxed">{text.description}</p>
           </div>
           <div>
             <h2 className="eyebrow">{d.includes}</h2>
@@ -181,7 +185,7 @@ export default async function ServicePage({
               {service.pricing.tiers.map((tier) => (
                 <div key={tier.id} className="border border-border p-6">
                   <h3 className="text-sm tracking-[0.15em]">{tier.name}</h3>
-                  <p className="mt-2 text-2xl font-light">{tier.price}</p>
+                  <p data-studio-text={`price.${slug}.${tier.id}`} className="mt-2 text-2xl font-light">{tier.price}</p>
                   <ul className="mt-4 space-y-2 text-sm text-muted">
                     {(tierIncludes?.[tier.id] ?? []).map((inc) => (
                       <li key={inc}>{inc}</li>

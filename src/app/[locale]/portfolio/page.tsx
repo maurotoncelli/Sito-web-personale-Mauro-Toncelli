@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import { PortfolioExplorer } from "@/components/PortfolioExplorer";
 import { CtaSection } from "@/components/CtaSection";
 import { getMessages } from "@/i18n";
-import { pageAlternates } from "@/lib/seo";
+import { editorialMeta, pageAlternates } from "@/lib/seo";
 
 export async function generateMetadata({
   params,
@@ -12,7 +12,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const m = getMessages(locale);
-  return { title: m.portfolio.title, description: m.portfolio.metaDescription, alternates: pageAlternates(locale, "/portfolio") };
+  return { title: m.portfolio.title, description: m.portfolio.metaDescription, ...editorialMeta(locale, "/portfolio"), alternates: pageAlternates(locale, "/portfolio") };
 }
 
 export default async function PortfolioPage({

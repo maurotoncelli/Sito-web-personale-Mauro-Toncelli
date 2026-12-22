@@ -1,11 +1,14 @@
 "use client";
 
 import Image from "next/image";
+import { useParams } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { GalleryItem } from "@/data/gallery-items";
+import { edition, photoAlt, type Edition } from "@/data/editorial";
 import type { Messages } from "@/i18n";
 import { trackEvent } from "./Analytics";
 import { ServiceCarousel, type CarouselLinks } from "./ServiceCarousel";
+import { ZoomPhoto } from "./ZoomPhoto";
 
 /**
  * Gallery unificata foto+video (blueprint §5): stessa griglia masonry,
@@ -13,22 +16,49 @@ import { ServiceCarousel, type CarouselLinks } from "./ServiceCarousel";
  * e controlli nativi.
  */
 export function Gallery({
-  items,
+  items: originals,
+  album,
   label,
   common,
   carousel,
 }: {
   items: GalleryItem[];
+  album: string;
   label: string;
-  common: Pick<Messages["common"], "openImage" | "close" | "previous" | "next" | "playVideo">;
+  common: Pick<Messages["common"], "openImage" | "close" | "previous" | "next" | "playVideo" | "thumbnails" | "filmstrip" | "zoomIn" | "zoomOut">;
   carousel?: CarouselLinks;
 }) {
   const [open, setOpen] = useState<number | null>(null);
+  const [active, setActive] = useState(0);
+  const [preview, setPreview] = useState<Edition["albums"] | null>(null);
+  useEffect(() => {
+    if (process.env.NODE_ENV !== "development" || window.parent === window) return;
+    const update = (e: Event) => {
+      const albums = (e as CustomEvent<Edition["albums"]>).detail;
+      setPreview(albums);
+      setActive((i) => Math.min(i, (albums[album]?.length ?? originals.length) - 1));
+      setOpen(null);
+    };
+    window.addEventListener("studio:albums", update);
+    window.dispatchEvent(new Event("studio:ready"));
+    return () => window.removeEventListener("studio:albums", update);
+  }, [album, originals.length]);
+  const photos = (preview ?? edition.albums)[album];
+  const frames = photos?.map((photo) => ({ ...photo, kind: "photo" as const }));
+  const videos = originals.filter((item) => item.kind === "video");
+  const { locale } = useParams<{ locale: string }>();
+  const sequence = !frames ? originals : carousel ? [...frames, ...videos] : [...videos, ...frames];
+  const items = edition.media ? sequence.map((item) => item.kind === "photo"
+    ? { ...item, title: photoAlt(item.src, locale, item.title ?? "") } : item) : sequence;
   const dialog = useRef<HTMLDialogElement>(null);
   const touch = useRef<React.Touch | null>(null);
   const visible = open !== null;
 
-  const close = useCallback(() => setOpen(null), []);
+  function close() {
+    dialog.current?.close();
+    if (carousel && open !== null) setActive(open);
+    setOpen(null);
+  }
   const step = useCallback(
     (dir: 1 | -1) =>
       setOpen((cur) => (cur === null ? null : (cur + dir + items.length) % items.length)),
@@ -78,6 +108,8 @@ export function Gallery({
     >
       {item.kind === "photo" ? (
         <Image
+          data-studio-photo={item.src}
+          unoptimized={item.src.startsWith("/api/studio")}
           src={item.src}
           alt={item.title || `${label} ${i + 1}`}
           width={item.width}
@@ -113,9 +145,9 @@ export function Gallery({
   );
 
   return (
-    <>
+    <div className="contents" data-studio-album={album}>
       {carousel ? (
-        <ServiceCarousel items={items} label={label} common={common} links={carousel} onOpen={show} />
+        <ServiceCarousel items={items} label={label} common={common} links={carousel} onOpen={show} active={active} select={setActive} />
       ) : (
         <div className="columns-1 gap-4 sm:columns-2 lg:columns-3 [&>button]:mb-4">
           {items.map(card)}
@@ -125,12 +157,13 @@ export function Gallery({
       {current && open !== null && (
         <dialog
           ref={dialog}
-          className="fixed inset-0 h-dvh max-h-none w-full max-w-none items-center justify-center bg-black/95 p-4 open:flex backdrop:bg-transparent"
+          className="fixed inset-0 h-dvh max-h-none w-full max-w-none items-center justify-center overflow-hidden bg-black/95 p-4 open:flex backdrop:bg-transparent"
           aria-label={`${label} ${open + 1} / ${items.length}`}
           onCancel={close}
           onClick={close}
           onTouchStart={(e) => {
-            touch.current = e.touches.length === 1 && current.kind === "photo" ? e.touches[0] : null;
+            const zoomed = e.target instanceof Element && e.target.closest('[aria-pressed="true"]');
+            touch.current = !zoomed && e.touches.length === 1 && current.kind === "photo" ? e.touches[0] : null;
           }}
           onTouchEnd={(e) => {
             const start = touch.current;
@@ -143,7 +176,9 @@ export function Gallery({
             }
           }}
         >
-          {current.kind === "photo" ? (
+          {current.kind === "photo" && carousel ? (
+            <ZoomPhoto key={current.src} photo={current} alt={current.title || `${label} ${open + 1}`} common={common} />
+          ) : current.kind === "photo" ? (
             <Image
               src={current.src}
               alt={current.title || `${label} ${open + 1}`}
@@ -214,6 +249,6 @@ export function Gallery({
           </div>
         </dialog>
       )}
-    </>
+    </div>
   );
 }

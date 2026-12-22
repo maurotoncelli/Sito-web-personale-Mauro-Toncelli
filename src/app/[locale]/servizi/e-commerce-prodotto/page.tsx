@@ -3,6 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { services, serviceBySlug } from "@/data/services";
 import { servicePhotos } from "@/data/portfolio";
+import { edition, photoAlt } from "@/data/editorial";
+import { editorialMeta } from "@/lib/seo";
 import { toGalleryItems } from "@/data/gallery-items";
 import { Gallery } from "@/components/Gallery";
 import { CtaSection } from "@/components/CtaSection";
@@ -24,7 +26,7 @@ const SLUG = "e-commerce-prodotto";
 const IMG = {
   // Scatto pubblicitario (sneakers Versace su fondo sfumato): riempie il
   // riquadro hero a tutta area, senza vuoti.
-  hero: "/images/portfolio/e-commerce/ecommerce-sneakers-argento.jpg",
+  hero: edition.images[`cover.${SLUG}`] ?? "/images/portfolio/e-commerce/ecommerce-sneakers-argento.jpg",
   colorFront: "/images/portfolio/e-commerce/ecommerce-camicia-seta-fucsia-fronte.jpg",
   colorBack: "/images/portfolio/e-commerce/ecommerce-camicia-seta-fucsia-retro.jpg",
   detailFull: "/images/portfolio/e-commerce/ecommerce-blazer-stampa-geometrica-fronte.jpg",
@@ -45,10 +47,12 @@ export async function generateMetadata({
   return {
     title: text.name,
     description: metaDescription(text.description),
+    ...editorialMeta(locale, `/servizi/${SLUG}`),
     alternates: pageAlternates(locale, `/servizi/${SLUG}`),
     openGraph: {
       title: text.name,
       description: metaDescription(text.description),
+      ...editorialMeta(locale, `/servizi/${SLUG}`),
       images: [{ url: IMG.hero, width: 1024, height: 1024, alt: text.name }],
     },
   };
@@ -102,7 +106,7 @@ export default async function EcommerceLandingPage({
         <div className="mx-auto grid max-w-[1400px] md:grid-cols-2">
           <div className="flex flex-col justify-center px-5 py-14 md:px-8 md:py-20">
             <p className="eyebrow">{m.services.eyebrow}</p>
-            <h1 className="mt-2 text-4xl md:text-6xl">{text.name}</h1>
+            <h1 data-studio-text={`services.items.${SLUG}.name`} className="mt-2 text-4xl md:text-6xl">{text.name}</h1>
             <p className="mt-4 text-lg text-muted md:text-xl">{text.claim}</p>
             <p className="mt-5 max-w-md leading-relaxed">{L.heroText}</p>
             <div className="mt-8 flex flex-wrap items-center gap-5">
@@ -122,8 +126,9 @@ export default async function EcommerceLandingPage({
           </div>
           <div className="relative min-h-[360px] bg-surface md:min-h-[560px]">
             <Image
+              data-studio-image={`cover.${SLUG}`}
               src={IMG.hero}
-              alt={text.name}
+              alt={photoAlt(IMG.hero, locale, text.name)}
               fill
               priority
               sizes="(max-width: 768px) 100vw, 50vw"
@@ -220,6 +225,7 @@ export default async function EcommerceLandingPage({
       {/* Gallery */}
       {gallery.length > 0 && (
         <Gallery
+          album={`service.${SLUG}`}
           items={gallery}
           label={text.name}
           common={m.common}
@@ -250,7 +256,8 @@ export default async function EcommerceLandingPage({
         <div className="grid gap-10 md:grid-cols-2 md:items-center">
           <div className="relative aspect-[4/3] overflow-hidden bg-surface">
             <Image
-              src={IMG.studio}
+              data-studio-image="about.studio"
+              src={edition.images["about.studio"] ?? IMG.studio}
               alt={L.studioImageAlt}
               fill
               sizes="(max-width: 768px) 100vw, 50vw"

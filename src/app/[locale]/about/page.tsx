@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { edition, photoAlt } from "@/data/editorial";
+import { editorialMeta } from "@/lib/seo";
 import Link from "next/link";
 import { CtaSection } from "@/components/CtaSection";
 import { ClientLogos } from "@/components/ClientLogos";
@@ -15,7 +17,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const m = getMessages(locale);
-  return { title: m.about.eyebrow, description: m.about.metaDescription, alternates: pageAlternates(locale, "/about") };
+  return { title: m.about.eyebrow, description: m.about.metaDescription, ...editorialMeta(locale, "/about"), alternates: pageAlternates(locale, "/about") };
 }
 
 export default async function AboutPage({
@@ -49,8 +51,9 @@ export default async function AboutPage({
       <section className="mx-auto grid max-w-[1400px] gap-10 px-5 py-16 md:grid-cols-2 md:items-center md:px-8">
         <div className="relative aspect-[3/4] overflow-hidden">
           <Image
-            src="/images/about/mauro-toncelli-ritratto-studio.jpg"
-            alt={a.portraitAlt}
+            data-studio-image="about.portrait"
+            src={edition.images["about.portrait"] ?? "/images/about/mauro-toncelli-ritratto-studio.jpg"}
+            alt={photoAlt(edition.images["about.portrait"] ?? "/images/about/mauro-toncelli-ritratto-studio.jpg", locale, a.portraitAlt)}
             fill
             priority
             sizes="(max-width: 768px) 100vw, 50vw"

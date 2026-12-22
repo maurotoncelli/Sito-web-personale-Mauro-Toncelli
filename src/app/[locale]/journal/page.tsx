@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { JournalList } from "@/components/JournalList";
 import { getMessages } from "@/i18n";
-import { pageAlternates } from "@/lib/seo";
+import { editorialMeta, pageAlternates } from "@/lib/seo";
 
 export async function generateMetadata({
   params,
@@ -10,7 +10,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const m = getMessages(locale);
-  return { title: m.journal.eyebrow, description: m.journal.metaDescription, alternates: pageAlternates(locale, "/journal") };
+  return { title: m.journal.eyebrow, description: m.journal.metaDescription, ...editorialMeta(locale, "/journal"), alternates: pageAlternates(locale, "/journal") };
 }
 
 export default async function JournalPage({

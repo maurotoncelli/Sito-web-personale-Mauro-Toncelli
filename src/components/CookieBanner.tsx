@@ -19,14 +19,20 @@ export function CookieBanner({ t }: { t: Messages["cookies"] }) {
   const inArea = /^\/[a-z]{2}\/(area|privato)(\/|$)/.test(usePathname() ?? "");
 
   useEffect(() => {
-    if (getConsent() === null) setVisible(true);
+    if (process.env.NODE_ENV === "development" && window.parent !== window) return;
+    const frame = requestAnimationFrame(() => {
+      if (getConsent() === null) setVisible(true);
+    });
     const open = () => {
       setStatsChecked(getConsent() === "granted");
       setManage(true);
       setVisible(true);
     };
     window.addEventListener(CONSENT_OPEN_EVENT, open);
-    return () => window.removeEventListener(CONSENT_OPEN_EVENT, open);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener(CONSENT_OPEN_EVENT, open);
+    };
   }, []);
 
   if (!visible || (inArea && !manage)) return null;

@@ -43,13 +43,12 @@ function SlideImage({ slide, priority }: { slide: HeroSlide; priority: boolean }
     );
   }
   const mobile = getImageProps({ ...common, src: slide.srcMobile, width: 1080, height: 1920 });
-  const { srcSet: _drop, ...imgProps } = desktop.props;
   return (
     <picture>
       <source media={MOBILE_QUERY} srcSet={mobile.props.srcSet} />
       <source media="(min-width: 768px)" srcSet={desktop.props.srcSet} />
       {/* eslint-disable-next-line jsx-a11y/alt-text -- alt è dentro imgProps */}
-      <img {...imgProps} className="absolute inset-0 h-full w-full object-cover" />
+      <img {...desktop.props} srcSet={undefined} className="absolute inset-0 h-full w-full object-cover" />
     </picture>
   );
 }
@@ -84,6 +83,7 @@ export function HeroSlider({
   const prev = useCallback(() => setIndex((i) => (i - 1 + n) % n), [n]);
 
   useEffect(() => {
+    if (process.env.NODE_ENV === "development" && window.parent !== window) return;
     if (paused || reduced) return;
     const t = setInterval(next, AUTO_MS);
     return () => clearInterval(t);
@@ -118,7 +118,7 @@ export function HeroSlider({
         style={{ transform: `translateX(-${index * 100}%)` }}
       >
         {slides.map((slide, i) => (
-          <div key={slide.src} className="relative h-full w-full shrink-0" aria-hidden={i !== index}>
+          <div key={slide.category} data-studio-image={!slide.video ? `hero.${slide.category}` : undefined} className="relative h-full w-full shrink-0" aria-hidden={i !== index}>
             {/* Clip video muta in loop (blueprint: media misti nella hero);
                 su mobile usa la variante verticale se disponibile */}
             {slide.video && (i === index || i === prevIdx || i === nextIdx) && !reduced ? (
@@ -140,7 +140,7 @@ export function HeroSlider({
 
             {/* Titolo slide, grande, a sinistra (come tema attuale) */}
             <div className="absolute inset-y-0 left-0 z-10 flex flex-col justify-center px-8 text-white md:px-24 lg:px-32">
-              <h2 className="text-5xl font-bold tracking-[0.02em] uppercase md:text-7xl lg:text-8xl">
+              <h2 data-studio-text={`portfolio.categories.${slide.category}.label`} className="text-5xl font-bold tracking-[0.02em] uppercase md:text-7xl lg:text-8xl">
                 {slide.title}
               </h2>
               <Link
@@ -200,7 +200,7 @@ export function HeroSlider({
       <div className="absolute bottom-3 left-1/2 z-20 flex -translate-x-1/2">
         {slides.map((slide, i) => (
           <button
-            key={slide.src}
+              key={slide.category}
             type="button"
             aria-label={slide.title}
             aria-current={i === index}

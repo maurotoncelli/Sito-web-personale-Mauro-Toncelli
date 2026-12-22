@@ -79,7 +79,7 @@ export function PortfolioExplorer({
 
       <div className="mt-8">
         {items.length > 0 ? (
-          <Gallery items={items} label={text?.label ?? category.slug} common={common} />
+          <Gallery key={category.slug} album={`portfolio.${category.slug}`} items={items} label={text?.label ?? category.slug} common={common} />
         ) : (
           <p className="py-16 text-center text-muted">{common.emptyGallery}</p>
         )}

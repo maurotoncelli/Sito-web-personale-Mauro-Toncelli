@@ -20,6 +20,7 @@ export type HeroSlideDef = {
 };
 
 export type HeroSlide = {
+  category: string;
   src: string;
   srcMobile?: string;
   video?: string;

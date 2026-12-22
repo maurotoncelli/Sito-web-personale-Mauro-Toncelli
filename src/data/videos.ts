@@ -18,7 +18,9 @@ export type VideoItem = {
   categoria: string;
 };
 
-export const videos: VideoItem[] = [
+import { edition } from "./editorial";
+
+export const originalVideos: VideoItem[] = [
   {
     src: "/videos/showreel-45s.mp4",
     preview: "/videos/previews/showreel-45s.mp4",
@@ -98,6 +100,8 @@ export const videos: VideoItem[] = [
     categoria: "matrimonio",
   },
 ];
+
+export const videos = edition.movies ?? originalVideos;
 
 export function videosForCategory(slug: string) {
   return videos.filter((v) => v.categoria === slug);

@@ -7,11 +7,13 @@ import { zh } from "./messages/zh";
 import { ru } from "./messages/ru";
 import { ar } from "./messages/ar";
 import { defaultLocale, isLocale, type Locale } from "./config";
+import { localize } from "@/data/editorial";
 
 const all: Record<Locale, Messages> = { it, en, de, fr, es, zh, ru, ar };
 
-export function getMessages(locale: string): Messages {
-  return all[isLocale(locale) ? locale : defaultLocale];
+export function getMessages(locale: string, original = false): Messages {
+  const lang = isLocale(locale) ? locale : defaultLocale;
+  return original ? all[lang] : localize(all[lang], lang);
 }
 
 export type { Messages };

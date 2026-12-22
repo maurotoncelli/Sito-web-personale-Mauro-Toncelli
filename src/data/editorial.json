@@ -1,0 +1,118 @@
+{
+  "copy": {},
+  "images": {},
+  "albums": {
+    "service.architettura-interni": [
+      {
+        "src": "/images/portfolio/interior/2025.10.13-WashingtonBuilding-Prova-070-copia.jpg",
+        "width": 2400,
+        "height": 1600
+      },
+      {
+        "src": "/images/portfolio/interior/DSC3719-copia.jpg",
+        "width": 2400,
+        "height": 1599
+      },
+      {
+        "src": "/images/portfolio/interior/DSC3602-HDR-copia.jpg",
+        "width": 2400,
+        "height": 1599
+      },
+      {
+        "src": "/images/portfolio/real-estate/Villa-ID-02-00001.jpg",
+        "width": 2400,
+        "height": 1610
+      },
+      {
+        "src": "/images/portfolio/hospitality/Bernardini-LightroomClassic-export-24-CHOICE.jpg",
+        "width": 2400,
+        "height": 1600
+      },
+      {
+        "src": "/images/portfolio/architettura/Cantina-ID-01-00011.jpg",
+        "width": 2400,
+        "height": 1866
+      },
+      {
+        "src": "/images/portfolio/architettura/Cantina-ID-01-00006.jpg",
+        "width": 2400,
+        "height": 1600
+      },
+      {
+        "src": "/images/portfolio/real-estate/Ext-15-enhanced-sito-web.jpg",
+        "width": 2400,
+        "height": 1350
+      },
+      {
+        "src": "/images/portfolio/real-estate/Villa-ID-02-00003.jpg",
+        "width": 2400,
+        "height": 1792
+      },
+      {
+        "src": "/images/portfolio/real-estate/APP-ID-09-00003.jpg",
+        "width": 2400,
+        "height": 1599
+      }
+    ],
+    "service.eventi": [
+      {
+        "src": "/images/portfolio/eventi/iamfa-palazzo-borghese-firenze-aperitivo-specchi.webp",
+        "title": "Aperitivo e networking nella Galleria degli Specchi, Palazzo Borghese Firenze",
+        "width": 1024,
+        "height": 682,
+        "caption": "IAMFA — Palazzo Borghese, Firenze"
+      },
+      {
+        "src": "/images/portfolio/eventi/Slowear-Opening-FDM-Color-100-copia.jpg",
+        "width": 2400,
+        "height": 1599
+      },
+      {
+        "src": "/images/portfolio/eventi/Slowear-Opening-FDM-Color-34-copia.jpg",
+        "width": 2400,
+        "height": 1599
+      },
+      {
+        "src": "/images/portfolio/eventi/Slowear-Opening-FDM-Color-14-copia.jpg",
+        "width": 1601,
+        "height": 2400
+      },
+      {
+        "src": "/images/portfolio/eventi/Akris-EinsteinCongress-Ben-LD-36.jpg",
+        "width": 2400,
+        "height": 1600
+      },
+      {
+        "src": "/images/portfolio/eventi/Slowear-Opening-FDM-Color-98-copia.jpg",
+        "width": 2400,
+        "height": 1601
+      },
+      {
+        "src": "/images/portfolio/eventi/Slowear-Opening-FDM-Color-82-copia.jpg",
+        "width": 2400,
+        "height": 1599
+      },
+      {
+        "src": "/images/portfolio/eventi/14072022-14072022--DSC9520.jpg",
+        "width": 2400,
+        "height": 1600
+      },
+      {
+        "src": "/images/portfolio/eventi/14072022-14072022--DSC9604.jpg",
+        "width": 2400,
+        "height": 1600
+      },
+      {
+        "src": "/images/portfolio/eventi/14072022-14072022--DSC9752.jpg",
+        "width": 2400,
+        "height": 1600
+      },
+      {
+        "src": "/images/portfolio/eventi/14072022-14072022--DSC9811.jpg",
+        "width": 2400,
+        "height": 1227
+      }
+    ]
+  },
+  "style": {}
+}

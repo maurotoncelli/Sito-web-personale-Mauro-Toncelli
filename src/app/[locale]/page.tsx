@@ -5,6 +5,7 @@ import { VideoShowcase } from "@/components/VideoShowcase";
 import { CtaSection } from "@/components/CtaSection";
 import { ClientLogos } from "@/components/ClientLogos";
 import { heroSlideDefs } from "@/data/home";
+import { edition } from "@/data/editorial";
 import { services } from "@/data/services";
 import { videos } from "@/data/videos";
 import { mediaGroup, portfolioCategories } from "@/data/portfolio";
@@ -19,8 +20,9 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   const m = getMessages(locale);
 
   const slides = heroSlideDefs.map((def) => ({
-    src: def.src,
-    srcMobile: def.srcMobile,
+    category: def.categoria,
+    src: edition.images[`hero.${def.categoria}`] ?? def.src,
+    srcMobile: edition.images[`mobile.${def.categoria}`] ?? def.srcMobile,
     video: def.video,
     videoMobile: def.videoMobile,
     title:
@@ -54,7 +56,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       {/* Selected Works — solo lavoro reale e forte (blueprint home §2) */}
       <section className="mx-auto max-w-[1400px] px-5 py-20 md:px-8">
         <p className="eyebrow">{m.home.selectedWorksEyebrow}</p>
-        <h2 className="mt-2 text-2xl md:text-3xl">{m.home.selectedWorksTitle}</h2>
+        <h2 data-studio-text="home.selectedWorksTitle" className="mt-2 text-2xl md:text-3xl">{m.home.selectedWorksTitle}</h2>
         <div className="mt-10 grid gap-6 md:grid-cols-3">
           {selectedWorks.map((slug) => {
             const cat = portfolioCategories.find((c) => c.slug === slug)!;
@@ -67,7 +69,8 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                 <div className="relative aspect-[4/5] overflow-hidden">
                   {cover && (
                     <Image
-                      src={cover.src}
+                      data-studio-image={`selected.${slug}`}
+                      src={edition.images[`selected.${slug}`] ?? cover.src}
                       alt={text.label}
                       fill
                       sizes="(max-width: 768px) 100vw, 33vw"
@@ -75,7 +78,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                     />
                   )}
                 </div>
-                <h3 className="mt-4 text-lg tracking-[0.08em]">{text.label}</h3>
+                <h3 data-studio-text={`portfolio.categories.${slug}.label`} className="mt-4 text-lg tracking-[0.08em]">{text.label}</h3>
                 <p className="mt-1 text-sm text-muted">{text.description}</p>
               </Link>
             );
@@ -87,7 +90,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       <section className="border-t border-border bg-surface">
         <div className="mx-auto max-w-4xl px-5 py-20 text-center md:px-8">
           <p className="text-2xl font-light leading-relaxed md:text-3xl">
-            &ldquo;{m.home.approachQuote}&rdquo;
+            &ldquo;<span data-studio-text="home.approachQuote">{m.home.approachQuote}</span>&rdquo;
           </p>
           <p className="mx-auto mt-6 max-w-2xl text-muted">{m.home.approachText}</p>
           <Link
@@ -112,7 +115,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                 href={`/${locale}/servizi/${s.slug}`}
                 className="group block border-t border-border pt-5"
               >
-                <h3 className="text-base tracking-[0.05em]">{text.name}</h3>
+                <h3 data-studio-text={`services.items.${s.slug}.name`} className="text-base tracking-[0.05em]">{text.name}</h3>
                 <p className="mt-1 text-sm text-muted">{text.claim}</p>
                 <span className="mt-3 inline-block text-xs font-medium tracking-[0.2em] text-muted uppercase transition-colors group-hover:text-foreground">
                   {m.common.discover} →
