@@ -56,6 +56,13 @@
     ],
     "service.eventi": [
       {
+        "src": "/images/portfolio/eventi/iamfa-palazzo-borghese-firenze-gala-salone.webp",
+        "title": "Cena di gala IAMFA nel Salone delle Feste, Palazzo Borghese Firenze",
+        "width": 1024,
+        "height": 682,
+        "caption": "IAMFA — Palazzo Borghese, Firenze"
+      },
+      {
         "src": "/images/portfolio/eventi/iamfa-palazzo-borghese-firenze-aperitivo-specchi.webp",
         "title": "Aperitivo e networking nella Galleria degli Specchi, Palazzo Borghese Firenze",
         "width": 1024,
@@ -93,16 +100,6 @@
         "height": 1599
       },
       {
-        "src": "/images/portfolio/eventi/14072022-14072022--DSC9520.jpg",
-        "width": 2400,
-        "height": 1600
-      },
-      {
-        "src": "/images/portfolio/eventi/14072022-14072022--DSC9604.jpg",
-        "width": 2400,
-        "height": 1600
-      },
-      {
         "src": "/images/portfolio/eventi/14072022-14072022--DSC9752.jpg",
         "width": 2400,
         "height": 1600
@@ -111,8 +108,143 @@
         "src": "/images/portfolio/eventi/14072022-14072022--DSC9811.jpg",
         "width": 2400,
         "height": 1227
+      },
+      {
+        "src": "/images/portfolio/eventi/14072022-14072022--DSC9520.jpg",
+        "width": 2400,
+        "height": 1600
+      },
+      {
+        "src": "/images/portfolio/eventi/14072022-14072022--DSC9604.jpg",
+        "width": 2400,
+        "height": 1600
+      }
+    ],
+    "service.corporate-brand": [
+      {
+        "src": "/images/portfolio/corporate/Corporate-photography9-copia.jpg",
+        "width": 2400,
+        "height": 1600
+      },
+      {
+        "src": "/images/portfolio/corporate/Corporate-photography3-copia.jpg",
+        "width": 2400,
+        "height": 1600
+      },
+      {
+        "src": "/images/portfolio/corporate/Corporate-photography1-copia.jpg",
+        "width": 1600,
+        "height": 2400
+      },
+      {
+        "src": "/images/portfolio/corporate/Corporate-photography6-copia.jpg",
+        "width": 2400,
+        "height": 1599
+      },
+      {
+        "src": "/images/portfolio/corporate/Corporate-photography4-copia.jpg",
+        "width": 2400,
+        "height": 1600
+      },
+      {
+        "src": "/images/portfolio/corporate/Corporate-photography12-copia.jpg",
+        "width": 1600,
+        "height": 2400
+      },
+      {
+        "src": "/images/portfolio/corporate/Coppia-in-cucina-copia-low-res-srgb.jpg",
+        "width": 2400,
+        "height": 1599
       }
     ]
   },
-  "style": {}
+  "style": {},
+  "movies": [
+    {
+      "src": "/videos/showreel-45s.mp4",
+      "preview": "/videos/previews/showreel-45s.mp4",
+      "poster": "/videos/showreel-45s-poster.jpg",
+      "title": "Brand video",
+      "client": "Oniverse",
+      "vertical": false,
+      "categoria": "corporate"
+    },
+    {
+      "src": "/videos/studio/0c0420de-c555-436b-95f3-989e6f093d70.mp4",
+      "poster": "/videos/studio/f754256f-157f-4af1-9756-b402bea22601.jpg",
+      "preview": "/videos/studio/0c0420de-c555-436b-95f3-989e6f093d70-clip.mp4",
+      "client": "NOI",
+      "title": "Christmas Dinner Party · Roma",
+      "vertical": false,
+      "categoria": "corporate",
+      "posterHasTitle": true
+    },
+    {
+      "src": "/videos/showreel-16-9.mp4",
+      "preview": "/videos/previews/showreel-16-9.mp4",
+      "poster": "/videos/showreel-16-9-poster.jpg",
+      "title": "Intimissimi Event",
+      "client": "Intimissimi",
+      "vertical": false,
+      "categoria": "corporate"
+    },
+    {
+      "src": "/videos/oniverse-kickoff.mp4",
+      "preview": "/videos/previews/oniverse-kickoff.mp4",
+      "poster": "/videos/oniverse-kickoff-poster.jpg",
+      "servicePreview": {
+        "preview": "/videos/previews/kickoff-eventi.mp4",
+        "poster": "/videos/kickoff-eventi-poster.jpg"
+      },
+      "title": "Oniverse sumup",
+      "client": "Oniverse",
+      "vertical": false,
+      "categoria": "moda"
+    },
+    {
+      "src": "/videos/cantina-leggero.mp4",
+      "preview": "/videos/previews/cantina-leggero.mp4",
+      "poster": "/videos/cantina-leggero-poster.jpg",
+      "title": "Cantina leggero Timelapse",
+      "client": "Cantina Leggero",
+      "vertical": false,
+      "categoria": "architettura-interni"
+    },
+    {
+      "src": "/videos/reel-beach.mp4",
+      "preview": "/videos/previews/reel-beach.mp4",
+      "poster": "/videos/reel-beach-poster.jpg",
+      "title": "Beach moments",
+      "client": "Maitò",
+      "vertical": true,
+      "categoria": "corporate"
+    },
+    {
+      "src": "/videos/reel-party-prep.mp4",
+      "preview": "/videos/previews/reel-party-prep.mp4",
+      "poster": "/videos/reel-party-prep-poster.jpg",
+      "title": "Party preparation",
+      "client": "Maitò",
+      "vertical": true,
+      "categoria": "eventi"
+    },
+    {
+      "src": "/videos/reel-party.mp4",
+      "preview": "/videos/previews/reel-party.mp4",
+      "poster": "/videos/reel-party-poster.jpg",
+      "title": "Party recap",
+      "client": "Maitò",
+      "vertical": true,
+      "categoria": "eventi"
+    },
+    {
+      "src": "/videos/reel-erald-dea.mp4",
+      "preview": "/videos/previews/reel-erald-dea.mp4",
+      "poster": "/videos/reel-erald-dea-poster.jpg",
+      "title": "Wedding reel",
+      "client": "Erald & Dea",
+      "vertical": true,
+      "categoria": "matrimonio"
+    }
+  ]
 }
