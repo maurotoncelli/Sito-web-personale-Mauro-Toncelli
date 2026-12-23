@@ -21,5 +21,6 @@ export async function GET(req: Request) {
     console.error("contract purge failed:", err);
   }
 
-  return Response.json({ events, more: events.length === limit });
+  // FlowDesk conserva la copia precedente finché il sito non supporta le guide.
+  return Response.json({ events, more: events.length === limit, serviceGuides: 1 });
 }

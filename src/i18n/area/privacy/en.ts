@@ -1,10 +1,10 @@
 import type { PrivacyDoc } from "./it";
 
-/** Traduzione di `it.ts`, versione 3. In caso di dubbio vale l'italiano. */
+/** Traduzione di `it.ts`, versione 4. In caso di dubbio vale l'italiano. */
 export const en: PrivacyDoc = {
   linkLabel: "Privacy notice",
   title: "Privacy notice for the client area",
-  version: "Version 3 · 9 December 2026",
+  version: "Version 4 · 23 December 2026",
   backLabel: "Client area",
   translationNote: "This is a translation. If anything is unclear, the Italian version applies.",
   sections: [
@@ -61,8 +61,19 @@ export const en: PrivacyDoc = {
       after: [
         "I use images from a job in my portfolio only if you give me separate consent, which you can withdraw whenever you like.",
         "I make no automated decisions about you and I do no profiling.",
-        "You are not legally required to give me this data, but without it I cannot prepare the page for your job.",
+        "You are not legally required to provide the essential project details, but without them I cannot prepare your page.",
       ],
+    },
+    {
+      title: "Preparation, feedback and reviews",
+      text: [
+        "The preparation checklist is optional. Anyone with the link can see and change the check marks. To plan the work (Art. 6(1)(b)), I record the item and its status. This does not constitute contractual acceptance.",
+        "After delivery, you may leave a private comment and up to five optional ratings. I use them to improve my service (legitimate interest, Art. 6(1)(f)). Feedback is linked to the project and is not anonymous. I do not publish it: the page shows only a receipt. Please omit sensitive data and other people’s details.",
+        "For both features I record the project, date and time, without adding a name or IP address. Data stays online until the page is removed and in my management system for as long as needed to organize the work or evaluate the service. You may object to the use of feedback by writing to {email}.",
+        "A public Google review is optional and independent of private feedback or ratings. Only opening the link takes you to Google, which processes data under its own privacy policy. I do not send Google your private feedback.",
+      ],
+      list: [],
+      after: [],
     },
     {
       title: "Who else can see it",

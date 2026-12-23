@@ -1,3 +1,4 @@
+import { validClosing, validGuide } from "./guide";
 import { isSafeKey } from "./storage";
 import type { AreaSnapshot } from "./types";
 
@@ -25,6 +26,12 @@ export function validateSnapshot(jobCode: string, s: unknown): string | null {
   if (typeof snap.currency !== "string" || !/^[A-Z]{3}$/.test(snap.currency)) return "valuta non valida";
   if (!snap.client || typeof snap.client.name !== "string") return "cliente mancante";
   if (!snap.contact || typeof snap.contact.name !== "string") return "contatti mancanti";
+  if (snap.guide !== undefined && !validGuide(snap.guide)) return "guida non valida";
+  if (snap.guideConfirmed !== undefined && typeof snap.guideConfirmed !== "boolean") return "stato guida non valido";
+  if (snap.closing !== undefined && !validClosing(snap.closing)) return "chiusura non valida";
+  if (Object.keys(snap).some((key) => /feedback|^ratings$/i.test(key))) {
+    return "il feedback privato non fa parte della copia del lavoro";
+  }
   for (const list of ["rates", "deliveries", "documents", "updates", "notes"] as const) {
     if (!Array.isArray(snap[list])) return `elenco ${list} mancante`;
   }

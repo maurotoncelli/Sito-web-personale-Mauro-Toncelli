@@ -1,10 +1,10 @@
 import type { PrivacyDoc } from "./it";
 
-/** Traduzione di `it.ts`, versione 3. In caso di dubbio vale l'italiano. */
+/** Traduzione di `it.ts`, versione 4. In caso di dubbio vale l'italiano. */
 export const fr: PrivacyDoc = {
   linkLabel: "Politique de confidentialité",
   title: "Politique de confidentialité de l'espace client",
-  version: "Version 3 · 9 décembre 2026",
+  version: "Version 4 · 23 décembre 2026",
   backLabel: "Espace client",
   translationNote: "Ceci est une traduction. En cas de doute, la version italienne fait foi.",
   sections: [
@@ -61,8 +61,19 @@ export const fr: PrivacyDoc = {
       after: [
         "J'utilise les images d'un projet pour mon portfolio uniquement si vous me donnez un consentement distinct, que vous pouvez retirer quand vous le souhaitez.",
         "Je ne prends aucune décision automatisée vous concernant et je ne fais pas de profilage.",
-        "La loi ne vous oblige pas à me fournir ces données, mais sans elles je ne peux pas préparer la page de votre projet.",
+        "La loi ne vous oblige pas à me fournir les données essentielles du projet, mais sans elles je ne peux pas préparer votre page.",
       ],
+    },
+    {
+      title: "Préparation, retour privé et avis",
+      text: [
+        "La liste de préparation est facultative. Toute personne ayant le lien peut voir et modifier les cases cochées. Pour organiser le projet (art. 6, par. 1, point b), j’enregistre le point et son état. Cela ne vaut pas acceptation contractuelle.",
+        "Après la livraison, vous pouvez laisser un commentaire privé et jusqu’à cinq notes facultatives. Je les utilise pour améliorer mon service (intérêt légitime, point f). Le retour est lié au projet et n’est pas anonyme. Je ne le publie pas : seul l’accusé de réception apparaît sur la page. Évitez les données sensibles ou concernant des tiers.",
+        "Pour ces deux fonctions, j’enregistre le projet, la date et l’heure, sans ajouter de nom ni d’adresse IP. Les données restent en ligne jusqu’au retrait de la page et dans mon logiciel de gestion tant qu’elles servent à organiser le projet ou à évaluer le service. Vous pouvez vous opposer à l’utilisation de votre retour en écrivant à {email}.",
+        "L’avis public sur Google est facultatif et indépendant du retour privé et des notes. Vous accédez à Google uniquement en ouvrant le lien. Google traite les données selon sa propre politique de confidentialité. Je ne lui envoie pas votre retour privé.",
+      ],
+      list: [],
+      after: [],
     },
     {
       title: "Qui d'autre peut les voir",

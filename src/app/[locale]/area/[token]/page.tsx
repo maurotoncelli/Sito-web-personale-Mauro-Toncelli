@@ -3,8 +3,10 @@ import { headers } from "next/headers";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ContractSection } from "@/components/area/ContractSection";
-import { DeliveryGallery, type GalleryItem } from "@/components/area/DeliveryGallery";
 import { DownloadButton } from "@/components/area/DownloadButton";
+import { PrivateFeedback } from "@/components/area/ExperienceActions";
+import { GuideSection } from "@/components/area/GuideSection";
+import { JobDeliveries } from "@/components/area/JobDeliveries";
 import { NoteActions } from "@/components/area/NoteActions";
 import { QuoteAccept } from "@/components/area/QuoteAccept";
 import { ReadMore } from "@/components/area/ReadMore";
@@ -17,6 +19,8 @@ import weddingStyles from "@/components/area/wedding.module.css";
 import { buttonPrimary, buttonSecondary, type AreaAuth } from "@/components/area/api";
 import { getMessages, isLocale } from "@/i18n";
 import { getAreaMessages, type AreaMessages } from "@/i18n/area";
+import { deliveryCopy } from "@/i18n/area/deliveries";
+import { experienceCopy } from "@/i18n/area/experience";
 import { getAreaPrivacy } from "@/i18n/area/privacy";
 import { weddingCopy } from "@/i18n/area/wedding";
 import { getShowcaseMessages } from "@/i18n/showcase";
@@ -24,8 +28,7 @@ import { isPreview, jobFromToken } from "@/lib/area/auth";
 import { addEvent, eventsForJob, recentEventCount } from "@/lib/area/db";
 import { dateTime, fileSize, fill, longDate, money, plainAmount } from "@/lib/area/format";
 import { isShowcaseToken } from "@/lib/area/showcase";
-import { buildView, contractPdfDays, type DeliveryView, type RateState, type RateView } from "@/lib/area/state";
-import { fileUrl } from "@/lib/area/storage";
+import { buildView, contractPdfDays, type RateState, type RateView } from "@/lib/area/state";
 import { stripeEnabled } from "@/lib/area/stripe";
 import { weddingView } from "@/lib/area/wedding";
 
@@ -42,8 +45,6 @@ type Props = {
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 };
 
-/** Miniature e anteprime: indirizzi validi un paio d'ore, uguali per un'ora. */
-const VIEW_SECONDS = 2 * 3600;
 const VIEW_DEDUPE_MINUTES = 30;
 /** Anteprime dei link (WhatsApp, Telegram…) e robot: non sono una visita del cliente. */
 const BOTS = /bot|crawl|spider|preview|whatsapp|facebookexternalhit|telegram|slack|skype|discord|twitter|linkedin|curl|wget|headless/i;
@@ -142,6 +143,10 @@ export default async function AreaJobPage({ params, searchParams }: Props) {
   const view = buildView(job.snapshot, await eventsForJob(job.jobCode));
   const s = view.snapshot;
   const wedding = weddingView(view);
+  const event = !wedding && !view.webPath && s.guide?.key === "events";
+  const delivery = deliveryCopy[locale];
+  const experience = experienceCopy[locale];
+  const recipient = wedding?.names || s.client.name.trim();
   const moodboard = wedding && wedding.days >= 0 && s.contact.email;
   const auth: AreaAuth = { token, locale, preview: preview ? previewSignature : undefined };
   const cardEnabled = stripeEnabled() && !preview;
@@ -149,7 +154,8 @@ export default async function AreaJobPage({ params, searchParams }: Props) {
   const rateName = (r: RateView) =>
     r.label || fill(t.pay.rateN, { n: view.rates.indexOf(r) + 1, total: view.rates.length });
 
-  const deliveries = await Promise.all(view.deliveries.map((d) => prepareDelivery(d)));
+  const filesFirst = event && view.deliveries.some((d) => d.unlocked && !d.expired);
+  const hasPayments = view.rates.length > 0 || (event && s.closing?.settled);
 
   const accepted = view.quote.accepted;
   const hasQuote = Boolean(s.quote && s.quote.items.length > 0 && !wedding?.confirmed.length);
@@ -169,9 +175,12 @@ export default async function AreaJobPage({ params, searchParams }: Props) {
     moodboard && "idee",
     quoteFirst && hasQuote && "preventivo",
     contractBeforePay && "contratto",
-    view.rates.length > 0 && "pagamenti",
+    filesFirst && "file",
+    hasPayments && "pagamenti",
     hasContract && !contractBeforePay && "contratto",
-    deliveries.length > 0 && "file",
+    !filesFirst && view.deliveries.length > 0 && "file",
+    s.closing && "grazie",
+    s.guide && "prepariamoci",
     view.notes.length > 0 && "brief",
     !quoteFirst && hasQuote && "preventivo",
     s.documents.length > 0 && "documenti",
@@ -180,6 +189,21 @@ export default async function AreaJobPage({ params, searchParams }: Props) {
     "contatti",
   ].filter(Boolean) as string[];
   const number = (id: string) => sections.indexOf(id) + 1;
+  const labels: Record<string, string> = {
+    file: delivery.title, pagamenti: t.pay.title, contratto: t.contract.title, preventivo: t.quote.title,
+    grazie: experience.feedback, prepariamoci: experience.guide, brief: t.notes.title,
+    documenti: t.docs.title, aggiornamenti: t.updates.title, info: t.info.title, contatti: t.contact.title,
+  };
+  const fileSection = view.deliveries.length > 0 && (filesFirst ? (
+    <section id="file" className="mt-9 scroll-mt-28 md:mt-12">
+      <h2 className="sr-only">{delivery.title}</h2>
+      <JobDeliveries view={view} locale={locale} auth={auth} />
+    </section>
+  ) : (
+    <Section id="file" number={number("file")} title={delivery.title}>
+      <JobDeliveries view={view} locale={locale} auth={auth} />
+    </Section>
+  ));
 
   const when = [
     longDate(s.dates.start, locale),
@@ -403,7 +427,7 @@ export default async function AreaJobPage({ params, searchParams }: Props) {
       <p className="bg-surface px-5 py-2 text-center text-sm">{t.previewBanner}</p>
     )}
     {wedding && <WeddingCover wedding={wedding} s={s} locale={locale} t={t} sections={sections} />}
-    <div className={wedding ? weddingStyles.story : "mx-auto max-w-[1400px] px-5 py-16 md:px-8 md:py-24"}>
+    <div className={wedding ? weddingStyles.story : event ? "mx-auto max-w-[1400px] px-5 py-9 md:px-8 md:py-14" : "mx-auto max-w-[1400px] px-5 py-16 md:px-8 md:py-24"}>
       {!wedding && preview && (
         <p className="mb-8 border border-amber-600/40 bg-amber-500/10 px-4 py-3 text-sm">
           {t.previewBanner}
@@ -415,6 +439,30 @@ export default async function AreaJobPage({ params, searchParams }: Props) {
         </p>
       )}
 
+      {event ? (
+        <header className="[overflow-wrap:anywhere]">
+          <p className="eyebrow">{t.entry.title} · {delivery.event}</p>
+          <h1 className="mt-3 text-3xl tracking-tight md:text-5xl" dir="auto">{s.title}</h1>
+          <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2">
+            {when && <span>{when}</span>}
+            {where && <bdi>{where}</bdi>}
+            {s.closing?.settled && <a href="#pagamenti" className="text-emerald-800 underline-offset-4 hover:underline dark:text-emerald-400">✓ {delivery.paid}</a>}
+            <span className="text-sm text-muted">{t.code} <bdi>{s.jobCode}</bdi></span>
+          </div>
+          <nav aria-label={t.eyebrow} className="mt-6 flex flex-wrap gap-x-6 gap-y-1 border-y border-border py-2">
+            {sections.map((id) => (
+              <a key={id} href={`#${id}`} className="py-2 text-sm font-medium underline-offset-4 hover:underline focus-visible:underline">
+                {labels[id]}
+              </a>
+            ))}
+          </nav>
+          {view.next.kind !== "none" && view.next.kind !== "download" && (
+            <div className="mt-6 max-w-xl">
+              <NextBox view={view} t={t} locale={locale} cash={cash} rateName={rateName} />
+            </div>
+          )}
+        </header>
+      ) : (
       <header className={wedding && view.next.kind === "none" ? "" : "grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:gap-16"}>
         <div>
           {!wedding && <p className="eyebrow">
@@ -442,10 +490,18 @@ export default async function AreaJobPage({ params, searchParams }: Props) {
 
         {(!wedding || view.next.kind !== "none") && <NextBox view={view} t={t} locale={locale} cash={cash} rateName={rateName} />}
       </header>
+      )}
+
+      {!wedding && !event && (s.guide || s.closing) && (
+        <div className="mt-5 flex flex-wrap gap-x-6 underline-offset-4">
+          {s.closing && <a href="#grazie" className="py-3 underline hover:no-underline">{experience.thanks}</a>}
+          {s.guide && <a href="#prepariamoci" className="py-3 underline hover:no-underline">{experience.guide}</a>}
+        </div>
+      )}
 
       {/* Con percorso siti web le tappe verdi stanno in WebPathSection. */}
       {!view.webPath && s.phase && s.phase.steps.length > 0 && (
-        <nav aria-label={t.phase.title} className="mt-12 md:mt-16">
+        <nav aria-label={t.phase.title} className={event ? "mt-7 md:mt-9" : "mt-12 md:mt-16"}>
           <p className="eyebrow">{t.phase.title}</p>
           <ol
             className={
@@ -471,7 +527,7 @@ export default async function AreaJobPage({ params, searchParams }: Props) {
                   }`}
                 >
                   {done && <span aria-hidden="true">✓ </span>}
-                  {steps[step] ?? step}
+                  {event && step === "production" ? delivery.shoot : steps[step] ?? step}
                 </li>
               );
             })}
@@ -499,6 +555,14 @@ export default async function AreaJobPage({ params, searchParams }: Props) {
       {quoteFirst && quoteSection}
 
       {contractBeforePay && contractSection}
+
+      {filesFirst && fileSection}
+
+      {hasPayments && !view.rates.length && (
+        <Section id="pagamenti" number={number("pagamenti")} title={t.pay.title}>
+          <Badge className={BADGE.paid}>{delivery.paid}</Badge>
+        </Section>
+      )}
 
       {view.rates.length > 0 && (
         <Section id="pagamenti" number={number("pagamenti")} title={t.pay.title}>
@@ -591,122 +655,37 @@ export default async function AreaJobPage({ params, searchParams }: Props) {
 
       {!contractBeforePay && contractSection}
 
-      {deliveries.length > 0 && (
-        <Section id="file" number={number("file")} title={t.files.title}>
-          <div className="grid gap-14">
-            {deliveries.map(({ d, media, files, zips, canDownload }) => (
-              <article key={d.id}>
-                <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-                  <h3 className="text-xl">{d.title}</h3>
-                  <Badge className={canDownload ? BADGE.paid : BADGE.planned}>
-                    {canDownload ? t.files.unlocked : t.files.locked}
-                  </Badge>
-                  {d.items.length > 0 && (
-                    <span className="text-sm text-muted">{fill(t.files.count, { n: d.items.length })}</span>
-                  )}
-                </div>
-                {d.note && <p className="mt-3 max-w-3xl whitespace-pre-line text-muted">{d.note}</p>}
+      {!filesFirst && fileSection}
 
-                {d.expired ? (
-                  <p className="mt-4 max-w-3xl">
-                    {fill(t.files.expired, { date: longDate(d.expiresAt, locale) })}
-                  </p>
-                ) : !d.unlocked ? (
-                  <div className="mt-4 max-w-3xl">
-                    <p>
-                      {lockMessage(d, t, cash, rateName)}
-                      {media.length > 0 && ` ${t.files.previewHint}`}
-                    </p>
-                    {d.lockRate?.payable && d.lockRate.state !== "review" && (
-                      <a href="#pagamenti" className={`${buttonPrimary} mt-4 inline-block`}>
-                        {t.files.payToUnlock}
-                      </a>
-                    )}
-                  </div>
-                ) : (
-                  d.expiresAt && (
-                    <p className="mt-3 text-sm text-muted">
-                      {fill(t.files.expiresOn, { date: longDate(d.expiresAt, locale) })}
-                    </p>
-                  )
-                )}
-
-                {canDownload && zips.length > 0 && (
-                  <div className="mt-6 flex flex-wrap gap-3">
-                    {zips.map((z) => (
-                      <DownloadButton
-                        key={`${z.variant}-${z.part}`}
-                        auth={auth}
-                        request={{ deliveryId: d.id, zip: { variant: z.variant, part: z.part } }}
-                        label={`${t.files.downloadAll} · ${z.variant === "web" ? t.files.web : t.files.full}`}
-                        hint={[
-                          z.variant === "web" ? t.files.webHint : t.files.fullHint,
-                          z.parts > 1 ? fill(t.files.part, { n: z.part, total: z.parts }) : "",
-                          fileSize(z.size, locale),
-                        ]
-                          .filter(Boolean)
-                          .join(" · ")}
-                        busyLabel={t.files.preparing}
-                        errorLabel={t.files.error}
-                        variant={z.variant === "web" ? "primary" : "secondary"}
-                      />
-                    ))}
-                  </div>
-                )}
-
-                {canDownload && d.link && (
-                  <a
-                    href={d.link.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={`${buttonSecondary} mt-6 inline-block`}
-                  >
-                    {d.link.label || t.files.openLink}
+      {s.closing && (
+        <Section id="grazie" number={number("grazie")}
+          title={recipient ? fill(experience.greeting, { name: `\u2068${recipient}\u2069` }) : experience.thanks}>
+          <div className="grid gap-10 [overflow-wrap:anywhere] lg:grid-cols-2 lg:gap-16">
+            <div>
+              <p className="max-w-xl text-xl leading-relaxed">
+                {fill(experience.message, { project: `\u2068${s.title}\u2069` })}
+              </p>
+              <p className="mt-3 font-medium" dir="auto">{s.contact.name}</p>
+              {s.closing.reviewUrl && (
+                <div className="mt-8 max-w-xl border-t border-border pt-6">
+                  <p className="text-muted">{experience.review}</p>
+                  <a href={s.closing.reviewUrl} target="_blank" rel="noopener noreferrer" referrerPolicy="no-referrer"
+                    className={`${buttonSecondary} mt-4 inline-block max-w-full`}>
+                    {experience.google}
                   </a>
-                )}
-
-                {media.length > 0 && (
-                  <div className="mt-6">
-                    <DeliveryGallery
-                      auth={auth}
-                      deliveryId={d.id}
-                      unlocked={canDownload}
-                      items={media}
-                      t={t.files}
-                      common={common}
-                    />
-                  </div>
-                )}
-
-                {files.length > 0 && (
-                  <ul className="mt-6 divide-y divide-border border-y border-border">
-                    {files.map((f) => (
-                      <li key={f.id} className="flex flex-wrap items-center justify-between gap-4 py-3">
-                        <p className="min-w-0">
-                          <span className="break-words" dir="ltr">
-                            {f.name}
-                          </span>
-                          {f.size > 0 && (
-                            <span className="ms-3 text-sm text-muted">{fileSize(f.size, locale)}</span>
-                          )}
-                        </p>
-                        {canDownload && (
-                          <DownloadButton
-                            auth={auth}
-                            request={{ deliveryId: d.id, itemId: f.id, variant: "full" }}
-                            label={t.files.download}
-                            busyLabel={t.files.preparing}
-                            errorLabel={t.files.error}
-                            variant="secondary"
-                          />
-                        )}
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </article>
-            ))}
+                </div>
+              )}
+            </div>
+            <PrivateFeedback key={s.jobCode} auth={auth} t={experience} error={t.notes.error}
+              previewNote={t.previewBanner} privacyLabel={getAreaPrivacy(locale).linkLabel}
+              received={s.closing.feedbackReceived} />
           </div>
+        </Section>
+      )}
+
+      {s.guide && (
+        <Section id="prepariamoci" number={number("prepariamoci")} title={experience.guide}>
+          <GuideSection guide={s.guide} auth={auth} t={experience} error={t.notes.error} previewNote={t.previewBanner} />
         </Section>
       )}
 
@@ -903,6 +882,12 @@ function NextBox({
   } else if (next.kind === "download") {
     text = fill(t.next.download, { delivery: next.delivery.title });
     cta = { href: "#file", label: t.next.downloadCta };
+  } else if (next.kind === "none") {
+    const linked = view.deliveries.find((d) => d.unlocked && !d.expired && d.link);
+    if (linked) {
+      text = fill(t.next.download, { delivery: linked.title });
+      cta = { href: "#file", label: t.next.downloadCta };
+    }
   }
 
   return (
@@ -918,69 +903,4 @@ function NextBox({
       )}
     </aside>
   );
-}
-
-function lockMessage(
-  d: DeliveryView,
-  t: AreaMessages,
-  cash: (amount: number) => string,
-  rateName: (r: RateView) => string
-): string {
-  if (d.lockRate?.state === "review") return t.files.lockedReview;
-  if (d.rule.kind === "rate" && d.lockRate) {
-    return fill(t.files.lockedByRate, {
-      rate: rateName(d.lockRate),
-      amount: d.lockRate.payable ? cash(d.lockRate.amount) : "—",
-    });
-  }
-  if (d.rule.kind === "all") return t.files.lockedByAll;
-  return t.files.lockedManual;
-}
-
-/**
- * Prepara una consegna per la pagina. I percorsi nell'archivio non escono
- * mai: al browser arrivano solo indirizzi firmati e temporanei, e solo delle
- * versioni che in quel momento si possono vedere (bloccata = filigrana).
- */
-async function prepareDelivery(d: DeliveryView) {
-  const canDownload = d.unlocked && !d.expired;
-  const media: GalleryItem[] = [];
-  const files: { id: string; name: string; size: number }[] = [];
-
-  for (const item of d.items) {
-    const v = item.variants;
-    const isVideo = item.kind === "video";
-    // Stessa scelta di /play: un video sbloccato senza copia leggera si guarda
-    // dall'originale.
-    const viewRef = canDownload ? (v.web ?? v.preview ?? (isVideo ? v.full : undefined)) : v.preview;
-    // Bloccata: anche la miniatura è quella con la filigrana.
-    const thumbRef = canDownload ? v.thumb : (v.lthumb ?? v.preview);
-    if (item.kind !== "file" && thumbRef && viewRef) {
-      // L'indirizzo di un video non entra nella pagina: lo chiede il
-      // visualizzatore a /play quando il cliente preme play.
-      const [thumb, view] = await Promise.all([
-        fileUrl(thumbRef.key, { expires: VIEW_SECONDS, stable: true }),
-        isVideo ? "" : fileUrl(viewRef.key, { expires: VIEW_SECONDS, stable: true }),
-      ]);
-      media.push({
-        id: item.id,
-        name: item.name,
-        kind: item.kind,
-        thumb,
-        view,
-        hasWeb: Boolean(v.web),
-        hasFull: Boolean(v.full),
-      });
-    } else {
-      files.push({ id: item.id, name: item.name, size: (v.full ?? v.web)?.size ?? 0 });
-    }
-  }
-
-  const zips = [...d.zips]
-    .sort((a, b) => (a.variant === b.variant ? a.part - b.part : a.variant === "web" ? -1 : 1))
-    .map((z) => ({ variant: z.variant, part: z.part, parts: z.parts, size: z.size }));
-
-  // Il link esterno di una consegna bloccata non arriva al browser.
-  const safe: DeliveryView = canDownload ? d : { ...d, link: undefined };
-  return { d: safe, media, files, zips, canDownload };
 }

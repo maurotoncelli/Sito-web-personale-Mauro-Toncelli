@@ -1,10 +1,10 @@
 import type { PrivacyDoc } from "./it";
 
-/** Traduzione di `it.ts`, versione 3. In caso di dubbio vale l'italiano. */
+/** Traduzione di `it.ts`, versione 4. In caso di dubbio vale l'italiano. */
 export const de: PrivacyDoc = {
   linkLabel: "Datenschutzhinweise",
   title: "Datenschutzhinweise für den Kundenbereich",
-  version: "Version 3 · 9. Dezember 2026",
+  version: "Version 4 · 23. Dezember 2026",
   backLabel: "Kundenbereich",
   translationNote: "Dies ist eine Übersetzung. Im Zweifel gilt die italienische Fassung.",
   sections: [
@@ -61,8 +61,19 @@ export const de: PrivacyDoc = {
       after: [
         "Bilder eines Auftrags verwende ich für mein Portfolio nur mit Ihrer gesonderten Einwilligung, die Sie jederzeit widerrufen können.",
         "Ich treffe keine automatisierten Entscheidungen über Sie und erstelle keine Profile.",
-        "Sie sind gesetzlich nicht verpflichtet, mir diese Daten zu geben; ohne sie kann ich die Seite Ihres Auftrags jedoch nicht einrichten.",
+        "Sie sind gesetzlich nicht verpflichtet, mir die wesentlichen Auftragsdaten zu geben; ohne sie kann ich Ihre Seite jedoch nicht einrichten.",
       ],
+    },
+    {
+      title: "Vorbereitung, Feedback und Rezensionen",
+      text: [
+        "Die Checkliste ist freiwillig. Alle mit dem Link können die Häkchen sehen und ändern. Zur Planung des Auftrags (Art. 6 Abs. 1 Buchst. b) speichere ich den Punkt und seinen Status. Dies ist keine vertragliche Zustimmung.",
+        "Nach der Übergabe können Sie einen privaten Kommentar und bis zu fünf freiwillige Bewertungen abgeben. Ich nutze sie, um meinen Service zu verbessern (berechtigtes Interesse, Buchst. f). Das Feedback ist dem Auftrag zugeordnet und nicht anonym. Ich veröffentliche es nicht. Auf der Seite erscheint nur die Eingangsbestätigung. Bitte geben Sie keine sensiblen Daten oder Angaben über Dritte ein.",
+        "Bei beiden Funktionen erfasse ich Auftrag, Datum und Uhrzeit, ohne Namen oder IP-Adresse hinzuzufügen. Die Daten bleiben bis zur Entfernung der Seite online und so lange in meinem Verwaltungssystem, wie sie zur Auftragsplanung oder Serviceauswertung nötig sind. Der Nutzung des Feedbacks können Sie unter {email} widersprechen.",
+        "Eine öffentliche Google-Rezension ist freiwillig und unabhängig von Feedback und Bewertungen. Erst beim Öffnen des Links gelangen Sie zu Google. Dort gelten die Datenschutzhinweise von Google. Ihr privates Feedback leite ich nicht an Google weiter.",
+      ],
+      list: [],
+      after: [],
     },
     {
       title: "Wer sie sonst sehen kann",

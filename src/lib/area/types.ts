@@ -357,9 +357,34 @@ export type AreaWebPath = {
   banners: { materialsDelay: boolean; textsLocked: boolean };
 };
 
+export type AreaGuide = {
+  key: string;
+  lang: string;
+  title: string;
+  intro: string;
+  sections: { title: string; text: string }[];
+  faq: { question: string; answer: string }[];
+  checklist: { id: string; label: string }[];
+  checked: string[];
+};
+
+/** Del feedback, FlowDesk può rimandare sul sito soltanto la ricevuta. */
+export type AreaClosing = {
+  delivered: boolean;
+  settled: boolean;
+  reviewUrl?: string;
+  feedbackReceived: boolean;
+};
+
+export const ratingKeys = ["quality", "communication", "organization", "timing", "overall"] as const;
+export type FeedbackRatings = Partial<Record<(typeof ratingKeys)[number], number>>;
+export const feedbackTextLimit = 2000;
+
 export type AreaSnapshot = {
   v: 1;
   jobCode: string;
+  /** Conferma registrata a mano in FlowDesk: vale solo per la guida, mai per firme o rate. */
+  guideConfirmed?: boolean;
   title: string;
   kind: "quote" | "job";
   client: { name: string };
@@ -374,6 +399,8 @@ export type AreaSnapshot = {
   phase?: { steps: string[]; current: number } | null;
   /** Percorso siti web (checklist, revisioni, extra). Assente sui lavori foto/video. */
   webPath?: AreaWebPath;
+  guide?: AreaGuide;
+  closing?: AreaClosing;
   currency: string;
   total?: number | null;
   quote?: {
@@ -408,6 +435,8 @@ export type AreaJobRow = {
 
 export type AreaEventType =
   | "page_viewed"
+  | "guide_checked"
+  | "private_feedback"
   | "transfer_declared"
   | "note_acknowledged"
   | "note_comment"
@@ -436,6 +465,8 @@ export type AreaEvent = {
 
 /** Eventi che cambiano lo stato: FlowDesk deve averli letti prima di riscrivere il lavoro. */
 export const STATE_EVENT_TYPES: AreaEventType[] = [
+  "guide_checked",
+  "private_feedback",
   "transfer_declared",
   "note_acknowledged",
   "note_comment",

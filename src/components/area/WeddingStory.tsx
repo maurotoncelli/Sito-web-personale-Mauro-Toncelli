@@ -1,6 +1,7 @@
 import Image from "next/image";
 import type { Locale } from "@/i18n";
 import type { AreaMessages } from "@/i18n/area";
+import { experienceCopy } from "@/i18n/area/experience";
 import { weddingCopy } from "@/i18n/area/wedding";
 import { longDate, money } from "@/lib/area/format";
 import type { AreaSnapshot } from "@/lib/area/types";
@@ -18,6 +19,7 @@ export function WeddingCover({ wedding, s, locale, t, sections }: Props & { sect
     programma: w.plan, servizio: w.package, idee: w.ideas, pagamenti: t.pay.title,
     documenti: t.docs.title, file: t.files.title, brief: t.notes.title, contatti: t.contact.title,
     contratto: t.contract.title, aggiornamenti: t.updates.title, preventivo: t.quote.title, info: t.info.title,
+    prepariamoci: experienceCopy[locale].guide, grazie: experienceCopy[locale].thanks,
   };
   return (
     <>

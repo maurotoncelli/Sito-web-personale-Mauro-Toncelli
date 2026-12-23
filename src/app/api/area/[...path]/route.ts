@@ -1,6 +1,7 @@
 import * as contract from "@/lib/area/api/c-contract";
 import * as contractPdf from "@/lib/area/api/c-contract-pdf";
 import * as download from "@/lib/area/api/c-download";
+import { postFeedback, postGuide } from "@/lib/area/api/c-guide";
 import * as note from "@/lib/area/api/c-note";
 import * as pay from "@/lib/area/api/c-pay";
 import * as play from "@/lib/area/api/c-play";
@@ -24,6 +25,7 @@ import * as syncUploads from "@/lib/area/api/sync-uploads";
  * di ogni chiamata sta in `src/lib/area/api/`.
  *
  *   /api/area/c/<token>/download | note | pay | play | quote | transfer   POST
+ *   /api/area/c/<token>/guide | feedback | webpath | contract              POST
  *   /api/area/s/<token>/play                                              POST
  *   /api/area/sync/ping, /sync/events                               GET
  *   /api/area/sync/uploads                                          POST, DELETE
@@ -48,6 +50,10 @@ function resolve(path: string[]): Route | null {
         return { GET: (req) => contractPdf.GET(req, ctx) };
       case "download":
         return { POST: (req) => download.POST(req, ctx) };
+      case "guide":
+        return { POST: (req) => postGuide(req, first) };
+      case "feedback":
+        return { POST: (req) => postFeedback(req, first) };
       case "note":
         return { POST: (req) => note.POST(req, ctx) };
       case "pay":

@@ -1,6 +1,6 @@
 import path from "node:path";
 import { mkdirSync } from "node:fs";
-import type { AreaEvent, AreaEventType, AreaJobRow, AreaSnapshot } from "./types";
+import type { AreaEvent, AreaEventType, AreaJobRow, AreaSnapshot, FeedbackRatings } from "./types";
 
 /**
  * Database dell'area clienti: un Postgres qualsiasi.
@@ -34,6 +34,8 @@ const SCHEMA = `
     created_at  timestamptz not null default now()
   );
   create index if not exists area_events_job_idx on area_events (job_code, id);
+  create unique index if not exists area_feedback_once_idx
+    on area_events (job_code) where type = 'private_feedback';
   create table if not exists area_stripe_events (
     id          text primary key,
     created_at  timestamptz not null default now()
@@ -182,8 +184,9 @@ export async function deleteJob(jobCode: string): Promise<void> {
 
 // Attenzione: «id» qui esce come testo. Un «order by id» userebbe questo testo
 // («10» prima di «9»): negli ordinamenti si scrive sempre «area_events.id».
-const EVENT_COLUMNS = `id::text as id, job_code, type, data,
+const EVENT_META = `id::text as id, job_code, type,
   to_char(created_at at time zone 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS"Z"') as created_at`;
+const EVENT_COLUMNS = `${EVENT_META}, data`;
 
 function toEvent(r: Row): AreaEvent {
   return {
@@ -208,9 +211,20 @@ export async function addEvent(
   return toEvent(rows[0]);
 }
 
+/** L'indice parziale garantisce un solo invio anche da due dispositivi insieme. */
+export async function saveFeedback(jobCode: string, data: { text: string; ratings: FeedbackRatings }) {
+  await q(
+    `insert into area_events (job_code, type, data) values ($1, 'private_feedback', $2::jsonb)
+     on conflict (job_code) where type = 'private_feedback' do nothing`,
+    [jobCode, JSON.stringify(data)]
+  );
+}
+
+/** Per l'area basta la ricevuta. Solo il sync (eventsAfter) legge il contenuto. */
 export async function eventsForJob(jobCode: string): Promise<AreaEvent[]> {
   const rows = await q(
-    `select ${EVENT_COLUMNS} from area_events where job_code = $1 order by area_events.id`,
+    `select ${EVENT_META}, case when type = 'private_feedback' then '{}'::jsonb else data end as data
+     from area_events where job_code = $1 order by area_events.id`,
     [jobCode]
   );
   return rows.map(toEvent);

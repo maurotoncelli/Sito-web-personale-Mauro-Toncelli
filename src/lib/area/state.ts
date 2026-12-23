@@ -9,6 +9,7 @@ import type {
   AreaUnlockRule,
   AreaWebPath,
 } from "./types";
+import { guideFromEvents, validGuide, validReviewUrl } from "./guide";
 import { ratesFromRecord } from "./quote";
 
 /**
@@ -266,8 +267,22 @@ export function buildView(snapshot: AreaSnapshot, events: AreaEvent[], now = new
   const totalDue = rates.filter((r) => r.state !== "paid").reduce((s, r) => s + r.amount, 0);
   const webPath = webPathFromEvents(snapshot.webPath, events);
 
+  // Unica regola per pagina e API. Anche una firma appena raccolta è valida.
+  const confirmed = snapshot.kind === "job" || snapshot.guideConfirmed === true || quote.accepted || contract.signed;
+  const guide = confirmed && snapshot.guide && validGuide(snapshot.guide)
+    ? guideFromEvents(snapshot.guide, events) : undefined;
+  const c = snapshot.closing;
+  // Consegna anche esterna. Il saldo non si deduce mai dalla mancanza di rate.
+  const settled = c?.settled === true && rates.every((r) => r.state === "paid" && !refunded.has(r.id));
+  const closing = snapshot.kind === "job" && c?.delivered === true ? {
+    delivered: true,
+    settled,
+    feedbackReceived: c.feedbackReceived === true || events.some((e) => e.type === "private_feedback"),
+    ...(settled && validReviewUrl(c.reviewUrl) ? { reviewUrl: c.reviewUrl } : {}),
+  } : undefined;
+
   return {
-    snapshot,
+    snapshot: { ...snapshot, guide, closing },
     webPath,
     rates,
     notes,

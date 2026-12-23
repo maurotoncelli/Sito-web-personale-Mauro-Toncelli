@@ -1,10 +1,10 @@
 import type { PrivacyDoc } from "./it";
 
-/** Traduzione di `it.ts`, versione 3. In caso di dubbio vale l'italiano. */
+/** Traduzione di `it.ts`, versione 4. In caso di dubbio vale l'italiano. */
 export const zh: PrivacyDoc = {
   linkLabel: "隐私声明",
   title: "客户专区隐私声明",
-  version: "第 3 版 · 2026 年 12 月 9 日",
+  version: "第 4 版 · 2026 年 12 月 23 日",
   backLabel: "客户专区",
   translationNote: "本文为译文。如有疑义，以意大利语版本为准。",
   sections: [
@@ -61,8 +61,19 @@ export const zh: PrivacyDoc = {
       after: [
         "只有在您另行同意的情况下，我才会把项目图像用于我的作品集，您可以随时撤回同意。",
         "我不会对您作出自动化决策，也不进行用户画像。",
-        "法律并不要求您向我提供这些数据，但没有这些数据，我无法为您的项目准备页面。",
+        "法律并不要求您向我提供项目的必要信息，但没有这些信息，我无法为您准备页面。",
       ],
+    },
+    {
+      title: "准备清单、私密反馈与公开评价",
+      text: [
+        "准备清单可自愿使用。持有链接的人都能查看和修改勾选状态。我记录清单项目及其状态，以便组织工作（第 6 条第 1 款 b 项）。勾选不代表接受合同条款。",
+        "交付后，您可以自愿留下私密评论和最多五项评分。我用这些反馈改进服务（正当利益，f 项）。反馈与项目关联，并非匿名。我不会公开反馈，页面上只显示收件确认。请勿填写敏感信息或他人资料。",
+        "这两项功能都记录项目、日期和时间，不另加姓名或 IP 地址。数据在线保存至页面移除，在我的管理系统中仅保留至组织工作或评估服务不再需要时。您可写信至 {email} 反对使用您的反馈。",
+        "在 Google 公开评价完全自愿，与私密反馈和评分无关。仅当您打开链接时才会前往 Google。Google 根据其自身隐私政策处理数据。我不会向 Google 发送您的私密反馈。",
+      ],
+      list: [],
+      after: [],
     },
     {
       title: "还有谁能看到",

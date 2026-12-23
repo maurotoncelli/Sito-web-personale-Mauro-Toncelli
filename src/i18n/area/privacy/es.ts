@@ -1,10 +1,10 @@
 import type { PrivacyDoc } from "./it";
 
-/** Traduzione di `it.ts`, versione 3. In caso di dubbio vale l'italiano. */
+/** Traduzione di `it.ts`, versione 4. In caso di dubbio vale l'italiano. */
 export const es: PrivacyDoc = {
   linkLabel: "Aviso de privacidad",
   title: "Aviso de privacidad del área personal",
-  version: "Versión 3 · 9 de diciembre de 2026",
+  version: "Versión 4 · 23 de diciembre de 2026",
   backLabel: "Área personal",
   translationNote: "Esto es una traducción. En caso de duda, prevalece la versión italiana.",
   sections: [
@@ -61,8 +61,19 @@ export const es: PrivacyDoc = {
       after: [
         "Uso las imágenes de un trabajo para mi portfolio solo si me das un consentimiento aparte, que puedes retirar cuando quieras.",
         "No tomo decisiones automatizadas sobre ti ni elaboro perfiles.",
-        "La ley no te obliga a darme estos datos, pero sin ellos no puedo preparar la página de tu trabajo.",
+        "La ley no te obliga a darme los datos esenciales del trabajo, pero sin ellos no puedo preparar tu página.",
       ],
+    },
+    {
+      title: "Preparación, opinión privada y reseñas",
+      text: [
+        "La lista de preparación es opcional. Cualquiera con el enlace puede ver y cambiar las casillas. Para organizar el trabajo (art. 6, apdo. 1, letra b) registro el punto y su estado. No implica aceptación contractual.",
+        "Tras la entrega puedes dejar un comentario privado y hasta cinco puntuaciones opcionales. Los uso para mejorar el servicio (interés legítimo, letra f). La opinión está vinculada al trabajo y no es anónima. No la publico: en la página solo aparece el acuse de recibo. Evita incluir datos sensibles o de terceros.",
+        "En ambas funciones registro el trabajo, la fecha y la hora sin añadir nombre ni IP. Los datos quedan en línea hasta que retiro la página y en mi sistema de gestión mientras sean necesarios para organizar el trabajo o evaluar el servicio. Puedes oponerte al uso de tu opinión escribiendo a {email}.",
+        "La reseña pública en Google es opcional e independiente de la opinión privada y las puntuaciones. Solo accedes a Google si abres el enlace. Google trata los datos según su propia política de privacidad. No le envío tu opinión privada.",
+      ],
+      list: [],
+      after: [],
     },
     {
       title: "Quién más puede verlos",

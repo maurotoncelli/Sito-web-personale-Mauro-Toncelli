@@ -26,18 +26,20 @@ export type GalleryItem = {
  * qualche ora; se scade a metà visione se ne chiede uno nuovo e si riprende
  * dallo stesso punto.
  */
-function LazyVideo({
+export function LazyVideo({
   auth,
   deliveryId,
   item,
   unlocked,
   t,
+  inline = false,
 }: {
   auth: AreaAuth;
   deliveryId: string;
   item: GalleryItem;
   unlocked: boolean;
   t: AreaMessages["files"];
+  inline?: boolean;
 }) {
   const video = useRef<HTMLVideoElement>(null);
   const [url, setUrl] = useState<string | null>(null);
@@ -59,9 +61,9 @@ function LazyVideo({
     setState("busy");
     try {
       const res = await areaPost<{ url: string; expires?: number }>(auth, "play", {
-        deliveryId,
-        itemId: item.id,
-      });
+            deliveryId,
+            itemId: item.id,
+          });
       // Cinque minuti di margine sulla durata dichiarata dal server.
       expiresAt.current = Date.now() + Math.max(60, (res.expires ?? 3600) - 300) * 1000;
       setUrl(res.url);
@@ -150,21 +152,24 @@ function LazyVideo({
           type="button"
           onClick={start}
           disabled={state === "busy"}
-          className="group absolute inset-0 flex flex-col items-center justify-center gap-4 bg-black/30 px-4 text-center disabled:cursor-wait"
+          className={`group absolute inset-0 flex cursor-pointer items-center p-4 text-center focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-white disabled:cursor-wait ${
+            inline ? "items-end justify-start gap-3 bg-linear-to-t from-black/80 to-transparent to-40% sm:p-6" :
+              "flex-col justify-center gap-4 bg-black/30"
+          }`}
         >
           <svg
             width="72"
             height="72"
             viewBox="0 0 44 44"
             aria-hidden="true"
-            className="transition-transform duration-300 group-hover:scale-110"
+            className={`${inline ? "size-10 sm:size-12" : ""} shrink-0 transition-transform duration-300 group-hover:scale-110`}
           >
             <circle cx="22" cy="22" r="21" fill="none" stroke="#fff" strokeWidth="1.5" />
             <path d="M18 14.5v15l12-7.5z" fill="#fff" />
           </svg>
           <span
             role={state === "error" ? "alert" : undefined}
-            className="text-[13px] font-medium tracking-[0.15em] uppercase text-white"
+            className={`text-[13px] font-medium tracking-[0.15em] uppercase text-white ${inline ? "flex min-h-10 items-center sm:min-h-12" : ""}`}
           >
             {state === "busy" ? t.playLoading : state === "error" ? t.playError : t.play}
           </span>
@@ -224,14 +229,16 @@ export function DeliveryGallery({
 
   return (
     <>
-      <ul className="grid grid-cols-3 gap-1.5 sm:grid-cols-4 md:gap-2 lg:grid-cols-6">
+      <ul className={`grid gap-1.5 md:gap-2 ${
+        items.length === 1 ? "grid-cols-1" : items.length < 4 ? "grid-cols-2 sm:grid-cols-3" : "grid-cols-2 sm:grid-cols-3 lg:grid-cols-4"
+      }`}>
         {items.map((item, i) => (
           <li key={item.id}>
             <button
               type="button"
               onClick={() => setIndex(i)}
               aria-label={t.open.replace("{name}", item.name)}
-              className="group relative block aspect-square w-full overflow-hidden bg-surface"
+              className={`group relative block w-full overflow-hidden bg-surface ${items.length === 1 ? "aspect-video" : "aspect-square"}`}
             >
               {/* eslint-disable-next-line @next/next/no-img-element -- indirizzi firmati e temporanei: next/image non serve */}
               <img
@@ -241,7 +248,7 @@ export function DeliveryGallery({
                 decoding="async"
                 draggable={false}
                 onContextMenu={unlocked ? undefined : (e) => e.preventDefault()}
-                className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                className={`h-full w-full transition-transform duration-500 group-hover:scale-[1.04] ${items.length === 1 ? "object-contain" : "object-cover"}`}
               />
               {item.kind === "video" && (
                 <span className="absolute inset-0 flex items-center justify-center bg-black/20">
